@@ -1,5 +1,5 @@
 // app.js: 404 page boot. The plain HTML already works; this upgrades it.
-import { normalise, guess, deadFrequency, fragmentIndex, dialLayout } from "/js/guess.js";
+import { normalise, guess, deadFrequency, fragmentIndex, dialLayout, noMatchHelp } from "/js/guess.js";
 import { initChrome } from "/js/chrome.js";
 
 const $ = (id) => document.getElementById(id);
@@ -68,11 +68,10 @@ function upgradeBack() {
 function renderGuesses(ranked, sm) {
   const list = $("rdl-guesses");
   if (ranked.weak) {
-    // Nothing is close: say so plainly and offer every page, with no fake "close spelling" label.
-    const h2 = $("rdl-guesses-h");
-    h2.dataset.i18n = "guesses_none";
-    h2.textContent = i18n ? i18n.t("guesses_none") : "No close match. These are the main pages of the station, not guesses:";
-    ranked = sm.pages.map((p) => ({ id: p.id, reason: "" }));
+    // Nothing is close: say so, then a pre-filled search, the newest pages, the rest, and Home last.
+    renderNoMatch(list, sm);
+    if (!list.dataset.nomatch) { list.dataset.nomatch = "1"; document.addEventListener("rdl:lang", () => renderNoMatch(list, sm)); }
+    return;
   }
   const why = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "matching words", far: "distant guess" };
   list.replaceChildren(...ranked.map((r) => {
@@ -84,6 +83,33 @@ function renderGuesses(ranked, sm) {
     const s = document.createElement("span");
     s.className = "rdl-why";
     s.textContent = r.reason ? `(${why[r.reason] || r.reason})` : "";
+    li.append(a, s);
+    return li;
+  }));
+}
+
+// Translated text with an English fallback, so a missing key never shows as raw key text.
+function tr(key, en, vars) {
+  const v = i18n ? i18n.t(key, vars) : key;
+  return v && v !== key ? v : en.replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m));
+}
+
+function renderNoMatch(list, sm) {
+  const h2 = $("rdl-guesses-h");
+  h2.dataset.i18n = "guesses_none";
+  h2.textContent = tr("guesses_none", "No close match. These are the main pages of the station, not guesses:");
+  const whyEn = { scan: "(search, already filled in)", newest: "(newest on air)", page: "(main page)", home: "(back to the start)" };
+  list.replaceChildren(...noMatchHelp(location.pathname, sm).map((h) => {
+    const li = document.createElement("li");
+    li.className = "nomatch-" + h.kind;
+    const a = document.createElement("a");
+    a.href = h.href;
+    a.textContent = h.kind === "scan"
+      ? tr("nomatch.scan", "Scan the band for \u201c{words}\u201d", { words: h.words })
+      : tr("title_" + h.id, (sm.pages.find((p) => p.id === h.id) || {}).title || h.href);
+    const s = document.createElement("span");
+    s.className = "rdl-why";
+    s.textContent = " " + tr("nomatch.why_" + h.kind, whyEn[h.kind]);
     li.append(a, s);
     return li;
   }));
