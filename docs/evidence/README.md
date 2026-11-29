@@ -1,4 +1,4 @@
-# Evidence (collected from http://127.0.0.1:8799 on 2026-11-29T13:35:59.387Z)
+# Evidence (collected from https://radio-dead-letter.pages.dev on 2026-11-29T13:38:18.074Z)
 
 ## Three broken URLs
 
@@ -63,8 +63,8 @@ What changed between visits: visit 1 is a first-time visit (no "You again" line,
 
 | Width | Requests | Transferred KB | Console errors | Console warnings | Dump |
 |---|---|---|---|---|---|
-| 1280 | 17 | 70.4 | 1 | 0 | [txt](network-1280.txt) |
-| 375 | 17 | 70.4 | 1 | 0 | [txt](network-375.txt) |
+| 1280 | 17 | 72.3 | 1 | 0 | [txt](network-1280.txt) |
+| 375 | 17 | 72.1 | 1 | 0 | [txt](network-375.txt) |
 
 The one console error is the browser logging the 404 status of the page itself (that is the point of the page); the first row of each dump is the 404 document and its own transfer size.
 
