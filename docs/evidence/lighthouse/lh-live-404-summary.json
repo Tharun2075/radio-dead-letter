@@ -1,7 +1,7 @@
 {
  "url": "https://radio-dead-letter.pages.dev/weather/mooon",
  "httpStatus": 404,
- "fetchedAt": "2026-11-29T19:46:07.577Z",
+ "fetchedAt": "2026-11-29T20:20:08.238Z",
  "lighthouse": "13.5.0",
  "formFactor": "mobile",
  "throttling": "simulate",
@@ -23,7 +23,7 @@
  "metrics": {
   "first-contentful-paint": "0.9 s",
   "largest-contentful-paint": "1.0 s",
-  "total-blocking-time": "10 ms",
+  "total-blocking-time": "30 ms",
   "cumulative-layout-shift": "0.002",
   "speed-index": "0.9 s"
  }
