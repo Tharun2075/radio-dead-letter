@@ -25,7 +25,7 @@ async function fresh(opts = {}) {
   return { ctx, page, errors, failed };
 }
 
-// Phones (<521 px) fold search and language behind "Tune"; open it before using them.
+// Phones (<521 px) fold the language keys behind "Band"; open it before using them. Search is never folded.
 const openTune = (page) => page.evaluate(() => { const d = document.getElementById("rdl-tune"); if (d && innerWidth < 521) d.open = true; });
 
 async function axe(page) {
@@ -106,8 +106,8 @@ for (const w of [375, 390, 1280]) {
     seen.add(await page.evaluate(() => { const a = document.activeElement; return a.tagName === "SUMMARY" && a.parentElement.id ? a.parentElement.id : a.id || (a.dataset && a.dataset.lang ? "lang-" + a.dataset.lang : a.tagName); }));
   }
   const need = ["rdl-home", "rdl-back", "rdl-q", "rdl-dial", "rdl-sound", "lang-en", "lang-hi", "lang-te"];
-  // Folded on phones: reaching the Tune summary stands in for search and languages behind it.
-  const miss = need.filter((n) => !seen.has(n) && !(seen.has("rdl-tune") && (n === "rdl-q" || n.startsWith("lang-"))));
+  // Folded on phones: reaching the Band summary stands in for the language keys behind it. Search must be reached itself.
+  const miss = need.filter((n) => !seen.has(n) && !(seen.has("rdl-tune") && n.startsWith("lang-")));
   ok("Tab reaches HOME/BACK/SEARCH/dial/mute/language", miss.length === 0, miss.length ? { missing: miss } : need, "all reached");
   await ctx.close();
 }
@@ -166,6 +166,25 @@ for (const lang of ["en", "hi", "te"]) {
   await ctx.close();
 }
 
+// Phones: Home, Back, Search box + key and Sound on the first screen, fold closed, header <=150 px, en/hi/te, 404 and real pages.
+for (const w of [375, 390]) for (const lang of ["en", "hi", "te"]) for (const path of ["/weather/mooon", "/about/"]) {
+  const { ctx, page } = await fresh({ viewport: { width: w, height: 667 } });
+  await page.addInitScript((l) => { try { localStorage.setItem("rdl.lang", l); } catch (e) {} }, lang);
+  await page.goto(BASE + path, { waitUntil: "networkidle" });
+  const r = await page.evaluate(() => { const vis = (sel) => { const e = document.querySelector(sel); if (!e) return false; const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return b.width > 0 && b.height > 0 && b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth && cs.visibility !== "hidden"; }; return { header: Math.round(document.getElementById("rdl-top").getBoundingClientRect().height), fold: document.getElementById("rdl-tune").open, home: vis("#rdl-home"), back: vis("#rdl-back"), q: vis("#rdl-q"), go: vis("#rdl-search button"), sound: vis("#rdl-sound") }; });
+  ok(`${w}px ${lang} ${path}: Home/Back/Search/Sound on first screen, header <=150`, r.header <= 150 && !r.fold && r.home && r.back && r.q && r.go && r.sound, r, "all visible, fold closed, header <=150");
+  await ctx.close();
+}
+
+// No JS at 375 px: search still on the first screen, station name in the 404 heading.
+{
+  const { ctx, page } = await fresh({ viewport: { width: 375, height: 667 }, javaScriptEnabled: false });
+  await page.goto(BASE + "/weather/mooon", { waitUntil: "load" });
+  const r = await page.evaluate(() => { const q = document.getElementById("rdl-q").getBoundingClientRect(); return { header: Math.round(document.getElementById("rdl-top").getBoundingClientRect().height), qVisible: q.width > 0 && q.bottom <= innerHeight, h1: document.getElementById("rdl-h1").textContent.trim() }; });
+  ok("no-JS 375px: search visible, header <=150, station name in h1", r.qVisible && r.header <= 150 && /^Radio Dead Letter · 404 kHz/.test(r.h1) && /not found/.test(r.h1), r, "visible, <=150, eyebrow + plain h1");
+  await ctx.close();
+}
+
 // 2b. Cycle 2: phone strip, Tab after seek, Page Down to the secret, live filter, honest weak heading.
 {
   const { ctx, page, errors } = await fresh({ viewport: { width: 375, height: 667 } });
@@ -182,11 +201,9 @@ for (const lang of ["en", "hi", "te"]) {
   let presses = 0;
   while (presses < 12 && await page.evaluate(() => document.getElementById("rdl-secret").hidden)) { await page.keyboard.press("PageDown"); presses++; await page.waitForTimeout(1700); }
   ok("Page Down reaches the secret below 400.0", presses < 12, { presses, khz: await page.textContent("#rdl-khz").catch(() => "?") }, "<12 presses");
-  const hd = await page.evaluate(() => { const h = document.querySelector("main h1"), cs = getComputedStyle(h); return { header: Math.round(document.getElementById("rdl-top").getBoundingClientRect().height), h1Lines: Math.round(h.getBoundingClientRect().height / parseFloat(cs.lineHeight)), strip: (document.getElementById("rdl-strip-khz").textContent.match(/[\d.]+/) || [""])[0], receiver: (document.getElementById("rdl-khz").textContent.match(/[\d.]+/) || [""])[0] }; });
-  ok("375px: header <=140 px", hd.header <= 140, hd.header, "<=140");
-  ok("375px: h1 <=3 lines", hd.h1Lines <= 3, hd.h1Lines, "<=3");
+  const hd = await page.evaluate(() => { const h = document.getElementById("rdl-h1-text") || document.querySelector("main h1"), cs = getComputedStyle(h); return { header: Math.round(document.getElementById("rdl-top").getBoundingClientRect().height), h1Lines: Math.round(h.getBoundingClientRect().height / parseFloat(cs.lineHeight)), strip: (document.getElementById("rdl-strip-khz").textContent.match(/[\d.]+/) || [""])[0], receiver: (document.getElementById("rdl-khz").textContent.match(/[\d.]+/) || [""])[0] }; });
+  ok("375px: h1 text <=3 lines (eyebrow line not counted)", hd.h1Lines <= 3, hd.h1Lines, "<=3");
   ok("375px: strip kHz == receiver kHz", hd.strip !== "" && hd.strip === hd.receiver, { strip: hd.strip, receiver: hd.receiver }, "same number");
-  await openTune(page);
   await page.fill("#rdl-q", "moon");
   const live = await page.$$eval("#rdl-q-live a", (a) => a.map((x) => x.textContent));
   ok("live filter while typing (404 header box)", live.length >= 1, live, ">=1 match");

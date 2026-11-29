@@ -58,7 +58,7 @@ function upgradeBack() {
     back.addEventListener("click", (e) => { e.preventDefault(); history.back(); });
   } else {
     const label = $("rdl-back-text");
-    label.textContent = "Back (no earlier page: home)";
+    label.textContent = "Back (to home)";
     label.removeAttribute("data-i18n");
     return true;
   }

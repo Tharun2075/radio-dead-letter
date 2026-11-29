@@ -1,6 +1,6 @@
 {
-  "base": "https://radio-dead-letter.pages.dev",
-  "at": "2026-11-29T17:24:36.247Z",
+  "base": "https://c10-preview.radio-dead-letter.pages.dev",
+  "at": "2026-11-29T17:51:27.500Z",
   "results": [
     {
       "name": "404 status",
@@ -43,14 +43,14 @@
       "pass": true,
       "value": [
         "/",
-        "Back (no earlier page: home) · rewind signal"
+        "Back (to home) · rewind signal"
       ],
       "target": "/ + no-history label"
     },
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 82405,
+      "value": 83160,
       "target": "<307200"
     },
     {
@@ -71,11 +71,11 @@
       "value": {
         "hi": [
           "hi",
-          "Radio Dead Letter · 404 kHz इस पते पर सन्नाटा है: पेज नहीं मिला।"
+          "Radio Dead Letter · 404 kHz 404 kHz पर सन्नाटा: इस पते वाला पेज नहीं मिला।"
         ],
         "te": [
           "te",
-          "Radio Dead Letter · 404 kHz ఈ చిరునామాలో నిశ్శబ్దం: పేజీ దొరకలేదు."
+          "Radio Dead Letter · 404 kHz 404 kHz పై నిశ్శబ్దం: ఈ చిరునామాలోని పేజీ దొరకలేదు."
         ]
       },
       "target": "lang attr + h1 change"
@@ -125,7 +125,7 @@
     {
       "name": "h1 says page not found",
       "pass": true,
-      "value": "Radio Dead Letter · 404 kHz Dead air at this address: the page was not found.",
+      "value": "Radio Dead Letter · 404 kHz Dead air on 404 kHz: the page at this address was not found.",
       "target": "contains 'not found'"
     },
     {
@@ -138,7 +138,7 @@
       "name": "hint >=44x44 and clear of dial @1280",
       "pass": true,
       "value": {
-        "w": 558,
+        "w": 559,
         "h": 44,
         "overlap": false
       },
@@ -255,7 +255,7 @@
       "name": "1280px te: 404 top bar is one row",
       "pass": true,
       "value": {
-        "header": 78,
+        "header": 65,
         "spread": 0,
         "right": 1260,
         "innerW": 1280
@@ -263,11 +263,189 @@
       "target": "header <=90, centres within 12 px, nothing off screen"
     },
     {
+      "name": "375px en /weather/mooon: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "375px en /about/: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "375px hi /weather/mooon: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "375px hi /about/: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "375px te /weather/mooon: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "375px te /about/: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "390px en /weather/mooon: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "390px en /about/: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "390px hi /weather/mooon: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "390px hi /about/: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "390px te /weather/mooon: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "390px te /about/: Home/Back/Search/Sound on first screen, header <=150",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "fold": false,
+        "home": true,
+        "back": true,
+        "q": true,
+        "go": true,
+        "sound": true
+      },
+      "target": "all visible, fold closed, header <=150"
+    },
+    {
+      "name": "no-JS 375px: search visible, header <=150, station name in h1",
+      "pass": true,
+      "value": {
+        "header": 111,
+        "qVisible": true,
+        "h1": "Radio Dead Letter · 404 kHz Dead air on 404 kHz: the page at this address was not found."
+      },
+      "target": "visible, <=150, eyebrow + plain h1"
+    },
+    {
       "name": "375px: dial strip between h1 and list, above the fold",
       "pass": true,
       "value": {
-        "top": 231,
-        "bottom": 374,
+        "top": 258,
+        "bottom": 401,
         "afterH1": true,
         "beforeList": true,
         "khz": "403.2 kHz",
@@ -291,13 +469,7 @@
       "target": "<12 presses"
     },
     {
-      "name": "375px: header <=140 px",
-      "pass": true,
-      "value": 113,
-      "target": "<=140"
-    },
-    {
-      "name": "375px: h1 <=3 lines",
+      "name": "375px: h1 text <=3 lines (eyebrow line not counted)",
       "pass": true,
       "value": 3,
       "target": "<=3"

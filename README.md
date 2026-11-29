@@ -20,7 +20,7 @@ Radio Dead Letter is a night station that went silent mid-sentence. Every missin
 ## How it helps when you are lost
 
 - It says what happened in plain words and gives the 3 pages you most likely meant.
-- Home, Back and Search are always at the top. Back with no history takes you home.
+- Home, Back and Search are always at the top, on the first screen even on a 375 px phone, styled as receiver preset keys. Back with no history takes you home. On phones the language choice folds behind "Band ▾".
 - The dial puts the closest pages nearest your dead frequency, so turning it a little finds the right one.
 
 ## How to run
@@ -61,7 +61,7 @@ Saved output from the live site, 29 Nov 2026:
 - [tests/results/status.txt](tests/results/status.txt): 25 nonsense paths answer 404, 14 real paths answer 200 (39/39).
 - [tests/results/e2e.txt](tests/results/e2e.txt): 46/46 browser checks at 375, 390 and 1280 px, including JavaScript off (sound, languages, secret by Home and by Page Down,
   Tab path, phone dial strip above the fold, live filter, "No close match" list, reduced motion, JavaScript off, offline, 0 console errors).
-- [docs/reports/axe-404.txt](docs/reports/axe-404.txt): axe-core 4.13 on a 404 path, 0 violations at 390 px and 1280 px.
+- [docs/reports/axe-404.txt](docs/reports/axe-404.txt): axe-core 4.14.1 on a 404 path, 0 violations at 390 px and 1280 px.
 - [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt): Lighthouse category scores for home and a 404 path,
   mobile and desktop ([404 mobile detail](docs/reports/lighthouse-404-mobile.txt); SEO points are lost on purpose: the 404 page is noindex and answers 404).
   Live 404 run (Lighthouse 13.5, `/weather/mooon`, status 404): performance 100 on load; accessibility, best practices

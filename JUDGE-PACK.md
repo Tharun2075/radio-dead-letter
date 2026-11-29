@@ -46,10 +46,10 @@ cache-control: no-store
 
 ## What to try in one minute
 
-1. Open the broken URL. The h1 says plainly: "Dead air at this address: the page was not found."; the dial strip under it shows
+1. Open the broken URL. Under the eyebrow "Radio Dead Letter · 404 kHz" the h1 says plainly: "Dead air on 404 kHz: the page at this address was not found."; the dial strip under it shows
    your dead frequency and your wrong address returned to sender with a postmark.
 2. Move the pointer (or tap): the needle leans toward you and the signal meter lights up near the dead frequency.
-3. The list below puts the pages you most likely meant first. Type in the Search box to filter all pages live (on a phone, open "Tune" first).
+3. The list below puts the pages you most likely meant first. Type in the Search box to filter all pages live (on a phone it is on the first screen too).
 4. Turn the big dial (drag, arrows, Page Up / Page Down). Each wrong address tunes in a different fragment of the last broadcast.
 5. The red note says "something still breathes below 400.0": turn the dial all the way left (Home, or Page Down 3 to 7 times) for the 13th fragment.
 6. Sound is off until you press "Sound: off". Hindi and Telugu at the top. Works with JavaScript off and offline.
@@ -71,7 +71,7 @@ cache-control: no-store
 |---|---|---|---|
 | Status script | 39/39 (25 nonsense paths 404, 14 real 200) | all pass | [tests/results/status.txt](tests/results/status.txt) |
 | Browser checks (Playwright, 375/390/1280 + no-JS) | 46/46 | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
-| axe-core 4.13 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
+| axe-core 4.14.1 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
 | Lighthouse 13.5 on the live 404 (`/weather/mooon`, status 404) | Load: Perf 100. Page after load: A11y 100, Best Practices 100, SEO 100 | Perf >= 90, A11y >= 95 | [lh-live-404.html](docs/evidence/lh-live-404.html) / [.json](docs/evidence/lh-live-404.json); the network table in the report lists `/weather/mooon` with `"statusCode":404` |
 | Lighthouse, home and 404, mobile and desktop | Perf 99-100, A11y 100 on all four | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt) |
 | Guess unit tests | 34 cases: 30 typo and old-route cases 30/30 top-1, 30/30 top-3; 4 case and trailing-slash typos (/Archive/, /About/, /SCHEDULE, /operators//) 4/4 top-1, table in [docs/evidence/README.md](docs/evidence/README.md) | gate >= 27/30 top-1, new cases all top-1 | `npm test` (local server, no network); `npm run test:live` for the live site |
@@ -81,7 +81,7 @@ LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile (earlier live run).
 
 ## Screenshots
 
-- 404 page, phone 375 px (Tune fold closed): [docs/screenshots/404-375.png](docs/screenshots/404-375.png)
+- 404 page, phone 375 px (Band fold closed, search in the open): [docs/screenshots/404-375.png](docs/screenshots/404-375.png)
 - 404 page, phone 390 px: [docs/screenshots/404-390.png](docs/screenshots/404-390.png)
 - 404 page, laptop 1280 px: [docs/screenshots/404-1280.png](docs/screenshots/404-1280.png)
 - Home, phone 390 px: [docs/screenshots/home-390.png](docs/screenshots/home-390.png)
@@ -144,7 +144,7 @@ Everything below was collected from real browser data. Scripts: [tests/evidence.
 | Needle and lamp | far from a station: lamp off, full static; on a station: lamp lit | [needle-far.png](docs/evidence/needle-far.png), [needle-near.png](docs/evidence/needle-near.png) |
 | Works offline | the service worker serves the 404 page, the offline note shows, the dial is there | [offline-reload.png](docs/evidence/offline-reload.png), [.json](docs/evidence/offline-reload.json) |
 | Typo and short search | `/abuot` -> About; a 3-letter search ("abo") | [section](docs/evidence/README.md#typo-and-short-search), [search-abo.png](docs/evidence/search-abo.png) |
-| Layout | no sideways scroll, no label overlap at 375/390/1280; 375 px fold with Home, Back, Sound and Tune (search and languages) | [tests/results/e2e.json](tests/results/e2e.json), [fold-375.png](docs/evidence/fold-375.png), [dial-1280.png](docs/evidence/dial-1280.png) |
+| Layout | no sideways scroll, no label overlap at 375/390/1280; 375 px header <=150 px with Home, Back, Search, Sound and the Band fold (languages) | [tests/results/e2e.json](tests/results/e2e.json), [fold-375.png](docs/evidence/fold-375.png), [dial-1280.png](docs/evidence/dial-1280.png) |
 | Contrast | every text colour on every background | [section](docs/evidence/README.md#contrast-wcag-21-aa-body-text-needs-451) |
 | Keyboard and motion | tab order on /abuot; reduced motion for the needle and the stamp | [tab order](docs/evidence/README.md#tab-order-on-abuot-first-30-stops), [reduced-motion.png](docs/evidence/reduced-motion.png), [C4.md](docs/evidence/C4.md) |
 | Buttons | 65 buttons on 8 pages share one computed style | [buttons-computed.tsv](docs/evidence/buttons-computed.tsv) |

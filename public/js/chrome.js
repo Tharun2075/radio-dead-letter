@@ -10,7 +10,7 @@ export async function initChrome() {
       if (b) i18n.setLang(b.dataset.lang);
     });
   }
-  // C9 M3: the "Tune ▾" fold is open on wide screens (CSS hides its summary), folded on phones.
+  // C9 M3: the "Band ▾" fold is open on wide screens (CSS hides its summary), folded on phones.
   // Browsers without ::details-content need the open attribute to show the content.
   const tune = document.getElementById("rdl-tune");
   if (tune && window.matchMedia) {

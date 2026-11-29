@@ -1,6 +1,6 @@
 /* Radio Dead Letter: shared styles. Colours are the PLAN.md section 6 tokens, verbatim. */
-@font-face { font-family: "Oswald"; src: url("/fonts/oswald-500-latin.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url("/fonts/oswald-500-latin.woff2") format("woff2"); font-weight: 500; font-display: optional; }
+@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-400-latin.woff2") format("woff2"); font-weight: 400; font-display: optional; }
 
 :root {
   color-scheme: dark;
@@ -186,16 +186,10 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
 .rdl-sitenav a:hover { color: var(--rdl-brass); border-bottom-color: var(--rdl-line); }
 .rdl-sitenav a[aria-current="page"] { color: var(--rdl-ink); border-bottom-color: var(--rdl-accent); }
 @media (max-width: 520px) {
-  body[data-rdl="page"] #rdl-top { padding: 8px 12px; gap: 8px; }
-  body[data-rdl="page"] #rdl-search { flex: 1 1 100%; order: 3; }
-  body[data-rdl="page"] #rdl-search label { flex-basis: 100%; }
-  body[data-rdl="page"] #rdl-search input { flex: 1 1 auto; width: auto; max-width: none; min-width: 0; }
-  body[data-rdl="page"] #rdl-sound { order: 1; margin-inline-start: 0; }
-  body[data-rdl="page"] #rdl-lang { order: 2; }
   .rdl-sitenav ul { padding: 4px 12px; gap: 0 16px; }
 }
 
-/* C9 M3: search and language sit behind one "Tune ▾" fold on phones (plain <details>, works without JS).
+/* Language sits behind one "Band ▾" fold on phones (plain <details>, works without JS); search stays out in the open.
    From 521 px up the fold is invisible: its summary hides and its content flows in the header row as before. */
 .rdl-tune > summary {
   display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 14px;
@@ -210,21 +204,22 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
   .rdl-tune::details-content { display: contents; content-visibility: visible; }
 }
 @media (max-width: 520px) {
-  body[data-rdl="404"] #rdl-top { padding: 8px 12px; gap: 8px; }
-  /* two rows: station line + Tune on top, Home/Back below */
-  body[data-rdl="404"] .rdl-station-line { flex: 1 1 0; min-width: 0; margin: 0; font-size: 12px; letter-spacing: .08em; }
-  body[data-rdl="404"] .rdl-nav { order: 2; flex: 1 1 100%; }
+  /* Phones: two rows on every page. Row 1: Home, Back, Sound, Band. Row 2: the search box and its key, always visible.
+     The station name rides in the h1 eyebrow just below, so the header station line rests here. */
+  #rdl-top { padding: 8px 10px; gap: 6px 4px; }
+  body[data-rdl="404"] .rdl-station-line { display: none; }
+  body[data-rdl="404"] .rdl-nav { flex: 0 0 auto; flex-wrap: nowrap; gap: 4px; }
   body[data-rdl="404"] #rdl-h1 { font-size: 26px; }
   body[data-rdl="404"] .rdl-nav .rdl-sub { display: none; }
-  body[data-rdl="404"] #rdl-sound { order: 1; }
-  .rdl-tune { order: 1; }
-  /* open: the summary stays top-right, search gets its own row, sound + languages share the next one */
+  body[data-rdl="page"] #rdl-sound { margin-inline-start: 0; }
+  .rdl-tune, .rdl-tune > summary { margin-inline-start: auto; }
+  #rdl-search { flex: 1 1 100%; flex-wrap: wrap; gap: 6px; }
+  #rdl-search input { flex: 1 1 0; width: auto; max-width: none; min-width: 6em; }
+  body[data-rdl="page"] #rdl-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #rdl-q-live { flex: 1 1 100%; }
+  /* open: the summary stays in row 1, the language keys get their own row above the search */
   .rdl-tune[open], .rdl-tune[open]::details-content { display: contents; }
-  .rdl-tune[open] > summary { order: 1; }
-  .rdl-tune[open] #rdl-search { order: 3; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid var(--rdl-line); }
-  .rdl-tune[open] #rdl-search input { flex: 1 1 auto; width: auto; max-width: none; min-width: 0; }
-  .rdl-tune[open] #rdl-lang { order: 4; }
-  .rdl-tune[open] #rdl-q-live { flex: 1 1 100%; }
+  .rdl-tune[open] #rdl-lang { flex: 1 1 100%; justify-content: flex-end; }
 }
 /* Wide screens: the 404 top bar stays one row. Hint lines sit under their button word, and the search box is narrower. */
 @media (min-width: 1240px) {
@@ -237,4 +232,40 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
   body[data-rdl="404"] .rdl-nav .rdl-sub { margin-inline-start: 0; font-size: 0.75rem; }
   body[data-rdl="404"] #rdl-search input { width: 7rem; min-width: 0; }
   body[data-rdl="404"] #rdl-search button, body[data-rdl="404"] #rdl-lang button, body[data-rdl="404"] #rdl-sound { white-space: nowrap; }
+}
+
+/* Receiver preset keys: Home, Back, Sound, the search key and the Band fold look like the chunky labelled keys
+   on a valve set. Engraved label in the display face, a heavier bottom edge, and a small indicator light
+   that glows brass when the key is the active one (current page, sound on, search box in use, band open). */
+#rdl-top #rdl-home, #rdl-top #rdl-back, #rdl-top #rdl-sound, #rdl-top #rdl-search button, #rdl-top .rdl-tune > summary {
+  position: relative; padding-inline: 24px 14px;
+  background: var(--rdl-bg); color: var(--rdl-ink);
+  border: 1px solid var(--rdl-line); border-bottom-width: 3px; border-radius: 3px;
+  box-shadow: inset 0 1px 0 var(--rdl-line);
+  font: 500 15px/1 var(--rdl-font-display); letter-spacing: .08em; text-transform: uppercase;
+  transition: border-color .15s, transform .08s;
+}
+#rdl-top #rdl-home::before, #rdl-top #rdl-back::before, #rdl-top #rdl-sound::before, #rdl-top #rdl-search button::before, #rdl-top .rdl-tune > summary::before {
+  content: ""; position: absolute; left: 9px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 50%; background: var(--rdl-line); box-shadow: inset 0 0 0 1px var(--rdl-muted);
+  transition: background-color .2s, box-shadow .2s;
+}
+#rdl-top #rdl-sound[aria-pressed="true"]::before, #rdl-top #rdl-home[aria-current="page"]::before,
+#rdl-top #rdl-search:focus-within button::before, #rdl-top .rdl-tune[open] > summary::before {
+  background: var(--rdl-brass); box-shadow: 0 0 6px var(--rdl-brass);
+}
+#rdl-top #rdl-sound[aria-pressed="true"] { color: var(--rdl-ink); border-color: var(--rdl-brass); }
+#rdl-top #rdl-home:hover, #rdl-top #rdl-back:hover, #rdl-top #rdl-sound:hover, #rdl-top #rdl-search button:hover, #rdl-top .rdl-tune > summary:hover { border-color: var(--rdl-brass); color: var(--rdl-ink); }
+#rdl-top #rdl-home:active, #rdl-top #rdl-back:active, #rdl-top #rdl-sound:active, #rdl-top #rdl-search button:active, #rdl-top .rdl-tune > summary:active { transform: translateY(2px); border-bottom-width: 1px; }
+#rdl-top #rdl-home:focus-visible, #rdl-top #rdl-back:focus-visible, #rdl-top #rdl-sound:focus-visible, #rdl-top #rdl-search button:focus-visible, #rdl-top .rdl-tune > summary:focus-visible { outline: 2px solid var(--rdl-accent); outline-offset: 2px; }
+#rdl-top .rdl-sub { font-family: var(--rdl-font-body); text-transform: none; letter-spacing: normal; }
+@media (prefers-reduced-motion: reduce) {
+  #rdl-top #rdl-home, #rdl-top #rdl-back, #rdl-top #rdl-sound, #rdl-top #rdl-search button, #rdl-top .rdl-tune > summary,
+  #rdl-top #rdl-home::before, #rdl-top #rdl-back::before, #rdl-top #rdl-sound::before, #rdl-top #rdl-search button::before, #rdl-top .rdl-tune > summary::before { transition: none; }
+  #rdl-top #rdl-home:active, #rdl-top #rdl-back:active, #rdl-top #rdl-sound:active, #rdl-top #rdl-search button:active, #rdl-top .rdl-tune > summary:active { transform: none; }
+}
+@media (max-width: 520px) {
+  /* phone keys: the indicator light moves to the top-left corner so the label keeps the full key width */
+  #rdl-top #rdl-home, #rdl-top #rdl-back, #rdl-top #rdl-sound, #rdl-top #rdl-search button, #rdl-top .rdl-tune > summary { padding-inline: 9px; font-size: 14px; letter-spacing: .04em; white-space: nowrap; }
+  #rdl-top #rdl-home::before, #rdl-top #rdl-back::before, #rdl-top #rdl-sound::before, #rdl-top #rdl-search button::before, #rdl-top .rdl-tune > summary::before { left: 4px; top: 4px; margin-top: 0; width: 5px; height: 5px; }
 }
