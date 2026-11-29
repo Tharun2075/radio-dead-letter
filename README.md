@@ -9,12 +9,12 @@ Radio Dead Letter is a night station that went silent mid-sentence. Every missin
 
 ## Demo video
 
-[Watch the 57 s demo](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (silent, captions burned in; also on the About page).
+[Watch the 59 s demo](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (silent, captions burned in; also on the About page).
 
-- 0:03 a nonsense URL returns a real HTTP 404
-- 0:14 the dial and the guess list find the closest real pages
-- 0:26 a typo (/abuot) recovers to About; 0:32 English, Hindi, Telugu
-- 0:37 below 400.0 kHz the secret opens; 0:45 the same page on a phone
+- 0:05 a nonsense URL returns a real HTTP 404 and Nila quotes the typed word
+- 0:11 the dial and the guess list find the closest real pages; 0:21 a second visit continues the story
+- 0:25 English, Hindi, Telugu; 0:30 a typo (/abuot) recovers to About
+- 0:35 the riddle, below 400.0 kHz the secret opens; 0:45 fragment 12 of 12, SIGNED OFF; 0:50 the same page on a phone
 
 ## How it helps when you are lost
 

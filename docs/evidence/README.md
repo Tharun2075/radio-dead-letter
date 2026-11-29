@@ -100,3 +100,5 @@ The one expected console line is the browser logging the 404 status of the page 
 ## Cycle 4
 
 Cycle 4 proof (buttons, network dumps for /abuot, /weather/mooon, /zz-nonsense-qq, visits 1-3, the 13th fragment, reduced motion, 375 px fold, video colours): [C4.md](C4.md). Four-panel image: [four-panel.png](four-panel.png).
+
+Cycle 5 video (re-recorded in the lock accent #F46454, story chain and SIGNED OFF shown, 58.6 s, silent): colour table [video-colours.md](video-colours.md); the four-panel image is cut from this video.

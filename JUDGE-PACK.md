@@ -9,14 +9,14 @@ Radio Dead Letter is a night station that went silent mid-sentence. Every missin
 | Nonsense URL (no close match) | https://radio-dead-letter.pages.dev/zzqxkv |
 | Source code | https://github.com/Tharun2075/radio-dead-letter |
 | Story | [STORY.md](STORY.md) |
-| Demo video | [radio-dead-letter-60s.mp4](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (57 s, also on /about/), timestamps below |
+| Demo video | [radio-dead-letter-60s.mp4](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (59 s, also on /about/), timestamps below |
 
 ## Demo video timestamps
 
-- 0:03 a nonsense URL returns a real HTTP 404
-- 0:14 the dial and the guess list find the closest real pages
-- 0:26 a typo (/abuot) recovers to About; 0:32 English, Hindi, Telugu
-- 0:37 below 400.0 kHz the secret opens; 0:45 the same page on a phone
+- 0:05 a nonsense URL returns a real HTTP 404 and Nila quotes the typed word
+- 0:11 the dial and the guess list find the closest real pages; 0:21 a second visit continues the story
+- 0:25 English, Hindi, Telugu; 0:30 a typo (/abuot) recovers to About
+- 0:35 the riddle, below 400.0 kHz the secret opens; 0:45 fragment 12 of 12, SIGNED OFF; 0:50 the same page on a phone
 
 Stills: [real 404](docs/screenshots/still-1-real-404.png), [Hindi](docs/screenshots/still-2-hindi.png), [secret](docs/screenshots/still-3-secret.png).
 
