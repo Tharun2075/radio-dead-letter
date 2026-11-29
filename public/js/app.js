@@ -8,6 +8,7 @@ const norm = normalise(location.pathname);
 
 $("rdl-path").textContent = decodeSafe(location.pathname);
 const noHistory = upgradeBack();
+let weak = false;
 if (!navigator.onLine) $("rdl-offline").hidden = false;
 let i18n = null;
 try { i18n = await initChrome(); } catch (e) { /* plain English page stays */ }
@@ -24,6 +25,8 @@ try {
 
 if (sitemap) {
   const ranked = guess(path, sitemap);
+  weak = !!ranked.weak;
+  if (i18n && weak) translateDynamic();
   renderGuesses(ranked, sitemap);
   tryLoad("/js/search.js", (m) => m.initLive($("rdl-q"), $("rdl-q-live"), sitemap));
   tryLoad("/js/strip.js", (m) => m.initStrip($("rdl-strip"), deadFrequency(norm), decodeSafe(location.pathname)));
@@ -37,10 +40,10 @@ if (sitemap) {
 
 // Strings that hold live parts (the typed path, the back fallback) are rebuilt here, not by data-i18n.
 function translateDynamic() {
-  const [before, after = ""] = i18n.t("explain", { path: "\u0000" }).split("\u0000");
+  const [before, after = ""] = i18n.t(weak ? "explain_weak" : "explain", { path: "\u0000" }).split("\u0000");
   $("rdl-explain").replaceChildren(before, $("rdl-path"), after);
   $("rdl-offline").textContent = i18n.t("offline");
-  if (noHistory) $("rdl-back").textContent = i18n.t("back_nohistory");
+  if (noHistory) $("rdl-back-text").textContent = i18n.t("back_nohistory");
 }
 
 function decodeSafe(s) {
@@ -54,8 +57,9 @@ function upgradeBack() {
   if (sameOrigin && history.length > 1) {
     back.addEventListener("click", (e) => { e.preventDefault(); history.back(); });
   } else {
-    back.textContent = "Back (no earlier page: home)";
-    back.removeAttribute("data-i18n");
+    const label = $("rdl-back-text");
+    label.textContent = "Back (no earlier page: home)";
+    label.removeAttribute("data-i18n");
     return true;
   }
   return false;

@@ -594,3 +594,39 @@
 @keyframes rdl-lamp-flicker { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.25; } }
 @media (prefers-reduced-motion: reduce) { .rdl-lamp-bulb { transition: none; animation: none !important; } }
 .rdl-frag-mark { position: absolute; bottom: 2px; width: 2px; height: 0.4rem; background-color: var(--rdl-brass); opacity: 0.6; transform: rotate(12deg); pointer-events: none; }
+
+/* C7: first-visit tuning cue + low-end teaser (decorative, aria-hidden). Full token colours, no opacity on text. */
+.rdl-cue-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block: 0.15rem 0;
+  font-family: var(--rdl-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.rdl-scale-tease { color: var(--rdl-muted); }
+.rdl-tune-cue {
+  color: var(--rdl-brass);
+  animation: rdl-cue-nudge 1.6s ease-in-out 3;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+.rdl-tune-cue.rdl-cue-done { opacity: 0; visibility: hidden; }
+@keyframes rdl-cue-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rdl-tune-cue { animation: none; transition: none; }
+}
+
+/* C7: intercepted letters from earlier listeners (text only). */
+.rdl-intercepts {
+  margin-block: 0.75rem 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 2px solid var(--rdl-brass);
+  background: var(--rdl-surface);
+}
+.rdl-intercept-head { margin: 0 0 0.35rem; color: var(--rdl-muted); font-size: 0.9375rem; }
+.rdl-intercept { display: block; color: var(--rdl-ink); font-style: italic; overflow-wrap: anywhere; }
+.rdl-intercept + .rdl-intercept { margin-top: 0.35rem; }

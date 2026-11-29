@@ -1,5 +1,6 @@
 import { t, FRAGMENTS, SECRET_FRAGMENT, getLang } from '/js/i18n.js';
 import { setStatic, lockTone, tick, morse, isOn } from '/js/sound.js';
+import { check as checkNote } from '/js/guestbook.js';
 
 function readStorage(key, fallback) {
   try {
@@ -280,7 +281,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     id: 'rdl-station',
     for: 'rdl-dial',
     className: 'rdl-station',
-    'aria-live': 'polite'
+    'aria-live': 'off' // announced once on settle by #rdl-sr-live
   }, t('station_none'));
 
   readoutBox.append(khzOut, stationOut);
@@ -311,7 +312,54 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   const storyP = el('p', { id: 'rdl-story', className: 'rdl-story' });
   const word = pathWord(path);
 
-  section.append(headerRow, dialLabel, dialWrap, hintSpan, controlsRow, operatorP, storyP, fragQuote, forwardP, visitsP);
+  // First-visit cue and a faint teaser at the low end of the scale; both decorative, the hint button stays the real clue.
+  const cueRow = el('div', { className: 'rdl-cue-row', 'aria-hidden': 'true' });
+  const teaseSpan = el('span', { className: 'rdl-scale-tease' }, t('tease'));
+  const cueSpan = el('span', { className: 'rdl-tune-cue' }, t('tune_cue'));
+  cueRow.append(teaseSpan, cueSpan);
+  const dropCue = () => {
+    cueSpan.classList.add('rdl-cue-done');
+    ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => document.removeEventListener(ev, dropCue, true));
+  };
+  ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, dropCue, { capture: true, passive: true }));
+  // One polite announcement after the needle settles, never while dragging.
+  const srLive = el('p', { id: 'rdl-sr-live', className: 'rdl-sr-only', 'aria-live': 'polite' });
+  let announceTimer = 0;
+  function announceTune(pos, khzStr, lockedSt) {
+    window.clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => {
+      const what = lockedSt ? t('title_' + lockedSt.id) : t('dead_air');
+      let msg = t('sr_tuned', { khz: khzStr, what });
+      if (pos === 50) {
+        const line = (getFragmentStrings().body.match(/^[^.!?।]+[.!?।]?/) || [''])[0];
+        if (line) msg += ' ' + t('sr_fragment', { line });
+      }
+      srLive.textContent = msg;
+    }, 800);
+  }
+  // Intercepted letters: from the second visit on, Nila forwards one or two notes from the guestbook. Text only.
+  const interceptBox = el('div', { id: 'rdl-intercepts', className: 'rdl-intercepts', hidden: true });
+  let intercepted = [];
+  function renderIntercepts() {
+    if (!intercepted.length) { interceptBox.hidden = true; return; }
+    const head = el('p', { className: 'rdl-intercept-head' }, t('intercept_head'));
+    interceptBox.replaceChildren(head, ...intercepted.map((n) => el('q', { className: 'rdl-intercept' }, n)));
+    interceptBox.hidden = false;
+  }
+  if (visitCount >= 2) {
+    fetch('/api/notes', { headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : { notes: [] }))
+      .then((body) => {
+        const ok = (body.notes || []).map((n) => String((n && n.t) || '').trim()).filter((x) => x && !checkNote(x));
+        if (!ok.length) return;
+        const start = visitCount % ok.length;
+        intercepted = [ok[start], ok[(start + 1) % ok.length]].filter((x, i, a) => a.indexOf(x) === i).slice(0, visitCount >= 3 ? 2 : 1);
+        renderIntercepts();
+      })
+      .catch(() => { /* offline or KV empty: no letters, page unchanged */ });
+  }
+
+  section.append(headerRow, dialLabel, dialWrap, cueRow, hintSpan, controlsRow, operatorP, storyP, fragQuote, forwardP, visitsP, interceptBox, srLive);
   section.hidden = false;
 
   function getFragmentStrings() {
@@ -375,8 +423,9 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     if (!h1) return;
     const signedOff = heardCount >= 12 || visitCount >= 13 || secretKept;
     const key = signedOff ? 'h1_signed' : visitCount >= 2 ? 'h1_return' : 'h1';
-    h1.removeAttribute('data-i18n'); // re-rendered on rdl:lang with the visit number
-    h1.textContent = t(key, { n: visitCount });
+    const target = document.getElementById('rdl-h1-text') || h1; // the station kicker stays
+    target.removeAttribute('data-i18n'); // re-rendered on rdl:lang with the visit number
+    target.textContent = t(key, { n: visitCount });
   }
 
   function renderLamp(pos, lockedSt) {
@@ -542,6 +591,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
 
     const newLockedId = lockedSt ? lockedSt.id : null;
     if (!silent && changed) {
+      announceTune(pos, khzStr, lockedSt);
       tick();
       if (newLockedId && newLockedId !== lastLockedId) {
         lockTone();
@@ -662,6 +712,9 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
 
   // Language switch listener
   document.addEventListener('rdl:lang', () => {
+    teaseSpan.textContent = t('tease');
+    cueSpan.textContent = t('tune_cue');
+    renderIntercepts();
     titleEl.textContent = t('station');
     recText.textContent = t('rec');
     dialLabel.textContent = t('dial_label');

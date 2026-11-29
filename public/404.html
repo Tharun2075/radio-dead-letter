@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nothing on this frequency (404) · Radio Dead Letter</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="This address does not exist on Radio Dead Letter. The closest pages are listed here.">
+<meta name="description" content="This address does not exist on Radio Dead Letter. Pages that may help are listed here.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/oswald-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -17,13 +17,13 @@
 <header id="rdl-top">
   <p class="rdl-station-line" data-i18n="station">RADIO DEAD LETTER · <b>404 kHz</b> · OFF AIR</p>
   <nav class="rdl-nav" aria-label="Way out">
-    <a id="rdl-home" href="/" data-i18n="home">Home</a>
-    <a id="rdl-back" href="/" data-i18n="back">Back</a>
+    <a id="rdl-home" href="/"><span data-i18n="home">Home</span><span class="rdl-sub" data-i18n="home_sub"> · back to base frequency</span></a>
+    <a id="rdl-back" href="/"><span id="rdl-back-text" data-i18n="back">Back</span><span class="rdl-sub" data-i18n="back_sub"> · rewind signal</span></a>
   </nav>
   <form id="rdl-search" action="/search/" method="get" role="search">
     <label for="rdl-q" class="rdl-skip" data-i18n="search_label">Search the site</label>
     <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" aria-controls="rdl-q-live">
-    <button class="rdl-btn" type="submit" data-i18n="search_button">Search</button>
+    <button class="rdl-btn" type="submit"><span data-i18n="search_button">Search</span><span class="rdl-sub" data-i18n="search_sub"> · scan the band</span></button>
     <ul id="rdl-q-live" class="rdl-q-live" aria-live="polite" hidden></ul>
   </form>
   <button id="rdl-sound" type="button" aria-pressed="false" hidden>Sound: off</button>
@@ -34,7 +34,7 @@
   </nav>
 </header>
 <main id="rdl-main">
-  <h1 id="rdl-h1" data-i18n="h1">Page not found. Nothing is broadcasting at this address.</h1>
+  <h1 id="rdl-h1"><span class="rdl-kicker">Radio Dead Letter · 404 kHz</span> <span id="rdl-h1-text" data-i18n="h1">Page not found. Nothing is broadcasting at this address.</span></h1>
   <div id="rdl-strip" class="rdl-strip" aria-hidden="true">
     <div class="rdl-strip-dial">
       <span class="rdl-strip-mark">404.0</span>
@@ -43,7 +43,7 @@
     <p class="rdl-strip-readout"><span id="rdl-strip-khz">404.0 kHz</span> <span class="rdl-strip-air">dead air</span> <span class="rdl-meter"><i></i><i></i><i></i><i></i><i></i></span></p>
     <p class="rdl-postmark"><span>Returned to sender</span> <span id="rdl-postmark-line">No such address</span></p>
   </div>
-  <p id="rdl-explain">The page <code id="rdl-path">you asked for</code> does not exist on this site (error 404). It may have moved, or the link has a typo. The pages closest to what you typed are listed below.</p>
+  <p id="rdl-explain">The page <code id="rdl-path">you asked for</code> does not exist on this site (error 404). It may have moved, or the link has a typo. Pages that may help are listed below.</p>
   <p id="rdl-offline" hidden>You are offline. These suggestions come from the copy saved on your device.</p>
 
   <h2 id="rdl-guesses-h" data-i18n="guesses_title">Closest pages</h2>

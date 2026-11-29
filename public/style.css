@@ -30,7 +30,9 @@ body {
 a { color: var(--rdl-brass); text-underline-offset: 3px; }
 a:hover { color: var(--rdl-ink); }
 :focus-visible { outline: 3px solid var(--rdl-brass); outline-offset: 2px; }
-[hidden] { display: none !important; }
+[hidden]:not(#rdl-lang):not(#rdl-sound) { display: none !important; }
+/* C7: language and sound buttons keep their space before JS reveals them, so the header never grows (no layout shift). */
+#rdl-lang[hidden], #rdl-sound[hidden] { visibility: hidden; }
 .rdl-skip { position: absolute; left: -999px; top: 0; }
 .rdl-skip:focus { left: 8px; top: 8px; z-index: 10; background: var(--rdl-surface); padding: 10px 14px; }
 
@@ -150,3 +152,17 @@ body[data-rdl="404"] #rdl-main { min-height: 100vh; min-height: 100svh; }
 .rdl-q-live li { margin: 0; }
 .rdl-q-live a { display: inline-block; min-height: 44px; padding: 10px 0; }
 #rdl-search { flex-wrap: wrap; }
+
+/* C7: station kicker inside the h1 and station-voice subtitles after plain button words. */
+.rdl-kicker {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--rdl-font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  color: var(--rdl-brass);
+}
+.rdl-sub { margin-inline-start: 0.3em; font-size: 0.8125rem; font-weight: 400; color: var(--rdl-muted); }
+.rdl-btn .rdl-sub { color: inherit; }
