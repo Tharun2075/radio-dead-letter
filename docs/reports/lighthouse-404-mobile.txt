@@ -1,14 +1,14 @@
-Lighthouse 13.5.0 | https://radio-dead-letter.pages.dev/weather/mooon | mobile | 2026-11-29T13:05:02.620Z
+Lighthouse 13.5.0 | https://radio-dead-letter.pages.dev/abuot | mobile | 2026-11-29T17:55:05.697Z
 Run with --ignore-status-code: the page answers HTTP 404 on purpose, and Lighthouse refuses 404 pages otherwise.
 Performance: 100
 Accessibility: 100
 Best Practices: 96
 SEO: 54
-  First Contentful Paint: 0.8 s
+  First Contentful Paint: 1.0 s
   Largest Contentful Paint: 1.0 s
   Total Blocking Time: 0 ms
-  Cumulative Layout Shift: 0.059
-  Speed Index: 0.8 s
+  Cumulative Layout Shift: 0
+  Speed Index: 1.0 s
 Points lost, all by design on a 404 page:
   SEO is-crawlable: the 404 page carries noindex so wrong URLs never enter search results.
   SEO http-status-code: the page returns 404, which is the point of the page.

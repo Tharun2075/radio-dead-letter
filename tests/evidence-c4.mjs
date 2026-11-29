@@ -11,7 +11,7 @@ const OUT = new URL('../docs/evidence/', import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
 const PATHS = ['/abuot', '/weather/mooon', '/zz-nonsense-qq'];
 const PAGES = ['/abuot', '/', '/about/', '/schedule/', '/archive/', '/operators/', '/search/', '/demo/'];
-const md = [`# Cycle 4 evidence (from ${BASE}, ${new Date().toISOString()})`, ''];
+const md = [`# Live evidence (from ${BASE}, ${new Date().toISOString()})`, ''];
 const browser = process.env.CDP_URL ? await pw.chromium.connectOverCDP(process.env.CDP_URL) : await pw.chromium.launch();
 const fresh = (opts = {}) => browser.newContext({ viewport: { width: 1280, height: 900 }, ...opts });
 const cell = (v) => String(v).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();

@@ -77,7 +77,7 @@ cache-control: no-store
 | Guess unit tests | 34 cases: 30 typo and old-route cases 30/30 top-1, 30/30 top-3; 4 case and trailing-slash typos (/Archive/, /About/, /SCHEDULE, /operators//) 4/4 top-1, table in [docs/evidence/README.md](docs/evidence/README.md) | gate >= 27/30 top-1, new cases all top-1 | `npm test` (local server, no network); `npm run test:live` for the live site |
 
 The one red line in the console is Chrome's own report that the page answered with status 404, which is the real 404 this page is meant to give. It is not a script error: there are 0 script errors ([console-script-errors.json](docs/evidence/console-script-errors.json)), and Lighthouse lists that single line with source "network" ([lh-live-404.json](docs/evidence/lh-live-404.json), audit errors-in-console). The same line is why the load step shows Best Practices 95.
-LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile (earlier live run).
+Live 404 on mobile, 3 Lighthouse runs at 2026-11-29T17:55Z: Perf 100, A11y 100, LCP 1.0 s, CLS 0 to 0.043, TBT 0 to 10 ms.
 
 ## Screenshots
 
