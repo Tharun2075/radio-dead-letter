@@ -5,6 +5,8 @@ Built for the 404 Hackathon (haX.baby), world: Haunted / The Last Transmission.
 
 - Live: https://radio-dead-letter.pages.dev
 - Broken URL to try: https://radio-dead-letter.pages.dev/weather/mooon
+- Judge pack (links, curl checks, test numbers): [JUDGE-PACK.md](JUDGE-PACK.md)
+- Source: https://github.com/Tharun2075/radio-dead-letter
 
 ## How it helps when you are lost
 
@@ -14,14 +16,28 @@ Built for the 404 Hackathon (haX.baby), world: Haunted / The Last Transmission.
 
 ## How to run
 
-    npx wrangler pages dev public      # pages, Functions and the guestbook KV, locally
-    npx http-server public             # any static server also works; the guestbook then saves on your device only
+From a fresh clone, three commands (needs Node 18+):
+
+    git clone https://github.com/Tharun2075/radio-dead-letter.git
+    cd radio-dead-letter
+    npx wrangler pages dev public      # open http://localhost:8788/any/wrong/path
+
+Any static server also works (`npx http-server public`); the guestbook then saves on your device only.
 
 Tests:
 
     npm test                                               # guess unit tests (30 typo and old-route cases)
     bash tests/status.sh https://radio-dead-letter.pages.dev   # 25 bad paths answer 404, 14 real paths answer 200
-    CDP_URL=http://127.0.0.1:<port> node tests/e2e.mjs https://radio-dead-letter.pages.dev   # browser checks + axe
+    CDP_URL=http://127.0.0.1:<port> node tests/e2e.mjs https://radio-dead-letter.pages.dev   # 27 browser checks + axe
+
+## Screenshots
+
+| | Phone, 390 px | Laptop, 1280 px |
+|---|---|---|
+| 404 page (`/weather/mooon`) | ![404 on a phone](docs/screenshots/404-390.png) | ![404 on a laptop](docs/screenshots/404-1280.png) |
+| Home | ![home on a phone](docs/screenshots/home-390.png) | ![home on a laptop](docs/screenshots/home-1280.png) |
+
+Colours and fonts: [docs/brand.md](docs/brand.md).
 
 ## How it works
 
@@ -46,9 +62,15 @@ See [STORY.md](STORY.md).
 
 ## Tests run
 
-Status script over 25 + 14 paths, 30-case guess set, axe-core (0 serious or critical issues on the 404 page
-and home), Lighthouse mobile, and Playwright checks for sound, languages, the secret, keyboard path,
-reduced motion, JavaScript off and offline. Results are in `tests/results/`. Tested by the team only.
+Saved output from the live site, 29 Nov 2026:
+
+- [tests/results/status.txt](tests/results/status.txt): 25 nonsense paths answer 404, 14 real paths answer 200 (39/39).
+- [tests/results/e2e.txt](tests/results/e2e.txt): 27/27 browser checks (sound, languages, secret by Home and by Page Down,
+  Tab path, phone dial strip above the fold, live filter, "No close match" list, reduced motion, JavaScript off, offline, 0 console errors).
+- [docs/reports/axe-404.txt](docs/reports/axe-404.txt): axe-core 4.13 on a 404 path, 0 violations at 390 px and 1280 px.
+- [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt): Lighthouse mobile on a 404 path,
+  Performance 100, Accessibility 100, Best Practices 96, SEO 54 (the page is noindex and answers 404 on purpose; [full report](docs/reports/lighthouse-404-mobile.report.html)).
+- `npm test`: 30-case guess set. Tested by the team only.
 
 ## AI tools used and what for
 

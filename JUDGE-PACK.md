@@ -1,0 +1,89 @@
+# Judge pack: Radio Dead Letter, 404 kHz
+
+404 Hackathon (haX.baby). World: Haunted / The Last Transmission.
+
+| What | Link |
+|---|---|
+| Live site | https://radio-dead-letter.pages.dev |
+| A broken URL (start here) | https://radio-dead-letter.pages.dev/weather/mooon |
+| Nonsense URL (no close match) | https://radio-dead-letter.pages.dev/zzqxkv |
+| Source code | https://github.com/Tharun2075/radio-dead-letter |
+| Story | [STORY.md](STORY.md) |
+| Demo video | none; the live page is the demo |
+
+## It is a real 404
+
+Every wrong address gets HTTP 404 from Cloudflare Pages (not a 200 page with "404" written on it):
+
+```
+$ curl -sI https://radio-dead-letter.pages.dev/zzqxkv
+HTTP/2 404 
+content-type: text/html; charset=utf-8
+cache-control: no-store
+
+$ curl -sI https://radio-dead-letter.pages.dev/wp-admin.php
+HTTP/2 404 
+content-type: text/html; charset=utf-8
+cache-control: no-store
+
+$ curl -sI https://radio-dead-letter.pages.dev/%7Enobody/../x
+HTTP/2 404 
+content-type: text/html; charset=utf-8
+cache-control: no-store
+
+```
+
+## What to try in one minute
+
+1. Open the broken URL. The h1 says plainly that nothing is broadcasting there; the dial strip under it shows
+   your dead frequency and your wrong address returned to sender with a postmark.
+2. Move the pointer (or tap): the needle leans toward you and the signal meter lights up near the dead frequency.
+3. The list below puts the pages you most likely meant first. Type in the Search box to filter all pages live.
+4. Turn the big dial (drag, arrows, Page Up / Page Down). Each wrong address tunes in a different fragment of the last broadcast.
+5. The red note says "something still breathes below 400.0": turn the dial all the way left (Home, or Page Down 3 to 7 times) for the 13th fragment.
+6. Sound is off until you press "Sound: off". Hindi and Telugu at the top. Works with JavaScript off and offline.
+
+## Test results (live site, 29 Nov 2026)
+
+| Test | Result | Target | Saved output |
+|---|---|---|---|
+| Status script | 39/39 (25 nonsense paths 404, 14 real 200) | all pass | [tests/results/status.txt](tests/results/status.txt) |
+| Browser checks (Playwright) | 27/27 | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
+| axe-core 4.13 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
+| Lighthouse 13.5 mobile, 404 path | Perf 100, A11y 100, Best Practices 96, SEO 54 | A11y >= 95 | [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt) |
+| Guess unit tests | 30 typo and old-route cases | all pass | `npm test` |
+
+SEO 54 and Best Practices 96 are by design: the 404 page is noindex, answers 404, and Chrome logs that 404 status.
+LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile.
+
+## Screenshots
+
+- 404 page, phone 390 px: [docs/screenshots/404-390.png](docs/screenshots/404-390.png)
+- 404 page, laptop 1280 px: [docs/screenshots/404-1280.png](docs/screenshots/404-1280.png)
+- Home, phone 390 px: [docs/screenshots/home-390.png](docs/screenshots/home-390.png)
+- Home, laptop 1280 px: [docs/screenshots/home-1280.png](docs/screenshots/home-1280.png)
+
+## Story
+
+Radio Dead Letter was a small night station that read out letters nobody could deliver. Every night at
+404 kHz, the operator, Nila, read them aloud.
+One night the station went silent, mid-sentence.
+
+On this site, a missing page is that dead frequency. When you type an address that does not exist,
+you land on the station's old receiver. It still does the one job it always did: it forwards lost
+things. It tells you plainly that the page is not here, and the dial puts the pages you most likely
+meant closest to your dead frequency, so a small turn finds your page.
+
+Each wrong address brings in a different fragment of the final broadcast, so a third visit still
+surprises. Twelve fragments are easy to find. The thirteenth is hidden: a red-ink note says something
+still breathes below 400.0. Turn the dial all the way down and you hear the last thing Nila said.
+
+You can leave a message on the frequency for the next lost visitor. Messages fade after ninety days,
+like the signal did.
+
+We built it with plain HTML, CSS and JavaScript, no framework. Cloudflare Pages serves a real 404 page,
+a small function keeps the guestbook, Web Audio makes the static, and a service worker keeps the receiver
+working offline.
+
+Claude Code wrote code, copy and tests with us; Gemini drafted the first Hindi and Telugu lines and
+receiver parts. Next we would add more fragments and voice for the operator.
