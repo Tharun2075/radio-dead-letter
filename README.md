@@ -44,7 +44,7 @@ and `npx playwright install chromium` once (the browser the e2e checks use).
     npm run test:status                # 25 bad paths answer 404, 14 real paths answer 200 (live site by default)
     npm run test:e2e                   # browser checks at 375, 390 and 1280 px, plus axe (live by default)
 
-`npm test` ends with 39/39 status checks, the guess tests passing, 85/85 browser checks, check-counts passing and this summary:
+`npm test` ends with 39/39 status checks, the guess tests passing, 78/78 browser checks, check-counts passing and this summary:
 
     == summary ==
     PASS status
@@ -66,7 +66,7 @@ If the browser tests say Chromium is missing, run `npx playwright install chromi
 Saved output from the live site, 29 Nov 2026:
 
 - [tests/results/status.txt](tests/results/status.txt): 25 nonsense paths answer 404, 14 real paths answer 200 (39/39 status checks).
-- [tests/results/e2e.txt](tests/results/e2e.txt): 85/85 browser checks at 375, 390 and 1280 px, including JavaScript off (sound, languages, secret by Home and by Page Down,
+- [tests/results/e2e.txt](tests/results/e2e.txt): 78/78 browser checks at 375, 390 and 1280 px, including JavaScript off (sound, languages, secret by Home and by Page Down,
   Tab path, phone dial strip above the fold, live filter, "No close match" list, reduced motion, JavaScript off, offline, 0 console errors).
 - [docs/reports/axe-404.txt](docs/reports/axe-404.txt): axe-core 4.14.1 on a 404 path, 0 violations at 390 px and 1280 px.
 - [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt): Lighthouse category scores for home and a 404 path,

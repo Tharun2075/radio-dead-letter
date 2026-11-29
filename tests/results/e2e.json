@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:57974",
-  "at": "2026-11-29T20:16:33.405Z",
+  "base": "http://127.0.0.1:50164",
+  "at": "2026-11-29T19:47:12.808Z",
   "results": [
     {
       "name": "404 status",
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 196768,
+      "value": 195459,
       "target": "<307200"
     },
     {
@@ -71,11 +71,11 @@
       "value": {
         "hi": [
           "hi",
-          "रेडियो डेड लेटर · खोई चिट्ठियाँ, आगे भेजी गईं 403.2 kHz पर सन्नाटा: इस पते वाला पेज नहीं मिला।"
+          "Radio Dead Letter · 404 kHz 403.2 kHz पर सन्नाटा: इस पते वाला पेज नहीं मिला।"
         ],
         "te": [
           "te",
-          "రేడియో డెడ్ లెటర్ · పోయిన ఉత్తరాలు, ముందుకు పంపబడతాయి 403.2 kHz పై నిశ్శబ్దం: ఈ చిరునామాలోని పేజీ దొరకలేదు."
+          "Radio Dead Letter · 404 kHz 403.2 kHz పై నిశ్శబ్దం: ఈ చిరునామాలోని పేజీ దొరకలేదు."
         ]
       },
       "target": "lang attr + h1 change"
@@ -252,7 +252,7 @@
     {
       "name": "h1 says page not found",
       "pass": true,
-      "value": "Radio Dead Letter · lost letters, forwarded Dead air on 403.2 kHz: the page at this address was not found.",
+      "value": "Radio Dead Letter · 404 kHz Dead air on 403.2 kHz: the page at this address was not found.",
       "target": "contains 'not found'"
     },
     {
@@ -312,7 +312,7 @@
       "pass": true,
       "value": {
         "running": 0,
-        "chars": 101
+        "chars": 90
       },
       "target": "0 running, full text"
     },
@@ -563,7 +563,7 @@
       "value": {
         "header": 111,
         "qVisible": true,
-        "h1": "Radio Dead Letter · lost letters, forwarded Dead air on 403.2 kHz: the page at this address was not found."
+        "h1": "Radio Dead Letter · 404 kHz Dead air on 403.2 kHz: the page at this address was not found."
       },
       "target": "visible, <=150, eyebrow + plain h1"
     },
@@ -749,108 +749,6 @@
         "innerW": 1280
       },
       "target": "scrollWidth <= innerWidth"
-    },
-    {
-      "name": "en: h1 keeps the plain not-found clause on visits 1-3, <=3 lines at 375",
-      "pass": true,
-      "value": [
-        [
-          "Dead air on 403.2 kHz: the page at this address was not found.",
-          3
-        ],
-        [
-          "Dead air again · night 2: this page was not found.",
-          2
-        ],
-        [
-          "Dead air again · night 3: this page was not found.",
-          2
-        ]
-      ],
-      "target": "clause on every visit"
-    },
-    {
-      "name": "en: title starts with the dead frequency, eyebrow names the station",
-      "pass": true,
-      "value": {
-        "h1": "Dead air again · night 3: this page was not found.",
-        "lines": 2,
-        "title": "Dead frequency 403.2 kHz · Radio Dead Letter",
-        "kicker": "Radio Dead Letter · lost letters, forwarded"
-      },
-      "target": "title + eyebrow twist"
-    },
-    {
-      "name": "hi: h1 keeps the plain not-found clause on visits 1-3, <=3 lines at 375",
-      "pass": true,
-      "value": [
-        [
-          "403.2 kHz पर सन्नाटा: इस पते वाला पेज नहीं मिला।",
-          2
-        ],
-        [
-          "फिर सन्नाटा · रात 2: यह पेज नहीं मिला।",
-          2
-        ],
-        [
-          "फिर सन्नाटा · रात 3: यह पेज नहीं मिला।",
-          2
-        ]
-      ],
-      "target": "clause on every visit"
-    },
-    {
-      "name": "hi: title starts with the dead frequency, eyebrow names the station",
-      "pass": true,
-      "value": {
-        "h1": "फिर सन्नाटा · रात 3: यह पेज नहीं मिला।",
-        "lines": 2,
-        "title": "मृत फ़्रीक्वेंसी 403.2 kHz · रेडियो डेड लेटर",
-        "kicker": "रेडियो डेड लेटर · खोई चिट्ठियाँ, आगे भेजी गईं"
-      },
-      "target": "title + eyebrow twist"
-    },
-    {
-      "name": "te: h1 keeps the plain not-found clause on visits 1-3, <=3 lines at 375",
-      "pass": true,
-      "value": [
-        [
-          "403.2 kHz పై నిశ్శబ్దం: ఈ చిరునామాలోని పేజీ దొరకలేదు.",
-          3
-        ],
-        [
-          "మళ్ళీ నిశ్శబ్దం · రాత్రి 2: ఈ పేజీ దొరకలేదు.",
-          2
-        ],
-        [
-          "మళ్ళీ నిశ్శబ్దం · రాత్రి 3: ఈ పేజీ దొరకలేదు.",
-          2
-        ]
-      ],
-      "target": "clause on every visit"
-    },
-    {
-      "name": "te: title starts with the dead frequency, eyebrow names the station",
-      "pass": true,
-      "value": {
-        "h1": "మళ్ళీ నిశ్శబ్దం · రాత్రి 3: ఈ పేజీ దొరకలేదు.",
-        "lines": 2,
-        "title": "మృత ఫ్రీక్వెన్సీ 403.2 kHz · రేడియో డెడ్ లెటర్",
-        "kicker": "రేడియో డెడ్ లెటర్ · పోయిన ఉత్తరాలు, ముందుకు పంపబడతాయి"
-      },
-      "target": "title + eyebrow twist"
-    },
-    {
-      "name": "five wrong addresses in a row: five different fragments",
-      "pass": true,
-      "value": [
-        "FRAGMENT 1 of 12",
-        "FRAGMENT 7 of 12",
-        "FRAGMENT 11 of 12",
-        "FRAGMENT 12 of 12",
-        "FRAGMENT 4 of 12"
-      ],
-      "target": "no repeat"
     }
   ]
 }

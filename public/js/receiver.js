@@ -97,9 +97,8 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
     ? stations.find((s) => s.id === ranked[0].id) || stations[0]
     : stations.find((s) => s.rank === 0) || stations[0];
 
-  // The last broadcast moves forward across visits and addresses. The path seeds the first choice;
-  // a fragment already heard (a return, or another wrong address) is skipped for the next unheard one,
-  // so no fragment repeats until all 12 are heard. After that the band simply keeps turning.
+  // The last broadcast moves forward across visits. Visit 1 plays the fragment the path seeds;
+  // each later visit plays the next fragment not yet heard, so the story continues instead of repeating.
   const seedIdx = clamp(Number.isInteger(fragment) ? fragment : 0, 0, 11);
   const storedFrags = readStorage('rdl.fragments', []);
   const heardBefore = Array.isArray(storedFrags)
@@ -107,11 +106,10 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
     : [];
   const prevIdx = heardBefore.length ? heardBefore[heardBefore.length - 1] : null;
   let fragIdx = seedIdx;
-  if (heardBefore.length >= 12) {
+  if (prevIdx !== null) {
     fragIdx = (prevIdx + 1) % 12;
-  } else {
-    for (let k = 0; k < 12; k++) {
-      const cand = (seedIdx + k) % 12;
+    for (let k = 1; k <= 12; k++) {
+      const cand = (prevIdx + k) % 12;
       if (!heardBefore.includes(cand)) { fragIdx = cand; break; }
     }
   }
@@ -455,7 +453,7 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
     storyP.classList.toggle('is-end', heardCount >= 12 || visitCount >= 13);
   }
 
-  // The h1 moves with the visit (first / return / signed off); every night keeps the plain "page not found" clause in all three languages.
+  // The h1 moves with the visit (first / return / signed off); later visits get a short station line (≤8 words) and the explain sentence carries "page not found".
   function renderHeading() {
     const h1 = document.getElementById('rdl-h1');
     if (!h1) return;
@@ -464,9 +462,6 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
     const target = document.getElementById('rdl-h1-text') || h1; // the station kicker stays
     target.removeAttribute('data-i18n'); // re-rendered on rdl:lang with the visit number
     target.textContent = t(key, { n: visitCount, khz: deadKhz });
-    const kicker = h1 && h1.querySelector('.rdl-kicker');
-    if (kicker) kicker.textContent = t('kicker');
-    document.title = t('title_dead', { khz: deadKhz });
   }
 
   function renderLamp(pos, lockedSt) {
