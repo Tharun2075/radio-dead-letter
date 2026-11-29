@@ -1,6 +1,6 @@
 {
   "base": "https://radio-dead-letter.pages.dev",
-  "at": "2026-11-29T12:36:19.286Z",
+  "at": "2026-11-29T13:04:34.510Z",
   "results": [
     {
       "name": "404 status",
@@ -29,7 +29,7 @@
     {
       "name": "hint visible",
       "pass": true,
-      "value": "something still breathes below 400.0 ←",
+      "value": "something still breathes below 400.0: turn the dial all the way left (← or Page Down)",
       "target": "visible"
     },
     {
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 66438,
+      "value": 62437,
       "target": "<307200"
     },
     {
@@ -165,6 +165,58 @@
         "dial": true
       },
       "target": "404 shell + offline note"
+    },
+    {
+      "name": "375px: dial strip between h1 and list, above the fold",
+      "pass": true,
+      "value": {
+        "top": 357,
+        "bottom": 501,
+        "afterH1": true,
+        "beforeList": true,
+        "khz": "403.2 kHz",
+        "post": "/weather/mooon · no such address"
+      },
+      "target": "visible without scrolling"
+    },
+    {
+      "name": "Tab after seek-prev never drops to body",
+      "pass": true,
+      "value": "INPUT",
+      "target": "not BODY"
+    },
+    {
+      "name": "Page Down reaches the secret below 400.0",
+      "pass": true,
+      "value": {
+        "presses": 3,
+        "khz": "399.2 kHz"
+      },
+      "target": "<12 presses"
+    },
+    {
+      "name": "live filter while typing (404 header box)",
+      "pass": true,
+      "value": [
+        "Night schedule"
+      ],
+      "target": ">=1 match"
+    },
+    {
+      "name": "no close match: honest heading + every page",
+      "pass": true,
+      "value": {
+        "h2": "No close match. Every page on this station:",
+        "n": 7,
+        "labels": ""
+      },
+      "target": "heading + all pages, no labels"
+    },
+    {
+      "name": "0 console errors (cycle 2 checks)",
+      "pass": true,
+      "value": [],
+      "target": 0
     }
   ]
 }

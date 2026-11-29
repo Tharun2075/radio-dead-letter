@@ -1,0 +1,10 @@
+axe-core 4.13.0 | https://radio-dead-letter.pages.dev/weather/mooon | HTTP 404 | phone 390x844 | 2026-11-29T13:05:21.766Z
+violations: 0
+rules passed: 43
+needs manual review: color-contrast
+
+axe-core 4.13.0 | https://radio-dead-letter.pages.dev/weather/mooon | HTTP 404 | laptop 1280x800 | 2026-11-29T13:05:23.010Z
+violations: 0
+rules passed: 43
+needs manual review: color-contrast
+
