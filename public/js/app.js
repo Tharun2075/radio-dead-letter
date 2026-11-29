@@ -73,7 +73,8 @@ function renderGuesses(ranked, sm) {
     if (!list.dataset.nomatch) { list.dataset.nomatch = "1"; document.addEventListener("rdl:lang", () => renderNoMatch(list, sm)); }
     return;
   }
-  const why = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "matching words", far: "distant guess" };
+  if (!list.dataset.whyLang) { list.dataset.whyLang = "1"; document.addEventListener("rdl:lang", () => renderGuesses(ranked, sm)); }
+  const why = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "same word: {word}", far: "distant guess" };
   list.replaceChildren(...ranked.map((r) => {
     const page = sm.pages.find((p) => p.id === r.id);
     const li = document.createElement("li");
@@ -82,7 +83,7 @@ function renderGuesses(ranked, sm) {
     a.textContent = page.title;
     const s = document.createElement("span");
     s.className = "rdl-why";
-    s.textContent = r.reason ? `(${why[r.reason] || r.reason})` : "";
+    s.textContent = r.reason ? `(${why[r.reason] ? tr("why." + r.reason, why[r.reason], { word: r.word || "" }) : r.reason})` : "";
     li.append(a, s);
     return li;
   }));

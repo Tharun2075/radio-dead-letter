@@ -208,7 +208,7 @@ for (const w of [375, 390]) for (const lang of ["en", "hi", "te"]) for (const pa
   const live = await page.$$eval("#rdl-q-live a", (a) => a.map((x) => x.textContent));
   ok("live filter while typing (404 header box)", live.length >= 1, live, ">=1 match");
   await page.goto(BASE + "/zzqxkv", { waitUntil: "networkidle" });
-  const weak = await page.evaluate(() => ({ h2: document.querySelector("#rdl-guesses").previousElementSibling.textContent, n: document.querySelectorAll("#rdl-guesses li").length, first: document.querySelector("#rdl-guesses a").getAttribute("href"), last: [...document.querySelectorAll("#rdl-guesses a")].pop().getAttribute("href"), reasons: /similar|close spelling|matching words|distant guess/i.test(document.querySelector("#rdl-guesses").textContent) }));
+  const weak = await page.evaluate(() => ({ h2: document.querySelector("#rdl-guesses").previousElementSibling.textContent, n: document.querySelectorAll("#rdl-guesses li").length, first: document.querySelector("#rdl-guesses a").getAttribute("href"), last: [...document.querySelectorAll("#rdl-guesses a")].pop().getAttribute("href"), reasons: /similar|close spelling|matching words|same word|distant guess/i.test(document.querySelector("#rdl-guesses").textContent) }));
   ok("no close match: honest heading, search first, Home last, no guess reasons", /No close match/.test(weak.h2) && /not guesses/.test(weak.h2) && weak.n >= 6 && weak.first === "/search/?q=zzqxkv" && weak.last === "/" && !weak.reasons, weak, "heading, /search/?q=zzqxkv first, / last");
   ok("0 console errors (cycle 2 checks)", errors.length === 0, errors.slice(0, 3), 0);
   await ctx.close();

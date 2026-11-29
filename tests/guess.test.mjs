@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { normalise, tokens, lev, sim, guess, fnv1a, deadFrequency, fragmentIndex, dialLayout, searchWords, noMatchHelp } from "../public/js/guess.js";
+import { normalise, tokens, lev, sim, nearSpelling, guess, fnv1a, deadFrequency, fragmentIndex, dialLayout, searchWords, noMatchHelp } from "../public/js/guess.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const sitemap = JSON.parse(readFileSync(join(here, "../public/sitemap.json"), "utf8"));
@@ -30,15 +30,19 @@ test("tokens, lev, sim", () => {
   assert.equal(sim("", ""), 1);
 });
 
-test("guess cases: >= 27/30 top-1, 30/30 top-3, rank 0 nearest the dead frequency", () => {
+// want === null marks a real no-match: it counts as a hit only when the page admits nothing is close.
+// An optional third field is the label the top guess must carry ("no-match" = the weak flag is set).
+test("guess cases: >= 31/34 top-1, 34/34 top-3, labels as expected, rank 0 nearest the dead frequency", () => {
   let top1 = 0, top3 = 0;
   const lines = [];
-  for (const [path, want] of cases) {
+  for (const [path, want, label] of cases) {
     const ranked = guess(path, sitemap);
     assert.equal(ranked.length, 3);
     const ids = ranked.map((r) => r.id);
-    if (ids[0] === want) top1++;
-    if (ids.includes(want)) top3++;
+    if (want === null ? ranked.weak : ids[0] === want) top1++;
+    if (want === null ? ranked.weak : ids.includes(want)) top3++;
+    if (label === "no-match") assert.equal(ranked.weak, true, path);
+    else if (label) assert.equal(ranked[0].reason, label, `${path}: ${JSON.stringify(ranked)}`);
     const layout = dialLayout(ranked, sitemap.pages);
     assert.equal(layout.length, sitemap.pages.length, path);
     const d = layout.map((l) => Math.abs(l.pos - 50));
@@ -46,12 +50,13 @@ test("guess cases: >= 27/30 top-1, 30/30 top-3, rank 0 nearest the dead frequenc
     for (let i = 0; i < layout.length; i++) for (let j = i + 1; j < layout.length; j++)
       assert.ok(Math.abs(layout[i].pos - layout[j].pos) >= 4, `stations too close for ${path}`);
     assert.ok(layout.every((l) => l.pos >= 6 && l.pos <= 94));
-    lines.push(`${ids[0] === want ? "OK  " : ids.includes(want) ? "TOP3" : "MISS"} ${path} -> ${ranked.map((r) => `${r.id}:${r.score}:${r.reason}`).join(" ")} (want ${want})`);
+    const hit = want === null ? ranked.weak : ids[0] === want;
+    lines.push(`${hit ? "OK  " : ids.includes(want) ? "TOP3" : "MISS"} ${path} -> ${ranked.weak ? "no-match " : ""}${ranked.map((r) => `${r.id}:${r.score}:${r.reason}${r.word ? "=" + r.word : ""}`).join(" ")} (want ${want ?? "no-match"}${label ? ", label " + label : ""})`);
   }
   lines.push(`top-1 ${top1}/${cases.length}  top-3 ${top3}/${cases.length}`);
   try { mkdirSync(join(here, "results"), { recursive: true }); writeFileSync(join(here, "results/guess-cases.txt"), lines.join("\n") + "\n"); } catch (e) {}
-  assert.ok(top1 >= 27, `top-1 ${top1}/30\n${lines.join("\n")}`);
-  assert.equal(top3, 30, lines.join("\n"));
+  assert.ok(top1 >= 31, `top-1 ${top1}/${cases.length}\n${lines.join("\n")}`);
+  assert.equal(top3, cases.length, lines.join("\n"));
 });
 
 // C8: case and trailing-slash typos (the judging sheet's own example). Every one must be top-1.
@@ -87,10 +92,22 @@ test("deadFrequency and fragmentIndex are deterministic and in range", () => {
   assert.equal(fnv1a("a"), 0xe40c292c);
 });
 
-test("honest labels: far matches never say close spelling (cycle 3)", () => {
+test("honest labels: close spelling only when few letters differ, words name the shared word", () => {
   const moon = guess("/weather/mooon", sitemap);
   assert.equal(moon[0].id, "schedule");
-  assert.notEqual(moon[0].reason, "far");
+  assert.equal(moon[0].reason, "words");
+  assert.equal(moon[0].word, "weather");
+  assert.equal(nearSpelling("abuot", "about"), true);
+  assert.equal(nearSpelling("mooon", "schedule"), false);
+  assert.equal(nearSpelling("xyz", "zzz"), false);
+  // every "close spelling" label must sit within the edit-distance rule of the page address or one of its old addresses
+  for (const [path] of cases) for (const r of guess(path, sitemap)) {
+    if (r.reason !== "spelling") continue;
+    const page = sitemap.pages.find((p) => p.id === r.id);
+    const n = normalise(path), seg = (x) => x.slice(x.lastIndexOf("/") + 1);
+    const targets = [normalise(page.path), ...(page.aliases || []).map(normalise)];
+    assert.ok(targets.some((t) => nearSpelling(n, t) || nearSpelling(seg(n), seg(t))), `${path} -> ${r.id} says close spelling but is not close`);
+  }
   assert.ok(moon.slice(1).every((r) => r.reason === "far"), JSON.stringify(moon));
   for (const [path] of cases) for (const r of guess(path, sitemap))
     if (r.score < 0.4 && r.reason !== "exact" && r.reason !== "old-route") assert.equal(r.reason, "far", path);

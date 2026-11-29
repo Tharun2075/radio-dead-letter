@@ -3,7 +3,7 @@
 // typo match. Status stays 404. Real pages (200), the API and any error fall through untouched.
 import { guess, noMatchHelp } from "../public/js/guess.js";
 
-const WHY = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "matching words", far: "distant guess" };
+const WHY = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "same word: {word}", far: "distant guess" };
 
 const NONE = "No close match. These are the main pages of the station, not guesses:";
 const NOMATCH = { scan: "(search, already filled in)", newest: "(newest on air)", page: "(main page)", home: "(back to the start)" };
@@ -37,7 +37,7 @@ export async function onRequest(context) {
       : ranked.map((r) => {
           const page = sitemap.pages.find((p) => p.id === r.id);
           if (!page) return "";
-          const why = WHY[r.reason] || r.reason || "";
+          const why = (WHY[r.reason] || r.reason || "").replace("{word}", r.word || "");
           return `<li><a href="${esc(page.path)}">${esc(page.title)}</a><span class="rdl-why">${why ? ` (${esc(why)})` : ""}</span></li>`;
         }).join("");
     if (!items) return res;

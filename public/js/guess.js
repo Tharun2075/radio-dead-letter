@@ -104,8 +104,28 @@ function scorePage(norm, page) {
     if (w > best) { best = w; reason = "words"; }
   }
   const score = Math.max(0, Math.min(1, best));
-  if (score < CLOSE || tokAvg < TOKEN_CLOSE) reason = "far";
-  return { score, reason };
+  if (score < CLOSE || tokAvg < TOKEN_CLOSE) return { score, reason: "far" };
+  return { score, ...labelFor(norm, slug, aliases, page) };
+}
+
+// "close spelling" is only true when few letters differ: at most 2 edits on words of 4+ letters,
+// or at most a quarter of the length on longer paths.
+export function nearSpelling(a, b) {
+  const d = lev(a, b);
+  return (d <= 2 && Math.min(a.length, b.length) >= 4) || d <= 0.25 * Math.max(a.length, b.length);
+}
+
+// Say what actually matched: the page's own address spelled nearly right, then a word the visitor
+// typed that the page really uses, then an old address spelled nearly right. Anything else is distant.
+function labelFor(norm, slug, aliases, page) {
+  if (slug && (nearSpelling(norm, slug) || nearSpelling(lastSeg(norm), lastSeg(slug)))) return { reason: "spelling" };
+  const theirs = new Set([...tokens(slug), ...aliases.flatMap(tokens), ...(page.keywords || []).flatMap((k) => tokens(normalise(k)))]);
+  // name the longest shared word: it says the most about why this page came up
+  const word = norm.split(/[\/-]/).filter((w) => !/^\d+$/.test(w) && tokens(w).some((t) => theirs.has(t)))
+    .sort((a, b) => b.length - a.length)[0];
+  if (word) return { reason: "words", word };
+  if (aliases.some((a) => nearSpelling(norm, a))) return { reason: "spelling" };
+  return { reason: "far" };
 }
 
 export function guess(raw, sitemap, limit = 3) {
@@ -118,11 +138,13 @@ export function guess(raw, sitemap, limit = 3) {
     else if (norm !== "" && old.some((o) => o.to === page.id && prefixHit(norm, o.prefix))) r = { score: 0.95, reason: "old-route" };
     else r = norm === "" ? { score: 0, reason: "spelling" } : scorePage(norm, page);
     if (r.score < 1 && norm !== "" && old.some((o) => o.to === page.id && prefixHit(norm, o.prefix))) r = { score: 0.95, reason: "old-route" };
-    return { id: page.id, path: page.path, score: Math.round(r.score * 1000) / 1000, reason: r.reason, order: page.order || 0 };
+    const out = { id: page.id, path: page.path, score: Math.round(r.score * 1000) / 1000, reason: r.reason, order: page.order || 0 };
+    if (r.word) out.word = r.word;
+    return out;
   });
   scored.sort((a, b) => b.score - a.score || a.order - b.order);
   const ranked = scored.slice(0, Math.min(limit, scored.length)).map(({ order, ...rest }) => rest);
-  for (const r of ranked) if (r.score < CLOSE && r.reason !== "exact" && r.reason !== "old-route") r.reason = "far";
+  for (const r of ranked) if (r.score < CLOSE && r.reason !== "exact" && r.reason !== "old-route") { r.reason = "far"; delete r.word; }
   ranked.weak = !ranked.length || ranked[0].reason === "far";
   return ranked;
 }
