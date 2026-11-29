@@ -1,11 +1,628 @@
-// receiver.js: the dial, owned by P2. Stub keeps the shared signature.
-export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fragment } = {}) {
-  const el = document.getElementById("rdl-receiver");
-  if (!el) return;
-  const khz = document.createElement("p");
-  khz.id = "rdl-khz";
-  khz.className = "rdl-muted";
-  khz.textContent = `Your address lands on ${deadKhz} kHz. Nothing broadcasts there.`;
-  el.replaceChildren(khz);
-  el.hidden = false;
+import { t, FRAGMENTS, SECRET_FRAGMENT, getLang } from '/js/i18n.js';
+import { setStatic, lockTone, tick, morse, isOn } from '/js/sound.js';
+
+function readStorage(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key, value, rawString = false) {
+  try {
+    window.localStorage.setItem(key, rawString ? String(value) : JSON.stringify(value));
+  } catch {
+    // Ignore storage errors (private mode / blocked storage)
+  }
+}
+
+function clamp(val, min, max) {
+  return Math.min(max, Math.max(min, val));
+}
+
+function reducedMotion() {
+  return typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function el(tag, attrs = {}, text = null) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'className') {
+      node.className = v;
+    } else if (v === true) {
+      node.setAttribute(k, '');
+    } else {
+      node.setAttribute(k, String(v));
+    }
+  }
+  if (text !== null && text !== undefined) {
+    node.textContent = String(text);
+  }
+  return node;
+}
+
+export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fragment }) {
+  const section = document.getElementById('rdl-receiver');
+  if (!section) return;
+
+  const baseKhz = Number(deadKhz) || 404.0;
+  const pageById = new Map();
+  if (sitemap && Array.isArray(sitemap.pages)) {
+    for (const p of sitemap.pages) {
+      pageById.set(p.id, p);
+    }
+  }
+
+  const rankById = new Map();
+  if (Array.isArray(ranked)) {
+    ranked.forEach((item, idx) => {
+      if (item && item.id) rankById.set(item.id, idx);
+    });
+  }
+
+  const stations = (Array.isArray(layout) ? layout : [])
+    .map((entry, idx) => {
+      const page = pageById.get(entry.id) || { id: entry.id, path: '/' };
+      const rank = rankById.has(entry.id) ? rankById.get(entry.id) : rankById.size + idx;
+      return {
+        id: entry.id,
+        pos: clamp(Math.round(Number(entry.pos)), 0, 100),
+        path: page.path || '/',
+        rank
+      };
+    })
+    .sort((a, b) => a.pos - b.pos);
+
+  const rank0 = (Array.isArray(ranked) && ranked[0])
+    ? stations.find((s) => s.id === ranked[0].id) || stations[0]
+    : stations.find((s) => s.rank === 0) || stations[0];
+
+  // Persist recovered fragment index
+  const fragIdx = clamp(Number.isInteger(fragment) ? fragment : 0, 0, 11);
+  const storedFrags = readStorage('rdl.fragments', []);
+  const fragList = Array.isArray(storedFrags) ? storedFrags.slice() : [];
+  if (!fragList.includes(fragIdx)) {
+    fragList.push(fragIdx);
+    writeStorage('rdl.fragments', fragList);
+  }
+
+  // Persist visits & capture previous lost frequencies
+  const prevVisitsRaw = readStorage('rdl.visits', null);
+  const prevCount = prevVisitsRaw && typeof prevVisitsRaw.n === 'number' ? prevVisitsRaw.n : 0;
+  const prevFreqs = prevVisitsRaw && Array.isArray(prevVisitsRaw.freqs) ? prevVisitsRaw.freqs.slice() : [];
+  const visitCount = prevCount + 1;
+  const nextFreqs = [String(deadKhz), ...prevFreqs.filter((f) => f !== String(deadKhz))].slice(0, 5);
+  writeStorage('rdl.visits', { n: visitCount, freqs: nextFreqs });
+
+  // State
+  let currentPos = 50;
+  let lastLockedId = null;
+  let secretOpened = false;
+  let secretTimer = null;
+  let typingTimer = null;
+  let glideRaf = null;
+  let isTyping = false;
+
+  // Clear and build receiver DOM
+  section.textContent = '';
+
+  const headerRow = el('div', { className: 'rdl-receiver-head' });
+  const titleEl = el('h2', { id: 'rdl-receiver-title', className: 'rdl-receiver-title' }, t('station'));
+  const recLamp = el('span', { className: 'rdl-rec', 'aria-hidden': 'true' });
+  const recDot = el('span', { className: 'rdl-rec-dot' });
+  const recText = el('span', { className: 'rdl-rec-text' }, t('rec'));
+  recLamp.append(recDot, recText);
+  headerRow.append(titleEl, recLamp);
+
+  // Tuning scale assembly
+  const dialWrap = el('div', { className: 'rdl-dial-wrap' });
+  const scale = el('div', { className: 'rdl-scale', 'aria-hidden': 'true' });
+  const staticOverlay = el('div', { className: 'rdl-scale-static' });
+  const wornPatch = el('div', { className: 'rdl-worn-patch' });
+  const wornLabel = el('span', { className: 'rdl-worn-label' }, t('worn_label', { khz: deadKhz, path }));
+  const hintSpan = el('span', { id: 'rdl-hint', className: 'rdl-hint' }, t('hint'));
+
+  scale.append(staticOverlay, wornPatch, wornLabel, hintSpan);
+
+  // Frequency ticks every 0.5 kHz, numbered every 1.0 kHz from deadKhz - 5 to deadKhz + 5
+  for (let p = 0; p <= 100; p += 5) {
+    const isMajor = p % 10 === 0;
+    const tickEl = el('span', {
+      className: isMajor
+        ? (p % 20 === 10 ? 'rdl-scale-tick rdl-scale-tick--major rdl-scale-tick--odd' : 'rdl-scale-tick rdl-scale-tick--major')
+        : 'rdl-scale-tick'
+    });
+    tickEl.style.left = `${p}%`;
+    if (isMajor) {
+      const freqVal = (baseKhz + (p - 50) * 0.1).toFixed(1);
+      const numEl = el('span', { className: 'rdl-scale-num' }, freqVal);
+      tickEl.appendChild(numEl);
+    }
+    scale.appendChild(tickEl);
+  }
+
+  // Ghost ticks for visits >= 3
+  const ghostItems = [];
+  const outsideFreqs = [];
+  if (visitCount >= 3 && prevFreqs.length > 0) {
+    const seenGhost = new Set();
+    for (const fStr of prevFreqs) {
+      if (fStr === String(deadKhz) || seenGhost.has(fStr)) continue;
+      seenGhost.add(fStr);
+      const fNum = Number(fStr);
+      if (!Number.isFinite(fNum)) continue;
+      const diff = fNum - baseKhz;
+      if (Math.abs(diff) <= 5.0) {
+        const gPos = clamp(Math.round(50 + diff * 10), 0, 100);
+        const ghostEl = el('span', { className: 'rdl-ghost-tick' });
+        ghostEl.style.left = `${gPos}%`;
+        const ghostLbl = el('span', { className: 'rdl-ghost-label' }, t('visits_ghost'));
+        ghostEl.appendChild(ghostLbl);
+        scale.appendChild(ghostEl);
+        ghostItems.push({ el: ghostEl, label: ghostLbl });
+      } else {
+        outsideFreqs.push(fStr);
+      }
+    }
+  }
+
+  // Station markers
+  const markerMap = new Map();
+  stations.forEach((st, idx) => {
+    const isBright = st.rank <= 2;
+    const isDense = stations.length > 5 && idx % 2 === 1 && st.rank > 2;
+    const marker = el('span', {
+      className: [
+        'rdl-station-mark',
+        isBright ? 'rdl-station-mark--bright' : '',
+        isDense ? 'rdl-station-mark--alt' : ''
+      ].filter(Boolean).join(' ')
+    });
+    marker.style.left = `${st.pos}%`;
+    const dot = el('span', { className: 'rdl-station-pip' });
+    const lbl = el('span', { className: 'rdl-station-name' }, t('title_' + st.id));
+    marker.append(dot, lbl);
+    scale.appendChild(marker);
+    markerMap.set(st.id, { marker, lbl, station: st });
+  });
+
+  // Accessible range control overlaid on scale
+  const dialLabel = el('label', { for: 'rdl-dial', className: 'rdl-dial-label' }, t('dial_label'));
+  const dialInput = el('input', {
+    type: 'range',
+    id: 'rdl-dial',
+    className: 'rdl-dial',
+    min: '0',
+    max: '100',
+    step: '1',
+    value: '50'
+  });
+
+  dialWrap.append(scale, dialInput);
+
+  // Readout & seek bar
+  const controlsRow = el('div', { className: 'rdl-controls' });
+  const seekPrevBtn = el('button', {
+    type: 'button',
+    id: 'rdl-seek-prev',
+    className: 'rdl-seek-btn'
+  }, t('seek_prev'));
+
+  const readoutBox = el('div', { className: 'rdl-readout' });
+  const khzOut = el('output', {
+    id: 'rdl-khz',
+    for: 'rdl-dial',
+    className: 'rdl-khz'
+  }, `${baseKhz.toFixed(1)} kHz`);
+
+  const stationOut = el('output', {
+    id: 'rdl-station',
+    for: 'rdl-dial',
+    className: 'rdl-station',
+    'aria-live': 'polite'
+  }, t('station_none'));
+
+  readoutBox.append(khzOut, stationOut);
+
+  const seekNextBtn = el('button', {
+    type: 'button',
+    id: 'rdl-seek-next',
+    className: 'rdl-seek-btn'
+  }, t('seek_next'));
+
+  controlsRow.append(seekPrevBtn, readoutBox, seekNextBtn);
+
+  // Fragment blockquote
+  const fragQuote = el('blockquote', { id: 'rdl-fragment', className: 'rdl-fragment' });
+  const fragHeader = el('span', { className: 'rdl-fragment-head' });
+  const fragSrText = el('span', { className: 'rdl-sr-only' });
+  const fragVisText = el('span', { className: 'rdl-fragment-body', 'aria-hidden': 'true' });
+  const fragSig = el('footer', { className: 'rdl-fragment-sig' });
+  fragQuote.append(fragHeader, fragSrText, fragVisText, fragSig);
+
+  // Forwarding & visits notes
+  const forwardP = el('p', { id: 'rdl-forward', className: 'rdl-forward' });
+  const visitsP = el('p', { id: 'rdl-visits', className: 'rdl-visits' });
+
+  section.append(headerRow, dialLabel, dialWrap, controlsRow, fragQuote, forwardP, visitsP);
+  section.hidden = false;
+
+  function getFragmentStrings() {
+    const lang = getLang();
+    const list = (FRAGMENTS && FRAGMENTS[lang]) || (FRAGMENTS && FRAGMENTS.en) || [];
+    const body = list[fragIdx] || '';
+    const head = t('fragment_label', { n: fragIdx + 1 });
+    const sig = t('signed');
+    return {
+      head,
+      body,
+      sig,
+      full: `${head} — ${body} ${sig}`
+    };
+  }
+
+  function renderFragmentStatic() {
+    const { head, body, sig, full } = getFragmentStrings();
+    fragHeader.textContent = head;
+    fragSrText.textContent = full;
+    fragVisText.textContent = body;
+    fragSig.textContent = sig;
+  }
+
+  function renderForward() {
+    forwardP.textContent = '';
+    if (!rank0 || (ranked && ranked.weak)) {
+      forwardP.textContent = t('weak', { khz: deadKhz });
+      return;
+    }
+    const diff = rank0.pos - 50;
+    const n = Math.abs(diff);
+    const dir = t(diff >= 0 ? 'dir_right' : 'dir_left');
+    const title = t('title_' + rank0.id);
+    const noteText = t('forward', { title, n, dir });
+    forwardP.append(
+      document.createTextNode(noteText + ' '),
+      el('a', { href: rank0.path, className: 'rdl-forward-link' }, t('tune_in'))
+    );
+  }
+
+  function renderVisits() {
+    visitsP.textContent = '';
+    if (visitCount < 2) {
+      visitsP.hidden = true;
+      return;
+    }
+    visitsP.hidden = false;
+    const parts = [t('visits_2')];
+    if (visitCount >= 3 && outsideFreqs.length > 0) {
+      parts.push(t('visits_list', { list: outsideFreqs.join(', ') }));
+    }
+    visitsP.textContent = parts.join(' ');
+  }
+
+  function findLockedStation(pos) {
+    let best = null;
+    let bestDist = Infinity;
+    for (const st of stations) {
+      const dist = Math.abs(pos - st.pos);
+      if (dist <= 2) {
+        if (dist < bestDist || (dist === bestDist && best && st.rank < best.rank)) {
+          best = st;
+          bestDist = dist;
+        }
+      }
+    }
+    return best;
+  }
+
+  function nearestStationDistance(pos) {
+    if (stations.length === 0) return 10;
+    let minD = Infinity;
+    for (const st of stations) {
+      const d = Math.abs(pos - st.pos);
+      if (d < minD) minD = d;
+    }
+    return minD;
+  }
+
+  function formatKhz(pos) {
+    return (baseKhz + (pos - 50) * 0.1).toFixed(1);
+  }
+
+  function updateValueText(pos, khzStr, lockedSt) {
+    if (lockedSt) {
+      const title = t('title_' + lockedSt.id);
+      const vt = lockedSt.rank === 0
+        ? t('vt_closest', { khz: khzStr, title })
+        : t('vt_match', { khz: khzStr, title, n: lockedSt.rank + 1 });
+      dialInput.setAttribute('aria-valuetext', vt);
+    } else if (pos === 50) {
+      dialInput.setAttribute('aria-valuetext', t('vt_static_path', { khz: khzStr, path }));
+    } else {
+      dialInput.setAttribute('aria-valuetext', t('vt_static', { khz: khzStr }));
+    }
+  }
+
+  function renderStationOutput(lockedSt) {
+    stationOut.textContent = '';
+    for (const [id, entry] of markerMap.entries()) {
+      entry.marker.classList.toggle('is-locked', Boolean(lockedSt && lockedSt.id === id));
+    }
+    if (lockedSt) {
+      const title = t('title_' + lockedSt.id);
+      stationOut.classList.add('is-locked');
+      stationOut.append(
+        document.createTextNode(t('station_locked', { title }) + ' '),
+        el('a', { href: lockedSt.path, className: 'rdl-tune-link' }, t('tune_in'))
+      );
+    } else {
+      stationOut.classList.remove('is-locked');
+      stationOut.textContent = t('station_none');
+    }
+  }
+
+  function openSecret() {
+    if (secretOpened) return;
+    secretOpened = true;
+    const secretSec = document.getElementById('rdl-secret');
+    if (!secretSec) return;
+
+    const lang = getLang();
+    const secretBody = (SECRET_FRAGMENT && SECRET_FRAGMENT[lang]) ||
+      (SECRET_FRAGMENT && SECRET_FRAGMENT.en) || '';
+
+    secretSec.textContent = '';
+    const h2 = el('h2', { id: 'rdl-secret-title', tabindex: '-1' }, t('secret_title'));
+    const bq = el('blockquote', { className: 'rdl-secret-quote' }, secretBody);
+    secretSec.append(h2, bq);
+    secretSec.hidden = false;
+
+    writeStorage('rdl.secret', '1', true);
+    document.dispatchEvent(new CustomEvent('rdl:secret', { detail: {} }));
+
+    if (isOn()) {
+      morse('SK');
+    }
+
+    try { h2.focus(); } catch { /* ignore */ }
+  }
+
+  function handleSecretCheck(pos) {
+    if (secretOpened) return;
+    if (pos === 0) {
+      if (reducedMotion()) {
+        openSecret();
+      } else if (!secretTimer) {
+        secretTimer = window.setTimeout(() => {
+          secretTimer = null;
+          if (currentPos === 0) {
+            openSecret();
+          }
+        }, 1500);
+      }
+    } else if (secretTimer) {
+      window.clearTimeout(secretTimer);
+      secretTimer = null;
+    }
+  }
+
+  function setDialPosition(rawPos, { silent = false } = {}) {
+    const pos = clamp(Math.round(Number(rawPos)), 0, 100);
+    const changed = pos !== currentPos;
+    currentPos = pos;
+    dialInput.value = String(pos);
+    section.style.setProperty('--rdl-needle', String(pos));
+
+    const khzStr = formatKhz(pos);
+    khzOut.textContent = `${khzStr} kHz`;
+
+    const lockedSt = findLockedStation(pos);
+    const dist = nearestStationDistance(pos);
+    const staticLevel = clamp(dist / 10, 0, 1);
+    section.style.setProperty('--rdl-static', staticLevel.toFixed(3));
+    setStatic(staticLevel);
+
+    updateValueText(pos, khzStr, lockedSt);
+    renderStationOutput(lockedSt);
+
+    const newLockedId = lockedSt ? lockedSt.id : null;
+    if (!silent && changed) {
+      tick();
+      if (newLockedId && newLockedId !== lastLockedId) {
+        lockTone();
+      }
+    }
+    lastLockedId = newLockedId;
+
+    document.dispatchEvent(new CustomEvent('rdl:tune', {
+      detail: {
+        pos,
+        id: newLockedId,
+        locked: Boolean(lockedSt)
+      }
+    }));
+
+    handleSecretCheck(pos);
+  }
+
+  function seekStation(direction) {
+    if (direction < 0) {
+      const prev = [...stations].reverse().find((s) => s.pos < currentPos);
+      setDialPosition(prev ? prev.pos : 0);
+    } else {
+      const next = stations.find((s) => s.pos > currentPos);
+      setDialPosition(next ? next.pos : 100);
+    }
+  }
+
+  function stopIntroAnimations() {
+    if (typingTimer) {
+      window.clearInterval(typingTimer);
+      typingTimer = null;
+    }
+    if (glideRaf) {
+      window.cancelAnimationFrame(glideRaf);
+      glideRaf = null;
+    }
+    if (isTyping) {
+      isTyping = false;
+      renderFragmentStatic();
+    }
+  }
+
+  function glideTo(targetPos, durationMs = 400) {
+    const startPos = currentPos;
+    const delta = targetPos - startPos;
+    if (delta === 0 || reducedMotion()) {
+      setDialPosition(targetPos);
+      return;
+    }
+    const startTime = performance.now();
+    function step(now) {
+      const elapsed = now - startTime;
+      const tNorm = clamp(elapsed / durationMs, 0, 1);
+      const eased = 1 - Math.pow(1 - tNorm, 3);
+      const nextPos = Math.round(startPos + delta * eased);
+      setDialPosition(nextPos);
+      if (tNorm < 1) {
+        glideRaf = window.requestAnimationFrame(step);
+      } else {
+        glideRaf = null;
+        setDialPosition(targetPos);
+      }
+    }
+    glideRaf = window.requestAnimationFrame(step);
+  }
+
+  // Wire controls
+  dialInput.addEventListener('input', () => {
+    stopIntroAnimations();
+    setDialPosition(dialInput.value);
+  });
+
+  dialInput.addEventListener('keydown', (ev) => {
+    if (ev.key === 'PageUp') {
+      ev.preventDefault();
+      stopIntroAnimations();
+      seekStation(-1);
+    } else if (ev.key === 'PageDown') {
+      ev.preventDefault();
+      stopIntroAnimations();
+      seekStation(1);
+    } else if (ev.key === 'Home') {
+      ev.preventDefault();
+      stopIntroAnimations();
+      setDialPosition(0);
+    } else if (ev.key === 'End') {
+      ev.preventDefault();
+      stopIntroAnimations();
+      setDialPosition(100);
+    }
+  });
+
+  seekPrevBtn.addEventListener('click', () => {
+    stopIntroAnimations();
+    seekStation(-1);
+  });
+
+  seekNextBtn.addEventListener('click', () => {
+    stopIntroAnimations();
+    seekStation(1);
+  });
+
+  // Language switch listener
+  document.addEventListener('rdl:lang', () => {
+    titleEl.textContent = t('station');
+    recText.textContent = t('rec');
+    dialLabel.textContent = t('dial_label');
+    wornLabel.textContent = t('worn_label', { khz: deadKhz, path });
+    hintSpan.textContent = t('hint');
+    seekPrevBtn.textContent = t('seek_prev');
+    seekNextBtn.textContent = t('seek_next');
+
+    for (const g of ghostItems) {
+      g.label.textContent = t('visits_ghost');
+    }
+    for (const [id, entry] of markerMap.entries()) {
+      entry.lbl.textContent = t('title_' + id);
+    }
+
+    if (!isTyping) {
+      renderFragmentStatic();
+    } else {
+      const { head, sig, full } = getFragmentStrings();
+      fragHeader.textContent = head;
+      fragSrText.textContent = full;
+      fragSig.textContent = sig;
+    }
+
+    renderForward();
+    renderVisits();
+
+    const khzStr = formatKhz(currentPos);
+    const lockedSt = findLockedStation(currentPos);
+    updateValueText(currentPos, khzStr, lockedSt);
+    renderStationOutput(lockedSt);
+
+    if (secretOpened) {
+      const secretSec = document.getElementById('rdl-secret');
+      if (secretSec) {
+        const lang = getLang();
+        const secretBody = (SECRET_FRAGMENT && SECRET_FRAGMENT[lang]) ||
+          (SECRET_FRAGMENT && SECRET_FRAGMENT.en) || '';
+        const h2 = secretSec.querySelector('h2');
+        const bq = secretSec.querySelector('blockquote');
+        if (h2) h2.textContent = t('secret_title');
+        if (bq) bq.textContent = secretBody;
+      }
+    }
+  });
+
+  // Initial render & intro sequence
+  renderForward();
+  renderVisits();
+
+  const targetInitialPos = rank0 ? rank0.pos : 50;
+
+  if (reducedMotion()) {
+    renderFragmentStatic();
+    setDialPosition(targetInitialPos, { silent: true });
+  } else {
+    setDialPosition(50, { silent: true });
+    const { head, body, sig, full } = getFragmentStrings();
+    fragHeader.textContent = head;
+    fragSrText.textContent = full;
+    fragVisText.textContent = '';
+    fragSig.textContent = sig;
+    isTyping = true;
+
+    let charIdx = 0;
+    const totalChars = body.length;
+    const stepMs = totalChars > 0 ? Math.min(30, Math.floor(1100 / totalChars)) : 30;
+
+    typingTimer = window.setInterval(() => {
+      charIdx += 1;
+      fragVisText.textContent = body.slice(0, charIdx);
+      if (charIdx >= totalChars) {
+        window.clearInterval(typingTimer);
+        typingTimer = null;
+        isTyping = false;
+      }
+    }, stepMs);
+
+    window.setTimeout(() => {
+      if (typingTimer) {
+        window.clearInterval(typingTimer);
+        typingTimer = null;
+      }
+      isTyping = false;
+      renderFragmentStatic();
+      glideTo(targetInitialPos, 400);
+    }, 1200);
+  }
 }

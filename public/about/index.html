@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About this receiver · Radio Dead Letter</title>
-<meta name="description" content="Credits, accessibility, privacy and licence.">
+<meta name="description" content="About this hackathon entry: credits, licences, accessibility, your data and AI disclosure.">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/oswald-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -12,28 +13,31 @@
 </head>
 <body data-rdl="page" data-page="about">
 <a class="rdl-skip" href="#rdl-main">Skip to content</a>
-<header id="rdl-top">
-  <p class="rdl-station-line">RADIO DEAD LETTER · <b>404 kHz</b></p>
-  <nav class="rdl-nav" aria-label="Pages">
-    <a href="/">Home</a>
-    <a href="/schedule/">Night schedule</a>
-    <a href="/archive/">Broadcast archive</a>
-    <a href="/archive/last-night/">The last night</a>
-    <a href="/operators/">The operators</a>
-    <a href="/about/">About this receiver</a>
-  </nav>
-  <form id="rdl-search" action="/search/" method="get" role="search">
-    <label for="rdl-q" class="rdl-skip">Search the site</label>
-    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off">
-    <button class="rdl-btn" type="submit">Search</button>
-  </form>
-</header>
+<header id="rdl-top"><a id="rdl-home" href="/" data-i18n="home">Home</a> <a id="rdl-back" href="/" data-i18n="back">Back</a> <form id="rdl-search" action="/search/" method="get" role="search"><label for="rdl-q" data-i18n="search_label">Search this site</label><input id="rdl-q" name="q" type="search"><button type="submit" data-i18n="search_button">Search</button></form> <button id="rdl-sound" type="button" aria-pressed="false">Sound: off</button> <nav id="rdl-lang" aria-label="Language" data-i18n-attr="aria-label:lang_label"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="te" lang="te">తెలుగు</button></nav></header>
+<nav class="rdl-sitenav" aria-label="Site" data-i18n-attr="aria-label:nav_label"><ul><li><a href="/" data-i18n="title_home">Radio Dead Letter, 404 kHz</a></li><li><a href="/schedule/" data-i18n="title_schedule">Night schedule</a></li><li><a href="/archive/" data-i18n="title_archive">Broadcast archive</a></li><li><a href="/archive/last-night/" data-i18n="title_last-night">The last night</a></li><li><a href="/operators/" data-i18n="title_operators">The operators</a></li><li><a href="/about/" data-i18n="title_about" aria-current="page">About this receiver</a></li><li><a href="/search/" data-i18n="title_search">Search the band</a></li></ul></nav>
 <main id="rdl-main">
-  <h1>About this receiver</h1>
-  <p>Credits, accessibility, privacy and licence.</p>
+<h1 data-i18n="title_about">About this receiver</h1>
+<h2>What this is</h2>
+<p>This site is an entry for the 404 Hackathon on haX.baby, theme Haunted / The Last Transmission. The 404 page is a receiver. When you reach an address that does not exist, it tunes to the nearest real page and helps you find what you meant.</p>
+<h2>Credits and licences</h2>
+<ul>
+<li>Code: MIT licence.</li>
+<li>Fonts: Oswald and Courier Prime, under the SIL Open Font License 1.1.</li>
+<li>Sound: all synthesised in your browser with Web Audio. No recordings.</li>
+<li>Images: all drawn in SVG and CSS.</li>
+<li>Story and characters are fictional.</li>
+</ul>
+<h2>Accessibility</h2>
+<p>We aim for WCAG 2.2 AA. Every control works with a keyboard. The dial is a standard slider with spoken values. The 404 page shows a plain list of best guesses first, so you never have to use the dial. Reduced motion settings are respected. Sound is off by default, with a visible mute button.</p>
+<p>The 404 page is available in English, Hindi and Telugu. On these real pages the navigation and titles are translated, and the body text is in English.</p>
+<h2>Your data</h2>
+<p>No accounts, no cookies, no analytics, no trackers. Your settings and recovered fragments stay in this browser's local storage. The guestbook stores only the message text and the time, kept for 90 days, with no name and no IP address.</p>
+<p>To delete local data, clear this site's data in your browser settings. Under India's Digital Personal Data Protection Act 2023: guestbook messages are voluntary, minimal and deleted automatically. Contact us through the team line.</p>
+<h2>AI disclosure</h2>
+<p>Planning, code and copy were drafted with AI assistants, then reviewed and edited by the team. Translations were machine-drafted and checked by back-translation.</p>
+<h2>Team</h2>
+<p>Team Dead Letter Office (Dr. Tharun Reddy Kandukuri).</p>
 </main>
-<footer id="rdl-footer">
-  <p>prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p>
-</footer>
+<footer id="rdl-footer"><p data-i18n="footer">prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p></footer>
 </body>
 </html>

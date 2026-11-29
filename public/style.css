@@ -77,3 +77,38 @@ code, #rdl-path { font-family: var(--rdl-font-mono); background: var(--rdl-tint)
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* pages */
+/* pages: real-site page styles (P3). Uses only --rdl- tokens. No animations. */
+#rdl-main { max-width: 68ch; margin: 0 auto; padding: 1.5rem 1rem 3rem; overflow-wrap: anywhere; }
+#rdl-main h1 { font-family: var(--rdl-font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rdl-ink); font-size: clamp(1.75rem, 6vw, 2.75rem); line-height: 1.1; margin: 0 0 1rem; }
+#rdl-main h2 { font-family: var(--rdl-font-display); color: var(--rdl-ink); letter-spacing: 0.04em; font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+#rdl-main p, #rdl-main li { font-family: var(--rdl-font-body); color: var(--rdl-ink); line-height: 1.6; }
+#rdl-main a { color: var(--rdl-ink); text-decoration: underline; text-underline-offset: 0.2em; display: inline-block; min-height: 44px; line-height: 44px; }
+#rdl-main p a, #rdl-main li a { min-height: 0; line-height: inherit; padding: 0.6rem 0; display: inline-block; }
+#rdl-main a:focus-visible { outline: 2px solid var(--rdl-accent); outline-offset: 2px; }
+.rdl-page-lede { font-size: 1.125rem; color: var(--rdl-muted); }
+.rdl-page-index { padding-left: 1.2rem; }
+.rdl-page-schedule { list-style: none; padding: 0; margin: 0; }
+.rdl-page-schedule li { border-top: 1px solid var(--rdl-line); padding: 1rem 0; }
+.rdl-page-schedule time { font-family: var(--rdl-font-mono); color: var(--rdl-brass); font-size: 1.1rem; }
+.rdl-page-schedule h2 { display: inline; margin: 0 0 0 0.5rem; }
+.rdl-page-log { background: var(--rdl-surface); border-left: 3px solid var(--rdl-line); padding: 1rem; margin: 1rem 0; }
+.rdl-page-log h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+.rdl-page-log time { font-family: var(--rdl-font-mono); color: var(--rdl-brass); }
+.rdl-page-log p { font-family: var(--rdl-font-mono); margin: 0; }
+#rdl-page-fragments { margin-top: 2rem; }
+#rdl-page-frag-count { font-family: var(--rdl-font-mono); color: var(--rdl-muted); }
+#rdl-page-fraglist { padding-left: 2.5rem; }
+#rdl-page-fraglist li { font-family: var(--rdl-font-mono); color: var(--rdl-muted); padding: 0.5rem 0.75rem; margin: 0.25rem 0; border: 1px dashed var(--rdl-line); }
+#rdl-page-fraglist li.rdl-page-frag--found { color: var(--rdl-accent); background: var(--rdl-surface); border-style: solid; }
+.rdl-page-hint { font-style: italic; color: var(--rdl-muted); }
+#rdl-page-secret { background: var(--rdl-surface); border: 1px solid var(--rdl-accent); padding: 1rem; margin: 2rem 0; }
+#rdl-page-secret blockquote { margin: 0; font-family: var(--rdl-font-mono); color: var(--rdl-accent); }
+.rdl-page-search { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1rem 0; }
+.rdl-page-search label { flex-basis: 100%; color: var(--rdl-ink); }
+.rdl-page-search input { flex: 1 1 12rem; min-width: 0; min-height: 44px; padding: 0 0.75rem; background: var(--rdl-surface); color: var(--rdl-ink); border: 1px solid var(--rdl-line); font: inherit; }
+.rdl-page-search button { min-height: 44px; min-width: 44px; padding: 0 1rem; background: var(--rdl-surface); color: var(--rdl-ink); border: 1px solid var(--rdl-brass); font: inherit; cursor: pointer; }
+.rdl-page-search input:focus-visible, .rdl-page-search button:focus-visible { outline: 2px solid var(--rdl-accent); outline-offset: 2px; }
+#rdl-search-results { padding-left: 1.2rem; }
+@media (prefers-reduced-motion: reduce) { #rdl-main * { animation: none !important; transition: none !important; } }

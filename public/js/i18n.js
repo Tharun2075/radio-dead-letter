@@ -1,16 +1,379 @@
-// i18n.js: languages, owned by P4. Stub: English only, shared exports in place.
-export const STRINGS = { en: {} , hi: {}, te: {} };
-export const FRAGMENTS = { en: [], hi: [], te: [] };
-export const SECRET_FRAGMENT = { en: "" , hi: "", te: "" };
-export function getLang() {
-  try { return localStorage.getItem("rdl.lang") || "en"; } catch (e) { return "en"; }
+const VALID_LANGS = new Set(['en', 'hi', 'te']);
+const STORAGE_KEY = 'rdl.lang';
+
+export const STRINGS = {
+  en: {
+    station: 'RADIO DEAD LETTER · 404 kHz · OFF AIR',
+    h1: 'Nothing is broadcasting at this address.',
+    explain: 'The page {path} does not exist on this site (error 404). It may have moved, or the link has a typo. The pages closest to what you typed are on the dial below.',
+    guesses_title: 'Stations still on air near you',
+    home: 'Home',
+    back: 'Back',
+    back_nohistory: 'Back (no earlier page: home)',
+    search: 'Search',
+    search_label: 'Search this site',
+    search_button: 'Search',
+    sound_off: 'Sound: off',
+    sound_on: 'Sound: on',
+    lang_label: 'Language',
+    dial_label: 'Tuning dial',
+    seek_prev: 'Seek ◀',
+    seek_next: 'Seek ▶',
+    tune_in: 'Tune in',
+    forward: 'Forwarding note: {title} is on air {n} notch(es) to the {dir}.',
+    dir_left: 'left',
+    dir_right: 'right',
+    weak: 'No station close to {khz} kHz. The main stations are marked on the dial.',
+    offline: 'The network is down too. This receiver runs on its battery: stations saved on this device are below.',
+    worn_label: '{khz} kHz · {path} · last heard 04:04',
+    fragment_label: 'FRAGMENT {n} of 12',
+    signed: '— Nila',
+    rec: 'REC',
+    visits_2: 'You again. Second time lost on this band tonight.',
+    visits_ghost: 'you were lost here before',
+    visits_list: 'Earlier lost frequencies: {list}',
+    hint: 'something still breathes below 400.0 ←',
+    secret_title: 'Past the end of the band',
+    vt_closest: '{khz} kHz, {title}, closest match',
+    vt_match: '{khz} kHz, {title}, match {n}',
+    vt_static_path: '{khz} kHz, static, the missing page {path}',
+    vt_static: '{khz} kHz, static',
+    station_locked: 'On air: {title}',
+    station_none: 'Static',
+    guestbook_title: 'Messages left on this frequency',
+    note_label: 'Leave a message (3 to 140 characters, no links, no phone numbers, no emails)',
+    note_submit: 'Leave message',
+    note_saved: 'Message saved.',
+    note_local: 'Saved on this device only.',
+    note_refused: 'That message cannot be left here: {reason}',
+    note_seed: '(left by the station)',
+    footer: 'prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)',
+    nav_label: 'Site',
+    title_home: 'Radio Dead Letter, 404 kHz',
+    title_schedule: 'Night schedule',
+    title_archive: 'Broadcast archive',
+    'title_last-night': 'The last night',
+    title_operators: 'The operators',
+    title_about: 'About this receiver',
+    title_search: 'Search the band',
+    frag_missing: '[static: get lost somewhere else to recover this]',
+    frag_count: '{n} of 12 recovered on this device',
+    secret_count: '13 of 12',
+    lastnight_hint: 'Nila always turned all the way down before she went home.',
+    body_en_note: 'Page text in English; navigation translated.'
+  },
+  hi: {
+    station: 'RADIO DEAD LETTER · 404 kHz · प्रसारण बंद',
+    h1: 'इस पते पर अभी कुछ भी प्रसारित नहीं हो रहा है।',
+    explain: 'पेज {path} इस साइट पर मौजूद नहीं है (एरर 404)। शायद यह कहीं और चला गया है, या लिंक में कोई टाइपो है। आपने जो लिखा, उसके सबसे क़रीब के पेज नीचे डायल पर हैं।',
+    guesses_title: 'आपके पास के स्टेशन जो अभी चल रहे हैं',
+    home: 'होम',
+    back: 'वापस',
+    back_nohistory: 'वापस (पहले कोई पेज नहीं: होम)',
+    search: 'खोजें',
+    search_label: 'इस साइट पर खोजें',
+    search_button: 'खोजें',
+    sound_off: 'आवाज़: बंद',
+    sound_on: 'आवाज़: चालू',
+    lang_label: 'भाषा',
+    dial_label: 'ट्यूनिंग डायल',
+    seek_prev: 'पिछला स्टेशन ◀',
+    seek_next: 'अगला स्टेशन ▶',
+    tune_in: 'ट्यून करें',
+    forward: 'फ़ॉरवर्डिंग नोट: {title} अभी {dir} ओर {n} निशान पर चल रहा है।',
+    dir_left: 'बाईं',
+    dir_right: 'दाईं',
+    weak: '{khz} kHz के पास कोई स्टेशन नहीं है। मुख्य स्टेशन डायल पर चिह्नित हैं।',
+    offline: 'नेटवर्क भी बंद है। यह रिसीवर अपनी बैटरी पर चल रहा है: इस डिवाइस पर सेव किए गए स्टेशन नीचे हैं।',
+    worn_label: '{khz} kHz · {path} · आख़िरी बार 04:04 पर सुना गया',
+    fragment_label: 'अंश {n} / 12',
+    signed: '— नीला',
+    rec: 'REC',
+    visits_2: 'फिर से आप। आज रात इस बैंड पर दूसरी बार रास्ता भटके हैं।',
+    visits_ghost: 'आप पहले भी यहाँ भटक चुके हैं',
+    visits_list: 'पहले की भटकी हुई फ़्रीक्वेंसी: {list}',
+    hint: '400.0 से नीचे अब भी कुछ साँस ले रहा है ←',
+    secret_title: 'बैंड के छोर से परे',
+    vt_closest: '{khz} kHz, {title}, सबसे क़रीबी मेल',
+    vt_match: '{khz} kHz, {title}, मेल {n}',
+    vt_static_path: '{khz} kHz, स्टैटिक, खोया हुआ पेज {path}',
+    vt_static: '{khz} kHz, स्टैटिक',
+    station_locked: 'ऑन एयर: {title}',
+    station_none: 'स्टैटिक',
+    guestbook_title: 'इस फ़्रीक्वेंसी पर छोड़े गए संदेश',
+    note_label: 'एक संदेश छोड़ें (3 से 140 अक्षर, कोई लिंक, फ़ोन नंबर या ईमेल नहीं)',
+    note_submit: 'संदेश छोड़ें',
+    note_saved: 'संदेश सेव हो गया।',
+    note_local: 'केवल इस डिवाइस पर सेव किया गया।',
+    note_refused: 'यह संदेश यहाँ नहीं छोड़ा जा सकता: {reason}',
+    note_seed: '(स्टेशन की ओर से)',
+    footer: '404 Hackathon haX.baby के लिए टीम Dead Letter Office (Dr. Tharun Reddy Kandukuri) द्वारा 24 घंटे में बनाया गया प्रोटोटाइप',
+    nav_label: 'साइट',
+    title_home: 'Radio Dead Letter, 404 kHz',
+    title_schedule: 'रात का कार्यक्रम',
+    title_archive: 'प्रसारण संग्रह',
+    'title_last-night': 'आख़िरी रात',
+    title_operators: 'ऑपरेटर',
+    title_about: 'इस रिसीवर के बारे में',
+    title_search: 'बैंड में खोजें',
+    frag_missing: '[स्टैटिक: इसे पाने के लिए कहीं और रास्ता भटकिए]',
+    frag_count: 'इस डिवाइस पर 12 में से {n} मिले',
+    secret_count: '12 में से 13',
+    lastnight_hint: 'नीला घर जाने से पहले हमेशा डायल को बिल्कुल नीचे घुमा देती थी।',
+    body_en_note: 'पेज की सामग्री अंग्रेज़ी में है; नेविगेशन का अनुवाद किया गया है।'
+  },
+  te: {
+    station: 'RADIO DEAD LETTER · 404 kHz · ప్రసారం ఆగింది',
+    h1: 'ఈ చిరునామాలో ప్రస్తుతం ఏ ప్రసారమూ లేదు.',
+    explain: '{path} అనే పేజీ ఈ సైట్‌లో లేదు (ఎర్రర్ 404). అది వేరే చోటికి మారి ఉండవచ్చు, లేదా లింక్‌లో టైపో ఉండవచ్చు. మీరు టైప్ చేసిన దానికి దగ్గరగా ఉన్న పేజీలు కింద డయల్‌పై ఉన్నాయి.',
+    guesses_title: 'మీకు దగ్గరలో ఇంకా ప్రసారంలో ఉన్న స్టేషన్లు',
+    home: 'హోమ్',
+    back: 'వెనక్కి',
+    back_nohistory: 'వెనక్కి (మునుపటి పేజీ లేదు: హోమ్)',
+    search: 'వెతకండి',
+    search_label: 'ఈ సైట్‌లో వెతకండి',
+    search_button: 'వెతకండి',
+    sound_off: 'ధ్వని: ఆఫ్',
+    sound_on: 'ధ్వని: ఆన్',
+    lang_label: 'భాష',
+    dial_label: 'ట్యూనింగ్ డయల్',
+    seek_prev: 'మునుపటి స్టేషన్ ◀',
+    seek_next: 'తర్వాతి స్టేషన్ ▶',
+    tune_in: 'ట్యూన్ చేయండి',
+    forward: 'ఫార్వర్డింగ్ నోట్: {title} {dir} వైపు {n} గీత(ల) దూరంలో ప్రసారంలో ఉంది.',
+    dir_left: 'ఎడమ',
+    dir_right: 'కుడి',
+    weak: '{khz} kHz దగ్గర ఏ స్టేషన్ లేదు. ప్రధాన స్టేషన్లు డయల్‌పై గుర్తించబడి ఉన్నాయి.',
+    offline: 'నెట్‌వర్క్ కూడా పని చేయడం లేదు. ఈ రిసీవర్ తన బ్యాటరీపై నడుస్తోంది: ఈ పరికరంలో సేవ్ అయిన స్టేషన్లు కింద ఉన్నాయి.',
+    worn_label: '{khz} kHz · {path} · చివరిసారి 04:04 కు వినిపించింది',
+    fragment_label: 'భాగం {n} / 12',
+    signed: '— నీలా',
+    rec: 'REC',
+    visits_2: 'మళ్ళీ మీరే. ఈ రాత్రి ఈ బ్యాండ్‌లో దారి తప్పడం ఇది రెండోసారి.',
+    visits_ghost: 'మీరు ఇంతకు ముందూ ఇక్కడే దారి తప్పారు',
+    visits_list: 'ఇంతకు ముందు దారి తప్పిన ఫ్రీక్వెన్సీలు: {list}',
+    hint: '400.0 కంటే కింద ఇంకా ఏదో ఊపిరి పీల్చుకుంటోంది ←',
+    secret_title: 'బ్యాండ్ చివరి అంచు దాటి',
+    vt_closest: '{khz} kHz, {title}, అత్యంత దగ్గరి సరిపోలిక',
+    vt_match: '{khz} kHz, {title}, సరిపోలిక {n}',
+    vt_static_path: '{khz} kHz, స్టాటిక్, కనిపించని పేజీ {path}',
+    vt_static: '{khz} kHz, స్టాటిక్',
+    station_locked: 'ప్రసారంలో: {title}',
+    station_none: 'స్టాటిక్',
+    guestbook_title: 'ఈ ఫ్రీక్వెన్సీపై వదిలిన సందేశాలు',
+    note_label: 'ఒక సందేశం వదలండి (3 నుండి 140 అక్షరాలు, లింకులు, ఫోన్ నంబర్లు, ఈమెయిల్స్ వద్దు)',
+    note_submit: 'సందేశం వదలండి',
+    note_saved: 'సందేశం సేవ్ అయింది.',
+    note_local: 'ఈ పరికరంలో మాత్రమే సేవ్ అయింది.',
+    note_refused: 'ఆ సందేశాన్ని ఇక్కడ వదలలేము: {reason}',
+    note_seed: '(స్టేషన్ వదిలినది)',
+    footer: '404 Hackathon haX.baby కోసం టీమ్ Dead Letter Office (Dr. Tharun Reddy Kandukuri) 24 గంటల్లో రూపొందించిన ప్రోటోటైప్',
+    nav_label: 'సైట్',
+    title_home: 'Radio Dead Letter, 404 kHz',
+    title_schedule: 'రాత్రి ప్రసార పట్టిక',
+    title_archive: 'ప్రసారాల ఆర్కైవ్',
+    'title_last-night': 'చివరి రాత్రి',
+    title_operators: 'ఆపరేటర్లు',
+    title_about: 'ఈ రిసీవర్ గురించి',
+    title_search: 'బ్యాండ్‌లో వెతకండి',
+    frag_missing: '[స్టాటిక్: దీనిని పొందడానికి మరెక్కడైనా దారి తప్పండి]',
+    frag_count: 'ఈ పరికరంలో 12 లో {n} దొరికాయి',
+    secret_count: '12 లో 13',
+    lastnight_hint: 'నీలా ఇంటికి వెళ్లే ముందు ఎప్పుడూ డయల్‌ను పూర్తిగా కిందికి తిప్పేది.',
+    body_en_note: 'పేజీ వివరాలు ఇంగ్లీష్‌లో ఉన్నాయి; నావిగేషన్ అనువదించబడింది.'
+  }
+};
+
+export const FRAGMENTS = {
+  en: [
+    'This is Radio Dead Letter on four hundred and four kilohertz. It is past three, and the post is late.',
+    "Tonight's first letter is for a house on Quarry Road. The house has gone. The cat went to the neighbours.",
+    'To the bakery that moved: your sourdough starter is in the cold room at the old station. It is still alive.',
+    'Shipping forecast for harbours no longer on the map: calm, calm, then nothing.',
+    "A letter with no stamp, addressed only to 'whoever keeps the lights on'. That was us. Thank you.",
+    'The lunar forecast: clear skies over the Sea of Tranquility, and nobody there to see them.',
+    'If you wrote to the school on the hill, it is a library now. They kept the bell.',
+    'The engineer says the transmitter has one more hour in it. I said that will do.',
+    'Forwarding bulletin: everything you could not find was moved somewhere. Nothing was thrown away.',
+    'To the listener who writes every week from a different address: we always found you.',
+    'I am leaving the dial lamp on. If you are lost, turn slowly. Someone will still be on the air.',
+    'This is Nila, night operator, signing off at four minutes past four. Go home safe.'
+  ],
+  hi: [
+    'यह Radio Dead Letter है, चार सौ चार किलोहर्ट्ज़ पर। तीन बज चुके हैं, और डाक आज देर से आई है।',
+    'आज रात की पहली चिट्ठी क्वारी रोड के एक घर के नाम है। वह घर अब नहीं रहा। बिल्ली पड़ोसियों के यहाँ चली गई।',
+    'जो बेकरी दूसरी जगह चली गई, उसके नाम: आपका खमीर पुराने स्टेशन के ठंडे कमरे में रखा है। वह अभी भी ज़िंदा है।',
+    'उन बंदरगाहों के लिए समुद्री मौसम का हाल जो अब नक़्शे पर नहीं हैं: शांत, शांत, और फिर कुछ नहीं।',
+    "बिना टिकट की एक चिट्ठी, जिस पर सिर्फ़ लिखा था 'जो भी बत्तियाँ जलाए रखता है, उसके नाम'। वह हम थे। शुक्रिया।",
+    'चाँद का मौसम: सी ऑफ़ ट्रैंक्विलिटी पर आसमान साफ़ है, और वहाँ देखने वाला कोई नहीं।',
+    'अगर आपने पहाड़ी वाले स्कूल को चिट्ठी लिखी थी, तो अब वह एक लाइब्रेरी है। उन्होंने घंटी वहीं रहने दी है।',
+    'इंजीनियर कहता है कि ट्रांसमीटर में बस एक घंटे की जान और है। मैंने कहा, इतना काफ़ी है।',
+    'फ़ॉरवर्डिंग बुलेटिन: जो कुछ आपको नहीं मिला, वह बस कहीं और रख दिया गया है। कुछ भी फेंका नहीं गया।',
+    'उस श्रोता के नाम जो हर हफ़्ते एक नए पते से लिखता है: हमने तुम्हें हमेशा ढूँढ लिया।',
+    'मैं डायल का लैंप जलता छोड़ रही हूँ। अगर रास्ता भटक जाओ, तो धीरे-धीरे घुमाना। कोई न कोई अब भी ऑन एयर होगा।',
+    'मैं नीला, नाइट ऑपरेटर, चार बजकर चार मिनट पर साइन ऑफ़ कर रही हूँ। सलामत घर जाना।'
+  ],
+  te: [
+    'ఇది నాలుగు వందల నాలుగు కిలోహెర్ట్జ్‌పై Radio Dead Letter. మూడు దాటింది, ఈరోజు తపాలా ఆలస్యమైంది.',
+    'ఈ రాత్రి మొదటి ఉత్తరం క్వారీ రోడ్‌లోని ఒక ఇంటికి. ఆ ఇల్లు ఇప్పుడు లేదు. పిల్లి పక్కింటికి వెళ్లిపోయింది.',
+    'వేరే చోటికి మారిన బేకరీకి: మీ సోర్‌డో స్టార్టర్ పాత స్టేషన్ చల్లని గదిలో ఉంది. అది ఇంకా సజీవంగానే ఉంది.',
+    'ఇప్పుడు పటంలో లేని ఓడరేవులకు సముద్ర వాతావరణ సమాచారం: ప్రశాంతం, ప్రశాంతం, ఆపై ఏమీ లేదు.',
+    "స్టాంపు లేని ఓ ఉత్తరం, 'దీపాలు వెలిగించి ఉంచే వారెవరికైనా' అని మాత్రమే రాసి ఉంది. అది మేమే. ధన్యవాదాలు.",
+    'చంద్రుని వాతావరణం: సీ ఆఫ్ ట్రాంక్విలిటీపై ఆకాశం నిర్మలంగా ఉంది, కానీ చూడటానికి అక్కడ ఎవరూ లేరు.',
+    'మీరు కొండపై ఉన్న బడికి ఉత్తరం రాసి ఉంటే, అది ఇప్పుడు గ్రంథాలయంగా మారింది. వాళ్లు ఆ గంటను అలాగే ఉంచారు.',
+    'ట్రాన్స్‌మిటర్‌లో ఇంకో గంట శక్తి మాత్రమే ఉందని ఇంజనీర్ అన్నాడు. అంతే చాలు అన్నాను.',
+    'ఫార్వర్డింగ్ బులెటిన్: మీకు దొరకనివన్నీ వేరే ఎక్కడికో మార్చబడ్డాయి. ఏదీ పారేయలేదు.',
+    'ప్రతి వారం వేరే చిరునామా నుండి రాసే శ్రోతకు: మేము నిన్ను ఎప్పుడూ కనిపెట్టాము.',
+    'నేను డయల్ దీపాన్ని వెలిగించే ఉంచుతున్నాను. మీరు దారి తప్పితే, మెల్లగా తిప్పండి. ఎవరో ఒకరు ఇంకా ప్రసారంలోనే ఉంటారు.',
+    'నేను నీలా, నైట్ ఆపరేటర్, నాలుగు గంటల నాలుగు నిమిషాలకు సైన్ ఆఫ్ చేస్తున్నాను. క్షేమంగా ఇంటికి వెళ్ళండి.'
+  ]
+};
+
+export const SECRET_FRAGMENT = {
+  en: 'The carrier stayed on after I signed off. If you found this, you tuned past the end of the band, like I used to. The station is not gone. It moved to wherever people are kind to lost things. — N.',
+  hi: 'मेरे साइन ऑफ़ करने के बाद भी सिग्नल चलता रहा। अगर तुम्हें यह मिला है, तो तुमने बैंड के छोर से आगे ट्यून किया है, जैसे मैं किया करती थी। स्टेशन गया नहीं है। वह वहाँ चला गया है जहाँ लोग खोई हुई चीज़ों के साथ नरमी से पेश आते हैं। — नी.',
+  te: 'నేను సైన్ ఆఫ్ చేసిన తర్వాత కూడా సిగ్నల్ అలాగే ఉండిపోయింది. ఇది మీకు దొరికిందంటే, ఒకప్పుడు నేను చేసినట్లే మీరు కూడా బ్యాండ్ చివరి అంచు దాటి ట్యూన్ చేశారు. స్టేషన్ ఎక్కడికీ పోలేదు. పోయిన వాటి పట్ల మనుషులు దయ చూపే చోటికి అది మారింది. — నీ.'
+};
+
+function detectInitialLang() {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored && VALID_LANGS.has(stored)) {
+      return stored;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  try {
+    const navLang = (typeof navigator !== 'undefined' && navigator.language)
+      ? String(navigator.language).toLowerCase()
+      : '';
+    if (navLang.startsWith('hi')) return 'hi';
+    if (navLang.startsWith('te')) return 'te';
+  } catch {
+    // Ignore navigator errors
+  }
+
+  return 'en';
 }
-export function setLang(code) {
-  try { localStorage.setItem("rdl.lang", code); } catch (e) {}
-  document.dispatchEvent(new CustomEvent("rdl:lang", { detail: { lang: code } }));
+
+let currentLang = detectInitialLang();
+
+function syncLangButtons(root) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+  const buttons = root.querySelectorAll('#rdl-lang button[data-lang]');
+  for (const btn of buttons) {
+    const isCurrent = btn.getAttribute('data-lang') === currentLang;
+    btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+  }
 }
+
 export function t(key, vars = {}) {
-  const s = (STRINGS[getLang()] || {})[key] ?? (STRINGS.en || {})[key] ?? key;
-  return s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
+  const dict = STRINGS[currentLang] || STRINGS.en;
+  let value;
+  if (Object.prototype.hasOwnProperty.call(dict, key)) {
+    value = dict[key];
+  } else if (Object.prototype.hasOwnProperty.call(STRINGS.en, key)) {
+    value = STRINGS.en[key];
+  } else {
+    return String(key);
+  }
+
+  if (!vars || typeof vars !== 'object') {
+    return value;
+  }
+
+  return value.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name) => {
+    if (Object.prototype.hasOwnProperty.call(vars, name) && vars[name] !== undefined) {
+      return String(vars[name]);
+    }
+    return match;
+  });
 }
-export function applyI18n(root = document) { /* P4 fills this in */ }
+
+export function getLang() {
+  return currentLang;
+}
+
+export function applyI18n(root = document) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+
+  if (root === document && document.documentElement) {
+    document.documentElement.lang = currentLang;
+  }
+
+  const textNodes = root.querySelectorAll('[data-i18n]');
+  for (const el of textNodes) {
+    const key = el.getAttribute('data-i18n');
+    if (key) {
+      el.textContent = t(key);
+    }
+  }
+
+  if (root.nodeType === 1 && root.hasAttribute('data-i18n')) {
+    const key = root.getAttribute('data-i18n');
+    if (key) {
+      root.textContent = t(key);
+    }
+  }
+
+  const attrNodes = root.querySelectorAll('[data-i18n-attr]');
+  const processAttrs = (el) => {
+    const raw = el.getAttribute('data-i18n-attr');
+    if (!raw) return;
+    const pairs = raw.split(';');
+    for (const pair of pairs) {
+      const trimmed = pair.trim();
+      if (!trimmed) continue;
+      const colonIndex = trimmed.indexOf(':');
+      if (colonIndex <= 0) continue;
+      const attr = trimmed.slice(0, colonIndex).trim();
+      const key = trimmed.slice(colonIndex + 1).trim();
+      if (attr && key) {
+        el.setAttribute(attr, t(key));
+      }
+    }
+  };
+
+  for (const el of attrNodes) {
+    processAttrs(el);
+  }
+  if (root.nodeType === 1 && root.hasAttribute('data-i18n-attr')) {
+    processAttrs(root);
+  }
+
+  const titleEl = (root.nodeType === 1 && root.hasAttribute('data-i18n-title'))
+    ? root
+    : root.querySelector('[data-i18n-title]');
+  if (titleEl && typeof document !== 'undefined') {
+    const titleKey = titleEl.getAttribute('data-i18n-title');
+    if (titleKey) {
+      document.title = t(titleKey);
+    }
+  }
+
+  syncLangButtons(root);
+}
+
+export function setLang(code) {
+  if (!VALID_LANGS.has(code)) return;
+
+  currentLang = code;
+
+  if (typeof document !== 'undefined' && document.documentElement) {
+    document.documentElement.lang = code;
+  }
+
+  try {
+    window.localStorage.setItem(STORAGE_KEY, code);
+  } catch {
+    // Ignore storage errors
+  }
+
+  if (typeof document !== 'undefined') {
+    applyI18n(document);
+    syncLangButtons(document);
+    document.dispatchEvent(new CustomEvent('rdl:lang', { detail: { lang: code } }));
+  }
+}

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The last night · Radio Dead Letter</title>
-<meta name="description" content="The station's final broadcast, kept in full.">
+<meta name="description" content="The final broadcast of Radio Dead Letter, and the fragments you can still recover.">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/oswald-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -12,28 +13,40 @@
 </head>
 <body data-rdl="page" data-page="last-night">
 <a class="rdl-skip" href="#rdl-main">Skip to content</a>
-<header id="rdl-top">
-  <p class="rdl-station-line">RADIO DEAD LETTER · <b>404 kHz</b></p>
-  <nav class="rdl-nav" aria-label="Pages">
-    <a href="/">Home</a>
-    <a href="/schedule/">Night schedule</a>
-    <a href="/archive/">Broadcast archive</a>
-    <a href="/archive/last-night/">The last night</a>
-    <a href="/operators/">The operators</a>
-    <a href="/about/">About this receiver</a>
-  </nav>
-  <form id="rdl-search" action="/search/" method="get" role="search">
-    <label for="rdl-q" class="rdl-skip">Search the site</label>
-    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off">
-    <button class="rdl-btn" type="submit">Search</button>
-  </form>
-</header>
+<header id="rdl-top"><a id="rdl-home" href="/" data-i18n="home">Home</a> <a id="rdl-back" href="/" data-i18n="back">Back</a> <form id="rdl-search" action="/search/" method="get" role="search"><label for="rdl-q" data-i18n="search_label">Search this site</label><input id="rdl-q" name="q" type="search"><button type="submit" data-i18n="search_button">Search</button></form> <button id="rdl-sound" type="button" aria-pressed="false">Sound: off</button> <nav id="rdl-lang" aria-label="Language" data-i18n-attr="aria-label:lang_label"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="te" lang="te">తెలుగు</button></nav></header>
+<nav class="rdl-sitenav" aria-label="Site" data-i18n-attr="aria-label:nav_label"><ul><li><a href="/" data-i18n="title_home">Radio Dead Letter, 404 kHz</a></li><li><a href="/schedule/" data-i18n="title_schedule">Night schedule</a></li><li><a href="/archive/" data-i18n="title_archive">Broadcast archive</a></li><li><a href="/archive/last-night/" data-i18n="title_last-night" aria-current="page">The last night</a></li><li><a href="/operators/" data-i18n="title_operators">The operators</a></li><li><a href="/about/" data-i18n="title_about">About this receiver</a></li><li><a href="/search/" data-i18n="title_search">Search the band</a></li></ul></nav>
 <main id="rdl-main">
-  <h1>The last night</h1>
-  <p>The station's final broadcast, kept in full.</p>
+<h1 data-i18n="title_last-night">The last night</h1>
+<p class="rdl-page-lede">The transmitter was failing. The engineer said it had one hour left. Nila said that was enough.</p>
+<p>She read the last letters in order, as they had arrived. A note to a house on Quarry Road. A thank-you to whoever kept the lights on. A forwarding bulletin for everything that was not found. She did not hurry.</p>
+<p>At 04:04 she said goodnight and signed off. She turned the lamp off, and turned the dial all the way down, as she always did.</p>
+<p>The carrier stayed on. Nobody could explain it. For weeks afterwards, people on the night shift said they could hear the hum just below the band, as if the station was still waiting for one more letter.</p>
+<p>The recording of that night was never found. Only pieces of it drift around the band now. You can pick them up on the receiver, one by one, when you get lost.</p>
+<section id="rdl-page-fragments" aria-labelledby="rdl-page-frag-h">
+<h2 id="rdl-page-frag-h">The final broadcast, in fragments</h2>
+<p id="rdl-page-frag-count" aria-live="polite">0 of 12 recovered on this device</p>
+<ol id="rdl-page-fraglist" start="1">
+<li data-frag="0">[static: get lost somewhere else to recover this]</li>
+<li data-frag="1">[static: get lost somewhere else to recover this]</li>
+<li data-frag="2">[static: get lost somewhere else to recover this]</li>
+<li data-frag="3">[static: get lost somewhere else to recover this]</li>
+<li data-frag="4">[static: get lost somewhere else to recover this]</li>
+<li data-frag="5">[static: get lost somewhere else to recover this]</li>
+<li data-frag="6">[static: get lost somewhere else to recover this]</li>
+<li data-frag="7">[static: get lost somewhere else to recover this]</li>
+<li data-frag="8">[static: get lost somewhere else to recover this]</li>
+<li data-frag="9">[static: get lost somewhere else to recover this]</li>
+<li data-frag="10">[static: get lost somewhere else to recover this]</li>
+<li data-frag="11">[static: get lost somewhere else to recover this]</li>
+</ol>
+</section>
+<p class="rdl-page-hint">Nila always turned all the way down before she went home.</p>
+<section id="rdl-page-secret" hidden>
+<h2>13 of 12</h2>
+<blockquote></blockquote>
+</section>
+<p><a href="/weather/mooon">Get lost somewhere: open the receiver at /weather/mooon</a></p>
 </main>
-<footer id="rdl-footer">
-  <p>prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p>
-</footer>
+<footer id="rdl-footer"><p data-i18n="footer">prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p></footer>
 </body>
 </html>

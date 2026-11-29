@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Broadcast archive · Radio Dead Letter</title>
-<meta name="description" content="Logs and transcripts of past broadcasts.">
+<meta name="description" content="Logged transmissions from Radio Dead Letter, 1994 to 1999.">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/oswald-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -12,28 +13,21 @@
 </head>
 <body data-rdl="page" data-page="archive">
 <a class="rdl-skip" href="#rdl-main">Skip to content</a>
-<header id="rdl-top">
-  <p class="rdl-station-line">RADIO DEAD LETTER · <b>404 kHz</b></p>
-  <nav class="rdl-nav" aria-label="Pages">
-    <a href="/">Home</a>
-    <a href="/schedule/">Night schedule</a>
-    <a href="/archive/">Broadcast archive</a>
-    <a href="/archive/last-night/">The last night</a>
-    <a href="/operators/">The operators</a>
-    <a href="/about/">About this receiver</a>
-  </nav>
-  <form id="rdl-search" action="/search/" method="get" role="search">
-    <label for="rdl-q" class="rdl-skip">Search the site</label>
-    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off">
-    <button class="rdl-btn" type="submit">Search</button>
-  </form>
-</header>
+<header id="rdl-top"><a id="rdl-home" href="/" data-i18n="home">Home</a> <a id="rdl-back" href="/" data-i18n="back">Back</a> <form id="rdl-search" action="/search/" method="get" role="search"><label for="rdl-q" data-i18n="search_label">Search this site</label><input id="rdl-q" name="q" type="search"><button type="submit" data-i18n="search_button">Search</button></form> <button id="rdl-sound" type="button" aria-pressed="false">Sound: off</button> <nav id="rdl-lang" aria-label="Language" data-i18n-attr="aria-label:lang_label"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="te" lang="te">తెలుగు</button></nav></header>
+<nav class="rdl-sitenav" aria-label="Site" data-i18n-attr="aria-label:nav_label"><ul><li><a href="/" data-i18n="title_home">Radio Dead Letter, 404 kHz</a></li><li><a href="/schedule/" data-i18n="title_schedule">Night schedule</a></li><li><a href="/archive/" data-i18n="title_archive" aria-current="page">Broadcast archive</a></li><li><a href="/archive/last-night/" data-i18n="title_last-night">The last night</a></li><li><a href="/operators/" data-i18n="title_operators">The operators</a></li><li><a href="/about/" data-i18n="title_about">About this receiver</a></li><li><a href="/search/" data-i18n="title_search">Search the band</a></li></ul></nav>
 <main id="rdl-main">
-  <h1>Broadcast archive</h1>
-  <p>Logs and transcripts of past broadcasts.</p>
+<h1 data-i18n="title_archive">Broadcast archive</h1>
+<p class="rdl-page-lede">These are notes from the station log. Each night the engineer wrote down one thing that went out on air. Most of the log is lost. These pages survived.</p>
+<article class="rdl-page-log"><h2><time datetime="1994-11-02">1994-11-02</time> · The Returned Letters Hour</h2><p>“A birthday card for a boy on Canal Row. He would be twelve now.<br>If you know him, tell him someone remembered.”</p></article>
+<article class="rdl-page-log"><h2><time datetime="1995-02-14">1995-02-14</time> · Forwarding Bulletin</h2><p>“The flower stall at the station has moved inside, by the clock.<br>She says the roses are the same price.”</p></article>
+<article class="rdl-page-log"><h2><time datetime="1995-08-30">1995-08-30</time> · Forecast for Places That Moved</h2><p>“Dry and warm over the old reservoir village.<br>The church spire may be visible if the water drops.”</p></article>
+<article class="rdl-page-log"><h2><time datetime="1996-01-09">1996-01-09</time> · Shipping Lines for Vanished Harbours</h2><p>“North Pier: wind light, sea calm, no vessels expected.<br>No vessels expected since 1971.”</p></article>
+<article class="rdl-page-log"><h2><time datetime="1996-12-31">1996-12-31</time> · The Returned Letters Hour</h2><p>“A letter to whoever lives here now, from whoever lived here before.<br>It says the back step is loose. Mind it.”</p></article>
+<article class="rdl-page-log"><h2><time datetime="1997-06-21">1997-06-21</time> · Forwarding Bulletin</h2><p>“The radio repair shop is closed. Its owner listens to us.<br>Hello, Mr Bose. Your valve is still warm.”</p></article>
+<article class="rdl-page-log"><h2><time datetime="1998-10-17">1998-10-17</time> · Forecast for Places That Moved</h2><p>“Mist over the drive-in, clearing by dawn.<br>The screen is still standing. The films are not.”</p></article>
+<article class="rdl-page-log"><h2><time datetime="1999-03-03">1999-03-03</time> · Sign-off</h2><p>“That is all for tonight. The lamp stays on.<br>Get home safe, wherever home has moved to.”</p></article>
+<p>The last entry is not in the log. <a href="/archive/last-night/">Read about the last night</a>.</p>
 </main>
-<footer id="rdl-footer">
-  <p>prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p>
-</footer>
+<footer id="rdl-footer"><p data-i18n="footer">prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p></footer>
 </body>
 </html>

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search the band · Radio Dead Letter</title>
-<meta name="description" content="Search every page on the station.">
+<meta name="description" content="Search the Radio Dead Letter site.">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/oswald-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -12,31 +13,26 @@
 </head>
 <body data-rdl="page" data-page="search">
 <a class="rdl-skip" href="#rdl-main">Skip to content</a>
-<header id="rdl-top">
-  <p class="rdl-station-line">RADIO DEAD LETTER · <b>404 kHz</b></p>
-  <nav class="rdl-nav" aria-label="Pages">
-    <a href="/">Home</a>
-    <a href="/schedule/">Night schedule</a>
-    <a href="/archive/">Broadcast archive</a>
-    <a href="/archive/last-night/">The last night</a>
-    <a href="/operators/">The operators</a>
-    <a href="/about/">About this receiver</a>
-  </nav>
-  <form id="rdl-search" action="/search/" method="get" role="search">
-    <label for="rdl-q" class="rdl-skip">Search the site</label>
-    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off">
-    <button class="rdl-btn" type="submit">Search</button>
-  </form>
-</header>
+<header id="rdl-top"><a id="rdl-home" href="/" data-i18n="home">Home</a> <a id="rdl-back" href="/" data-i18n="back">Back</a> <form id="rdl-search" action="/search/" method="get" role="search"><label for="rdl-q" data-i18n="search_label">Search this site</label><input id="rdl-q" name="q" type="search"><button type="submit" data-i18n="search_button">Search</button></form> <button id="rdl-sound" type="button" aria-pressed="false">Sound: off</button> <nav id="rdl-lang" aria-label="Language" data-i18n-attr="aria-label:lang_label"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="te" lang="te">తెలుగు</button></nav></header>
+<nav class="rdl-sitenav" aria-label="Site" data-i18n-attr="aria-label:nav_label"><ul><li><a href="/" data-i18n="title_home">Radio Dead Letter, 404 kHz</a></li><li><a href="/schedule/" data-i18n="title_schedule">Night schedule</a></li><li><a href="/archive/" data-i18n="title_archive">Broadcast archive</a></li><li><a href="/archive/last-night/" data-i18n="title_last-night">The last night</a></li><li><a href="/operators/" data-i18n="title_operators">The operators</a></li><li><a href="/about/" data-i18n="title_about">About this receiver</a></li><li><a href="/search/" data-i18n="title_search" aria-current="page">Search the band</a></li></ul></nav>
 <main id="rdl-main">
-  <h1>Search the band</h1>
-  <p>Search every page on the station.</p>
-  <form action="/search/" method="get" role="search"><label for="rdl-page-q">Search the band</label> <input id="rdl-page-q" name="q" type="search"> <button class="rdl-btn" type="submit">Search</button></form>
-  <ul id="rdl-search-results" aria-live="polite"></ul>
-  <noscript><p>Searching needs JavaScript. Every page is linked at the top.</p></noscript>
+<h1 data-i18n="title_search">Search the band</h1>
+<p class="rdl-page-lede">Type a word and we will look through every page on the station.</p>
+<form class="rdl-page-search" action="/search/" method="get" role="search">
+<label for="rdl-q-page">Search this site</label>
+<input id="rdl-q-page" name="q" type="search">
+<button type="submit">Search</button>
+</form>
+<ul id="rdl-search-results">
+<li><a href="/">Radio Dead Letter, 404 kHz</a></li>
+<li><a href="/schedule/">Night schedule</a></li>
+<li><a href="/archive/">Broadcast archive</a></li>
+<li><a href="/archive/last-night/">The last night</a></li>
+<li><a href="/operators/">The operators</a></li>
+<li><a href="/about/">About this receiver</a></li>
+<li><a href="/search/">Search the band</a></li>
+</ul>
 </main>
-<footer id="rdl-footer">
-  <p>prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p>
-</footer>
+<footer id="rdl-footer"><p data-i18n="footer">prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p></footer>
 </body>
 </html>

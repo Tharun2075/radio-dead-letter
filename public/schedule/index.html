@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Night schedule · Radio Dead Letter</title>
-<meta name="description" content="Tonight's programmes hour by hour, with the moon forecast.">
+<meta name="description" content="The night programme of Radio Dead Letter, from the Returned Letters Hour to sign-off at 04:04.">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/oswald-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -12,28 +13,19 @@
 </head>
 <body data-rdl="page" data-page="schedule">
 <a class="rdl-skip" href="#rdl-main">Skip to content</a>
-<header id="rdl-top">
-  <p class="rdl-station-line">RADIO DEAD LETTER · <b>404 kHz</b></p>
-  <nav class="rdl-nav" aria-label="Pages">
-    <a href="/">Home</a>
-    <a href="/schedule/">Night schedule</a>
-    <a href="/archive/">Broadcast archive</a>
-    <a href="/archive/last-night/">The last night</a>
-    <a href="/operators/">The operators</a>
-    <a href="/about/">About this receiver</a>
-  </nav>
-  <form id="rdl-search" action="/search/" method="get" role="search">
-    <label for="rdl-q" class="rdl-skip">Search the site</label>
-    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off">
-    <button class="rdl-btn" type="submit">Search</button>
-  </form>
-</header>
+<header id="rdl-top"><a id="rdl-home" href="/" data-i18n="home">Home</a> <a id="rdl-back" href="/" data-i18n="back">Back</a> <form id="rdl-search" action="/search/" method="get" role="search"><label for="rdl-q" data-i18n="search_label">Search this site</label><input id="rdl-q" name="q" type="search"><button type="submit" data-i18n="search_button">Search</button></form> <button id="rdl-sound" type="button" aria-pressed="false">Sound: off</button> <nav id="rdl-lang" aria-label="Language" data-i18n-attr="aria-label:lang_label"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="te" lang="te">తెలుగు</button></nav></header>
+<nav class="rdl-sitenav" aria-label="Site" data-i18n-attr="aria-label:nav_label"><ul><li><a href="/" data-i18n="title_home">Radio Dead Letter, 404 kHz</a></li><li><a href="/schedule/" data-i18n="title_schedule" aria-current="page">Night schedule</a></li><li><a href="/archive/" data-i18n="title_archive">Broadcast archive</a></li><li><a href="/archive/last-night/" data-i18n="title_last-night">The last night</a></li><li><a href="/operators/" data-i18n="title_operators">The operators</a></li><li><a href="/about/" data-i18n="title_about">About this receiver</a></li><li><a href="/search/" data-i18n="title_search">Search the band</a></li></ul></nav>
 <main id="rdl-main">
-  <h1>Night schedule</h1>
-  <p>Tonight's programmes hour by hour, with the moon forecast.</p>
+<h1 data-i18n="title_schedule">Night schedule</h1>
+<p class="rdl-page-lede">The station kept the same hours every night for six years. If you tuned in late, you could still tell the time by what was playing.</p>
+<ol class="rdl-page-schedule">
+<li><time datetime="23:00">23:00</time> <h2>The Returned Letters Hour</h2><p>The night opened with letters that came back marked "addressee unknown". Nila read each one twice. The second time was slower, in case the person was listening.</p></li>
+<li id="forecast"><time datetime="01:00">01:00</time> <h2>Forecast for Places That Moved</h2><p>Weather for towns that were renamed, flooded, or simply forgotten. Light rain over the old market. Fog where the cinema stood. The lunar forecast closed the hour: clear skies over the Sea of Tranquility, and nobody there to see them.</p></li>
+<li><time datetime="02:30">02:30</time> <h2>Shipping Lines for Vanished Harbours</h2><p>Sea areas, winds and tides for ports that no longer take ships. The engineer said it was the most useless programme on air. He never missed it.</p></li>
+<li><time datetime="03:30">03:30</time> <h2>Forwarding Bulletin</h2><p>Short notes on where things went. A bakery moved two streets east. A school became a library. A dog was taken in by the neighbours. Listeners sent in the bulletins themselves.</p></li>
+<li><time datetime="04:04">04:04</time> <h2>Sign-off</h2><p>The operator said goodnight, and the carrier hummed for a few seconds more. Then the band went quiet until the next night.</p></li>
+</ol>
 </main>
-<footer id="rdl-footer">
-  <p>prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p>
-</footer>
+<footer id="rdl-footer"><p data-i18n="footer">prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p></footer>
 </body>
 </html>

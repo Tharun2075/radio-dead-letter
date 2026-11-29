@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The operators · Radio Dead Letter</title>
-<meta name="description" content="Who kept the station on air: Nila and the night crew.">
+<meta name="description" content="The people who kept Radio Dead Letter on the air.">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/oswald-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -12,28 +13,21 @@
 </head>
 <body data-rdl="page" data-page="operators">
 <a class="rdl-skip" href="#rdl-main">Skip to content</a>
-<header id="rdl-top">
-  <p class="rdl-station-line">RADIO DEAD LETTER · <b>404 kHz</b></p>
-  <nav class="rdl-nav" aria-label="Pages">
-    <a href="/">Home</a>
-    <a href="/schedule/">Night schedule</a>
-    <a href="/archive/">Broadcast archive</a>
-    <a href="/archive/last-night/">The last night</a>
-    <a href="/operators/">The operators</a>
-    <a href="/about/">About this receiver</a>
-  </nav>
-  <form id="rdl-search" action="/search/" method="get" role="search">
-    <label for="rdl-q" class="rdl-skip">Search the site</label>
-    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off">
-    <button class="rdl-btn" type="submit">Search</button>
-  </form>
-</header>
+<header id="rdl-top"><a id="rdl-home" href="/" data-i18n="home">Home</a> <a id="rdl-back" href="/" data-i18n="back">Back</a> <form id="rdl-search" action="/search/" method="get" role="search"><label for="rdl-q" data-i18n="search_label">Search this site</label><input id="rdl-q" name="q" type="search"><button type="submit" data-i18n="search_button">Search</button></form> <button id="rdl-sound" type="button" aria-pressed="false">Sound: off</button> <nav id="rdl-lang" aria-label="Language" data-i18n-attr="aria-label:lang_label"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="hi" lang="hi">हिंदी</button><button type="button" data-lang="te" lang="te">తెలుగు</button></nav></header>
+<nav class="rdl-sitenav" aria-label="Site" data-i18n-attr="aria-label:nav_label"><ul><li><a href="/" data-i18n="title_home">Radio Dead Letter, 404 kHz</a></li><li><a href="/schedule/" data-i18n="title_schedule">Night schedule</a></li><li><a href="/archive/" data-i18n="title_archive">Broadcast archive</a></li><li><a href="/archive/last-night/" data-i18n="title_last-night">The last night</a></li><li><a href="/operators/" data-i18n="title_operators" aria-current="page">The operators</a></li><li><a href="/about/" data-i18n="title_about">About this receiver</a></li><li><a href="/search/" data-i18n="title_search">Search the band</a></li></ul></nav>
 <main id="rdl-main">
-  <h1>The operators</h1>
-  <p>Who kept the station on air: Nila and the night crew.</p>
+<h1 data-i18n="title_operators">The operators</h1>
+<p class="rdl-page-lede">Radio Dead Letter never had more than two people in the building. A third person was never there at all, and wrote every week.</p>
+<h2>Nila, night operator</h2>
+<p>Nila read every letter as if the person it was meant for might be listening. She spoke slowly and paused after names. She never read a letter she had not read to herself first.</p>
+<p>She kept a small lamp on the desk, even when the room lights worked. Before she went home she always turned the dial all the way down, past the end of the band. She said it was to let the night have the last word. Nobody asked what she heard there.</p>
+<h2>The engineer</h2>
+<p>He never gave his name on air, and he did not want it written here. He kept a transmitter older than himself alive with spare parts, patience and tea.</p>
+<p>He logged one line every night, which is why there is an archive at all. When the transmitter began to fail, he was the one who said it had one hour left. He stayed for that hour.</p>
+<h2>The listener</h2>
+<p>Every week a letter came from a different address. Same handwriting. Same blue ink. The letters asked about other people's lost things, never their own.</p>
+<p>The return addresses were real streets, but nobody at those houses had written. Nila answered on air anyway, every Thursday. The last letter came the week after sign-off. It said only: "Still listening."</p>
 </main>
-<footer id="rdl-footer">
-  <p>prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p>
-</footer>
+<footer id="rdl-footer"><p data-i18n="footer">prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p></footer>
 </body>
 </html>
