@@ -24,4 +24,13 @@ One dark "valve radio at night" palette. Every colour on the site comes from the
 
 Contrast: ink, muted and brass on bg pass WCAG AA for body text (axe-core reports 0 contrast violations, see `docs/reports/axe-404.txt`).
 
-Note: our in-house `brand-check` tool is still blocked on this repo: it stays blocked until the chair initialises the brand lock for it. The tokens above are the source of truth until then.
+## Brand lock status
+
+The lock for this site is the brand-proposal accent **#F46454** (a warm signal red), chosen over the earlier darker red because it keeps WCAG AA contrast on the night background (`bg` #0F0E0C) for focus rings, the needle and the SIGNED OFF stamp. The nine tokens above, accent included, are the source of truth.
+
+Our in-house `brand-check` tool cannot pass yet: it waits for the chair to create the lock file once with `brand-kit init`. Its output today, verbatim (29 Nov 2026):
+
+```
+missing BRAND.lock: no palette exists here; run `brand-kit init` once (chair only), workers stop and report "needs brand-kit init"
+brand-check: STOP no lock
+```

@@ -1,6 +1,6 @@
 # Judge pack: Radio Dead Letter, 404 kHz
 
-404 Hackathon (haX.baby). World: Haunted / The Last Transmission.
+Radio Dead Letter is a night station that went silent mid-sentence. Every missing page on this site is its dead frequency, 404 kHz: tune the dial, hear the static, and Nila, the last operator, reads out the address you typed and points you to the three pages you most likely meant.
 
 | What | Link |
 |---|---|
@@ -97,6 +97,8 @@ working offline.
 
 Claude Code wrote code, copy and tests with us; Gemini drafted the first Hindi and Telugu lines and
 receiver parts. Next we would add more fragments and voice for the operator.
+
+Built for the 404 Hackathon (haX.baby); chosen world: Haunted / The Last Transmission.
 
 ## Evidence (cycle 3)
 

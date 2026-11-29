@@ -1,19 +1,19 @@
 GET http://127.0.0.1:8417/abuot -> document status 404
 
-404 document 4.1 KB http://127.0.0.1:8417/abuot
+404 document 4.2 KB http://127.0.0.1:8417/abuot
 200 stylesheet 10.9 KB http://127.0.0.1:8417/style.css
-200 stylesheet 12.0 KB http://127.0.0.1:8417/receiver.css
+200 stylesheet 12.1 KB http://127.0.0.1:8417/receiver.css
 200 script 3.6 KB http://127.0.0.1:8417/js/app.js
 200 font 12.4 KB http://127.0.0.1:8417/fonts/oswald-500-latin.woff2
-200 script 1.0 KB http://127.0.0.1:8417/js/chrome.js
 200 script 6.7 KB http://127.0.0.1:8417/js/guess.js
+200 script 1.0 KB http://127.0.0.1:8417/js/chrome.js
 200 font 18.2 KB http://127.0.0.1:8417/fonts/courier-prime-400-latin.woff2
-200 script 30.0 KB http://127.0.0.1:8417/js/i18n.js
+200 script 31.1 KB http://127.0.0.1:8417/js/i18n.js
 200 script 11.4 KB http://127.0.0.1:8417/js/sound.js
 200 other 0.3 KB http://127.0.0.1:8417/favicon.svg
 200 fetch 2.8 KB http://127.0.0.1:8417/sitemap.json
+200 script 2.5 KB http://127.0.0.1:8417/js/search.js
+200 script 24.5 KB http://127.0.0.1:8417/js/receiver.js
 200 script 1.8 KB http://127.0.0.1:8417/js/strip.js
 200 script 3.8 KB http://127.0.0.1:8417/js/guestbook.js
-200 script 2.5 KB http://127.0.0.1:8417/js/search.js
-200 script 23.8 KB http://127.0.0.1:8417/js/receiver.js
-404 fetch 4.1 KB http://127.0.0.1:8417/api/notes
+200 fetch 0.0 KB http://127.0.0.1:8417/api/notes

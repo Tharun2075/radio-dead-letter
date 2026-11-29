@@ -18,13 +18,16 @@ function writeStorage(key, value, rawString = false) {
   }
 }
 
-// Longest word of the typed address (letters or digits, max 24 chars), for Nila to quote.
-function pathWord(p) {
-  let raw = String(p || '').split('?')[0];
+// Last segment of the typed address, exactly as typed (case kept), for Nila to quote.
+// Capped at 24 characters with an ellipsis; empty or symbols-only segments return '' (caller uses a fallback word).
+// Shown through textContent only, so it is never parsed as HTML.
+export function pathWord(p) {
+  let raw = String(p || '').split(/[?#]/)[0];
   try { raw = decodeURIComponent(raw); } catch { /* keep raw */ }
-  const words = raw.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter((w) => w.length >= 2);
-  if (!words.length) return '';
-  return words.reduce((a, b) => (b.length > a.length ? b : a)).slice(0, 24);
+  const seg = raw.split('/').filter(Boolean).pop() || '';
+  if (!/[\p{L}\p{N}]/u.test(seg)) return '';
+  const chars = [...seg];
+  return chars.length > 24 ? `${chars.slice(0, 23).join('')}…` : seg;
 }
 
 function clamp(val, min, max) {
@@ -242,7 +245,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     value: '50'
   });
 
-  dialWrap.append(scale, dialInput, hintSpan);
+  dialWrap.append(scale, dialInput);
   if (secretKept) {
     hintSpan.classList.add('is-heard');
     hintSpan.setAttribute('aria-description', t('secret_kept'));
@@ -298,7 +301,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   const storyP = el('p', { id: 'rdl-story', className: 'rdl-story' });
   const word = pathWord(path);
 
-  section.append(headerRow, dialLabel, dialWrap, controlsRow, operatorP, storyP, fragQuote, forwardP, visitsP);
+  section.append(headerRow, dialLabel, dialWrap, hintSpan, controlsRow, operatorP, storyP, fragQuote, forwardP, visitsP);
   section.hidden = false;
 
   function getFragmentStrings() {
@@ -341,7 +344,8 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   }
 
   function renderStory() {
-    operatorP.textContent = word ? t('operator_word', { word }) : t('operator_none');
+    operatorP.textContent = t('operator_word', { word: word || t('word_fallback') });
+    renderHeading();
     const list = (FRAGMENTS && FRAGMENTS[getLang()]) || (FRAGMENTS && FRAGMENTS.en) || [];
     if (heardCount >= 12 || visitCount >= 13) {
       storyP.textContent = t('story_end');
@@ -353,6 +357,16 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
       storyP.textContent = t('story_next', { part: fragIdx + 1, prev });
     }
     storyP.classList.toggle('is-end', heardCount >= 12 || visitCount >= 13);
+  }
+
+  // The h1 moves with the visit (first / return / signed off) and always says plainly that the page was not found.
+  function renderHeading() {
+    const h1 = document.getElementById('rdl-h1');
+    if (!h1) return;
+    const signedOff = heardCount >= 12 || visitCount >= 13 || secretKept;
+    const key = signedOff ? 'h1_signed' : visitCount >= 2 ? 'h1_return' : 'h1';
+    h1.removeAttribute('data-i18n'); // re-rendered on rdl:lang with the visit number
+    h1.textContent = t(key, { n: visitCount });
   }
 
   function renderVisits() {

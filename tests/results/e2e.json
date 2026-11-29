@@ -1,6 +1,6 @@
 {
-  "base": "https://c4-preview.radio-dead-letter.pages.dev",
-  "at": "2026-11-29T14:05:25.528Z",
+  "base": "https://radio-dead-letter.pages.dev",
+  "at": "2026-11-29T14:30:40.400Z",
   "results": [
     {
       "name": "404 status",
@@ -29,7 +29,7 @@
     {
       "name": "hint visible",
       "pass": true,
-      "value": "something still breathes below 400.0: turn the dial all the way left, or tap here",
+      "value": "Below 400.0, where the numbers run out, something still breathes.",
       "target": "visible"
     },
     {
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 64559,
+      "value": 74793,
       "target": "<307200"
     },
     {
@@ -71,11 +71,11 @@
       "value": {
         "hi": [
           "hi",
-          "इस पते पर अभी कुछ भी प्रसारित नहीं हो रहा है।"
+          "पेज नहीं मिला। इस पते पर अभी कुछ भी प्रसारित नहीं हो रहा है।"
         ],
         "te": [
           "te",
-          "ఈ చిరునామాలో ప్రస్తుతం ఏ ప్రసారమూ లేదు."
+          "పేజీ దొరకలేదు. ఈ చిరునామాలో ప్రస్తుతం ఏ ప్రసారమూ లేదు."
         ]
       },
       "target": "lang attr + h1 change"
@@ -101,6 +101,58 @@
       "pass": true,
       "value": [],
       "target": 0
+    },
+    {
+      "name": "hint >=44x44 and clear of dial @375",
+      "pass": true,
+      "value": {
+        "w": 309,
+        "h": 47,
+        "overlap": false
+      },
+      "target": ">=44x44, no overlap"
+    },
+    {
+      "name": "hint >=44x44 and clear of dial @390",
+      "pass": true,
+      "value": {
+        "w": 324,
+        "h": 47,
+        "overlap": false
+      },
+      "target": ">=44x44, no overlap"
+    },
+    {
+      "name": "h1 says page not found",
+      "pass": true,
+      "value": "Page not found. Nothing is broadcasting at this address.",
+      "target": "contains 'not found'"
+    },
+    {
+      "name": "Nila quotes the typed segment",
+      "pass": true,
+      "value": "mooon",
+      "target": "typed word in story"
+    },
+    {
+      "name": "hint >=44x44 and clear of dial @1280",
+      "pass": true,
+      "value": {
+        "w": 480,
+        "h": 44,
+        "overlap": false
+      },
+      "target": ">=44x44, no overlap"
+    },
+    {
+      "name": "no-JS: 404 + server guesses",
+      "pass": true,
+      "value": {
+        "ssr": "1",
+        "first": "/about/",
+        "path": "/abuot"
+      },
+      "target": "404, data-ssr=1, /about/ first, typed path"
     },
     {
       "name": "Tab reaches HOME/BACK/SEARCH/dial/mute/language",
@@ -170,8 +222,8 @@
       "name": "375px: dial strip between h1 and list, above the fold",
       "pass": true,
       "value": {
-        "top": 357,
-        "bottom": 501,
+        "top": 388,
+        "bottom": 531,
         "afterH1": true,
         "beforeList": true,
         "khz": "403.2 kHz",

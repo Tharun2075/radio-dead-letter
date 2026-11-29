@@ -1,7 +1,6 @@
 # Radio Dead Letter, 404 kHz
 
-Radio Dead Letter: a 404 page that is the receiver of a station that went silent.
-Built for the 404 Hackathon (haX.baby), world: Haunted / The Last Transmission.
+Radio Dead Letter is a night station that went silent mid-sentence. Every missing page on this site is its dead frequency, 404 kHz: tune the dial, hear the static, and Nila, the last operator, reads out the address you typed and points you to the three pages you most likely meant.
 
 - Live: https://radio-dead-letter.pages.dev
 - Broken URL to try: https://radio-dead-letter.pages.dev/weather/mooon
@@ -92,5 +91,6 @@ browser only. Written with India's Digital Personal Data Protection Act 2023 in 
 - Sounds: synthesised live with the Web Audio API. Drawings: our own SVG and CSS.
 - Test tools, used in development only: Playwright (Apache-2.0), axe-core (MPL-2.0), Lighthouse (Apache-2.0).
 - The station, its operator and its broadcasts are fictional.
+- Built for the 404 Hackathon (haX.baby); chosen world: Haunted / The Last Transmission.
 
 prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)

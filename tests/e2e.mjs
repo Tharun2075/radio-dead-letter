@@ -66,6 +66,29 @@ async function axe(page) {
   await ctx.close();
 }
 
+// 1b. Cycle 5: hint target size/overlap per width, plain h1, Nila quotes the typed word, no-JS server guesses.
+for (const w of [375, 390, 1280]) {
+  const { ctx, page } = await fresh({ viewport: { width: w, height: 844 } });
+  await page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
+  const g = await page.evaluate(() => { const a = document.getElementById("rdl-hint").getBoundingClientRect(), b = document.getElementById("rdl-dial").getBoundingClientRect();
+    return { w: Math.round(a.width), h: Math.round(a.height), overlap: !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom) }; });
+  ok(`hint >=44x44 and clear of dial @${w}`, g.w >= 44 && g.h >= 44 && !g.overlap, g, ">=44x44, no overlap");
+  if (w === 390) {
+    const h1 = await page.textContent("h1");
+    ok("h1 says page not found", /not found/i.test(h1), h1, "contains 'not found'");
+    const body = await page.textContent("main");
+    ok("Nila quotes the typed segment", body.includes("mooon"), "mooon", "typed word in story");
+  }
+  await ctx.close();
+}
+{
+  const { ctx, page } = await fresh({ javaScriptEnabled: false });
+  const resp = await page.goto(BASE + "/abuot", { waitUntil: "domcontentloaded" });
+  const ssr = await page.evaluate(() => ({ ssr: document.getElementById("rdl-guesses").dataset.ssr, first: document.querySelector("#rdl-guesses a").getAttribute("href"), path: document.getElementById("rdl-path").textContent }));
+  ok("no-JS: 404 + server guesses", resp.status() === 404 && ssr.ssr === "1" && ssr.first === "/about/" && ssr.path === "/abuot", ssr, "404, data-ssr=1, /about/ first, typed path");
+  await ctx.close();
+}
+
 // 2. Keyboard-only Tab path.
 {
   const { ctx, page } = await fresh();

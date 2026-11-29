@@ -1,10 +1,10 @@
-axe-core 4.13.0 | https://radio-dead-letter.pages.dev/abuot | HTTP 404 | phone 390x844 | 2026-11-29T13:38:10.401Z
+axe-core 4.13.0 | https://radio-dead-letter.pages.dev/abuot | HTTP 404 | phone 390x844 | 2026-11-29T14:30:42.126Z
 violations: 0
-rules passed: 43
+rules passed: 44
 needs manual review: color-contrast
 
-axe-core 4.13.0 | https://radio-dead-letter.pages.dev/abuot | HTTP 404 | laptop 1280x800 | 2026-11-29T13:38:11.737Z
+axe-core 4.13.0 | https://radio-dead-letter.pages.dev/abuot | HTTP 404 | laptop 1280x800 | 2026-11-29T14:30:43.500Z
 violations: 0
-rules passed: 43
+rules passed: 44
 needs manual review: color-contrast
 

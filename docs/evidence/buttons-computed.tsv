@@ -6,7 +6,7 @@ page	id/class	text	font-family	size	colour	background	border	min-height
 /abuot	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
 /abuot	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
 /abuot	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
-/abuot	button#rdl-hint.rdl-hint	something still breathes	"Courier Prime"	12px	rgb(244, 100, 84)	rgba(0, 0, 0, 0)	rgb(244, 100, 84)	24px
+/abuot	button#rdl-hint.rdl-hint	Below 400.0, where the n	"Courier Prime"	12px	rgb(244, 100, 84)	rgba(0, 0, 0, 0)	rgb(244, 100, 84)	44px
 /abuot	button#rdl-seek-prev.rdl-seek-btn	Seek ◀	"Courier Prime"	15.2px	rgb(237, 230, 211)	rgb(15, 14, 12)	rgb(168, 160, 144)	44px
 /abuot	button#rdl-seek-next.rdl-seek-btn	Seek ▶	"Courier Prime"	15.2px	rgb(237, 230, 211)	rgb(15, 14, 12)	rgb(168, 160, 144)	44px
 /abuot	button.rdl-btn	Leave message	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
@@ -60,7 +60,7 @@ page	id/class	text	font-family	size	colour	background	border	min-height
 /demo/	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
 /demo/	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
 /demo/	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
-/demo/	button#rdl-hint.rdl-hint	something still breathes	"Courier Prime"	12px	rgb(244, 100, 84)	rgba(0, 0, 0, 0)	rgb(244, 100, 84)	24px
+/demo/	button#rdl-hint.rdl-hint	Below 400.0, where the n	"Courier Prime"	12px	rgb(244, 100, 84)	rgba(0, 0, 0, 0)	rgb(244, 100, 84)	44px
 /demo/	button#rdl-seek-prev.rdl-seek-btn	Seek ◀	"Courier Prime"	15.2px	rgb(237, 230, 211)	rgb(15, 14, 12)	rgb(168, 160, 144)	44px
 /demo/	button#rdl-seek-next.rdl-seek-btn	Seek ▶	"Courier Prime"	15.2px	rgb(237, 230, 211)	rgb(15, 14, 12)	rgb(168, 160, 144)	44px
 /demo/	button.rdl-btn	Leave message	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
