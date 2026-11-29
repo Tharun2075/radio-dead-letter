@@ -19,7 +19,7 @@ async function fresh(opts = {}) {
   const page = await ctx.newPage();
   const errors = [], failed = [];
   // Chrome logs the 404 document's own status as a console error; that status is the point of the page, so skip it.
-  page.on("console", (m) => { if (m.type() === "error" && !(/status of 404/.test(m.text()) && m.location().url === page.url())) errors.push(m.text()); });
+  page.on("console", (m) => { if (m.type() === "error" && !(/status of 404/.test(m.text()) && m.location().url === page.url())) errors.push(m.text() + " @ " + m.location().url); });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("requestfailed", (r) => failed.push(r.url()));
   return { ctx, page, errors, failed };
@@ -122,6 +122,32 @@ async function axe(page) {
   } catch (e) { off.err = String(e).slice(0, 120); }
   ok("offline: cached 404 page", off.body === "404" && off.offlineShown, off, "404 shell + offline note");
   await ctx.setOffline(false);
+  await ctx.close();
+}
+
+// 2b. Cycle 2: phone strip, Tab after seek, Page Down to the secret, live filter, honest weak heading.
+{
+  const { ctx, page, errors } = await fresh({ viewport: { width: 375, height: 667 } });
+  await page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
+  const strip = await page.evaluate(() => { const r = document.getElementById("rdl-strip").getBoundingClientRect(); const h = document.querySelector("main h1").getBoundingClientRect(); const l = document.getElementById("rdl-guesses").getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), afterH1: r.top >= h.bottom - 1, beforeList: r.bottom <= l.top + 1, khz: document.getElementById("rdl-strip-khz").textContent, post: document.getElementById("rdl-postmark-line").textContent }; });
+  ok("375px: dial strip between h1 and list, above the fold", strip.afterH1 && strip.beforeList && strip.bottom <= 667, strip, "visible without scrolling");
+  await page.focus("#rdl-seek-prev");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const f = await page.evaluate(() => document.activeElement.tagName);
+  ok("Tab after seek-prev never drops to body", f !== "BODY", f, "not BODY");
+  await page.focus("#rdl-dial");
+  let presses = 0;
+  while (presses < 12 && await page.evaluate(() => document.getElementById("rdl-secret").hidden)) { await page.keyboard.press("PageDown"); presses++; await page.waitForTimeout(1700); }
+  ok("Page Down reaches the secret below 400.0", presses < 12, { presses, khz: await page.textContent("#rdl-khz").catch(() => "?") }, "<12 presses");
+  await page.fill("#rdl-q", "moon");
+  const live = await page.$$eval("#rdl-q-live a", (a) => a.map((x) => x.textContent));
+  ok("live filter while typing (404 header box)", live.length >= 1, live, ">=1 match");
+  await page.goto(BASE + "/zzqxkv", { waitUntil: "networkidle" });
+  const weak = await page.evaluate(() => ({ h2: document.querySelector("#rdl-guesses").previousElementSibling.textContent, n: document.querySelectorAll("#rdl-guesses li").length, labels: [...document.querySelectorAll("#rdl-guesses .rdl-why")].map((s) => s.textContent).join("") }));
+  ok("no close match: honest heading + every page", /No close match/.test(weak.h2) && weak.n >= 6 && !weak.labels, weak, "heading + all pages, no labels");
+  ok("0 console errors (cycle 2 checks)", errors.length === 0, errors.slice(0, 3), 0);
   await ctx.close();
 }
 
