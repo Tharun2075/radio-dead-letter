@@ -1,0 +1,66 @@
+page	id/class	text	font-family	size	colour	background	border	min-height
+/abuot	a#rdl-home	Home	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/abuot	a#rdl-back	Back (no earlier page: h	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/abuot	button.rdl-btn	Search	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/abuot	button#rdl-sound	Sound: off	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/abuot	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
+/abuot	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/abuot	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/abuot	button#rdl-hint.rdl-hint	something still breathes	"Courier Prime"	12px	rgb(244, 100, 84)	rgba(0, 0, 0, 0)	rgb(244, 100, 84)	24px
+/abuot	button#rdl-seek-prev.rdl-seek-btn	Seek ◀	"Courier Prime"	15.2px	rgb(237, 230, 211)	rgb(15, 14, 12)	rgb(168, 160, 144)	44px
+/abuot	button#rdl-seek-next.rdl-seek-btn	Seek ▶	"Courier Prime"	15.2px	rgb(237, 230, 211)	rgb(15, 14, 12)	rgb(168, 160, 144)	44px
+/abuot	button.rdl-btn	Leave message	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/	a#rdl-home	Home	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/	a#rdl-back	Back	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/	button	Search	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/	button#rdl-sound	Sound: off	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
+/	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/about/	a#rdl-home	Home	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/about/	a#rdl-back	Back	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/about/	button	Search	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/about/	button#rdl-sound	Sound: off	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/about/	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
+/about/	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/about/	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/schedule/	a#rdl-home	Home	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/schedule/	a#rdl-back	Back	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/schedule/	button	Search	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/schedule/	button#rdl-sound	Sound: off	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/schedule/	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
+/schedule/	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/schedule/	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/archive/	a#rdl-home	Home	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/archive/	a#rdl-back	Back	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/archive/	button	Search	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/archive/	button#rdl-sound	Sound: off	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/archive/	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
+/archive/	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/archive/	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/operators/	a#rdl-home	Home	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/operators/	a#rdl-back	Back	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/operators/	button	Search	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/operators/	button#rdl-sound	Sound: off	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/operators/	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
+/operators/	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/operators/	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/search/	a#rdl-home	Home	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/search/	a#rdl-back	Back	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/search/	button	Search	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/search/	button#rdl-sound	Sound: off	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/search/	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
+/search/	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/search/	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/search/	button	Search	system-ui	15px	rgb(237, 230, 211)	rgb(27, 25, 22)	rgb(212, 174, 98)	44px
+/demo/	a#rdl-home	Home	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/demo/	a#rdl-back	Back (no earlier page: h	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/demo/	button.rdl-btn	Search	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/demo/	button#rdl-sound	Sound: off	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/demo/	button	EN	system-ui	15px	rgb(212, 174, 98)	rgba(0, 0, 0, 0)	rgb(212, 174, 98)	44px
+/demo/	button	हिंदी	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/demo/	button	తెలుగు	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px
+/demo/	button#rdl-hint.rdl-hint	something still breathes	"Courier Prime"	12px	rgb(244, 100, 84)	rgba(0, 0, 0, 0)	rgb(244, 100, 84)	24px
+/demo/	button#rdl-seek-prev.rdl-seek-btn	Seek ◀	"Courier Prime"	15.2px	rgb(237, 230, 211)	rgb(15, 14, 12)	rgb(168, 160, 144)	44px
+/demo/	button#rdl-seek-next.rdl-seek-btn	Seek ▶	"Courier Prime"	15.2px	rgb(237, 230, 211)	rgb(15, 14, 12)	rgb(168, 160, 144)	44px
+/demo/	button.rdl-btn	Leave message	system-ui	15px	rgb(237, 230, 211)	rgba(0, 0, 0, 0)	rgb(58, 53, 46)	44px

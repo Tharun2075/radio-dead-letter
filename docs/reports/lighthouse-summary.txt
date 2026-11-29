@@ -1,0 +1,12 @@
+Lighthouse 13.5.0 category scores, 29 Nov 2026 (cycle 4 build, local copy served by tests/serve404.py; 404 path = /weather/mooon)
+Run with --ignore-status-code: the 404 path answers HTTP 404 on purpose.
+
+Page      Form     Perf  A11y  BestPr  SEO
+home      mobile    99   100    100    100
+home      desktop  100   100    100    100
+404       mobile    99   100     96     54
+404       desktop  100   100     96     54
+
+404 points lost, all by design: SEO is-crawlable (the 404 page is noindex), SEO http-status-code (it answers 404),
+Best practices errors-in-console (Chrome logs the document's own 404 status; the page script logs nothing).
+Detail for the 404 mobile run on the live site: lighthouse-404-mobile.txt

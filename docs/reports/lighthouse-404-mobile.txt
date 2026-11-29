@@ -13,4 +13,4 @@ Points lost, all by design on a 404 page:
   SEO is-crawlable: the 404 page carries noindex so wrong URLs never enter search results.
   SEO http-status-code: the page returns 404, which is the point of the page.
   Best practices errors-in-console: Chrome logs the document's own 404 status; the page script logs nothing.
-Full report: lighthouse-404-mobile.report.html (and .json)
+Summary of all four runs (home and 404, mobile and desktop): lighthouse-summary.txt

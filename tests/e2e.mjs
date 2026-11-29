@@ -2,10 +2,10 @@
 //   CDP_URL=http://127.0.0.1:PORT node tests/e2e.mjs [base-url]     (connects to a browser you started)
 // Writes tests/results/e2e.json and 390 px screenshots. Exit 0 only when every check passes.
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 const require = createRequire(import.meta.url);
 const pw = (() => { for (const p of ["playwright", process.env.HOME + "/node_modules/playwright"]) { try { return require(p); } catch (e) {} } throw new Error("playwright not found"); })();
-const AXE = process.env.AXE_JS || "/opt/homebrew/lib/node_modules/@axe-core/cli/node_modules/axe-core/axe.min.js";
+const AXE = process.env.AXE_JS || [new URL("../node_modules/axe-core/axe.min.js", import.meta.url).pathname].find((p) => existsSync(p)) || "/opt/homebrew/lib/node_modules/@axe-core/cli/node_modules/axe-core/axe.min.js";
 const BASE = (process.argv[2] || "https://radio-dead-letter.pages.dev").replace(/\/$/, "");
 const OUT = new URL("./results/", import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });

@@ -18,6 +18,15 @@ function writeStorage(key, value, rawString = false) {
   }
 }
 
+// Longest word of the typed address (letters or digits, max 24 chars), for Nila to quote.
+function pathWord(p) {
+  let raw = String(p || '').split('?')[0];
+  try { raw = decodeURIComponent(raw); } catch { /* keep raw */ }
+  const words = raw.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter((w) => w.length >= 2);
+  if (!words.length) return '';
+  return words.reduce((a, b) => (b.length > a.length ? b : a)).slice(0, 24);
+}
+
 function clamp(val, min, max) {
   return Math.min(max, Math.max(min, val));
 }
@@ -84,14 +93,26 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     ? stations.find((s) => s.id === ranked[0].id) || stations[0]
     : stations.find((s) => s.rank === 0) || stations[0];
 
-  // Persist recovered fragment index
-  const fragIdx = clamp(Number.isInteger(fragment) ? fragment : 0, 0, 11);
+  // The last broadcast moves forward across visits. Visit 1 plays the fragment the path seeds;
+  // each later visit plays the next fragment not yet heard, so the story continues instead of repeating.
+  const seedIdx = clamp(Number.isInteger(fragment) ? fragment : 0, 0, 11);
   const storedFrags = readStorage('rdl.fragments', []);
-  const fragList = Array.isArray(storedFrags) ? storedFrags.slice() : [];
-  if (!fragList.includes(fragIdx)) {
-    fragList.push(fragIdx);
-    writeStorage('rdl.fragments', fragList);
+  const heardBefore = Array.isArray(storedFrags)
+    ? storedFrags.filter((n) => Number.isInteger(n) && n >= 0 && n <= 11)
+    : [];
+  const prevIdx = heardBefore.length ? heardBefore[heardBefore.length - 1] : null;
+  let fragIdx = seedIdx;
+  if (prevIdx !== null) {
+    fragIdx = (prevIdx + 1) % 12;
+    for (let k = 1; k <= 12; k++) {
+      const cand = (prevIdx + k) % 12;
+      if (!heardBefore.includes(cand)) { fragIdx = cand; break; }
+    }
   }
+  const fragList = [...heardBefore.filter((n) => n !== fragIdx), fragIdx];
+  writeStorage('rdl.fragments', fragList);
+  const heardCount = fragList.length;
+  const secretKept = String(readStorage('rdl.secret', '')) === '1';
 
   // Persist visits & capture previous lost frequencies
   const prevVisitsRaw = readStorage('rdl.visits', null);
@@ -222,6 +243,10 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   });
 
   dialWrap.append(scale, dialInput, hintSpan);
+  if (secretKept) {
+    hintSpan.classList.add('is-heard');
+    hintSpan.setAttribute('aria-description', t('secret_kept'));
+  }
 
   // Readout & seek bar
   const controlsRow = el('div', { className: 'rdl-controls' });
@@ -268,8 +293,12 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   // Forwarding & visits notes
   const forwardP = el('p', { id: 'rdl-forward', className: 'rdl-forward' });
   const visitsP = el('p', { id: 'rdl-visits', className: 'rdl-visits' });
+  // Nila answers the typed address and says where the story has got to. Text only (textContent), never HTML.
+  const operatorP = el('p', { id: 'rdl-operator', className: 'rdl-operator' });
+  const storyP = el('p', { id: 'rdl-story', className: 'rdl-story' });
+  const word = pathWord(path);
 
-  section.append(headerRow, dialLabel, dialWrap, controlsRow, fragQuote, forwardP, visitsP);
+  section.append(headerRow, dialLabel, dialWrap, controlsRow, operatorP, storyP, fragQuote, forwardP, visitsP);
   section.hidden = false;
 
   function getFragmentStrings() {
@@ -311,7 +340,23 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     );
   }
 
+  function renderStory() {
+    operatorP.textContent = word ? t('operator_word', { word }) : t('operator_none');
+    const list = (FRAGMENTS && FRAGMENTS[getLang()]) || (FRAGMENTS && FRAGMENTS.en) || [];
+    if (heardCount >= 12 || visitCount >= 13) {
+      storyP.textContent = t('story_end');
+    } else if (prevIdx === null) {
+      storyP.textContent = t('story_first');
+    } else {
+      const words = String(list[prevIdx] || '').split(/\s+/);
+      const prev = words.length > 9 ? `${words.slice(0, 9).join(' ')} …` : words.join(' ');
+      storyP.textContent = t('story_next', { part: fragIdx + 1, prev });
+    }
+    storyP.classList.toggle('is-end', heardCount >= 12 || visitCount >= 13);
+  }
+
   function renderVisits() {
+    renderStory();
     visitsP.textContent = '';
     if (visitCount < 2) {
       visitsP.hidden = true;
@@ -404,7 +449,10 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     secretSec.textContent = '';
     const h2 = el('h2', { id: 'rdl-secret-title', tabindex: '-1' }, t('secret_title'));
     const bq = el('blockquote', { className: 'rdl-secret-quote' }, secretBody);
-    secretSec.append(h2, bq);
+    // The station signs off: the same red-ink stamp as OFF AIR, no second effect.
+    const signedStamp = el('span', { className: 'rdl-stamp rdl-stamp--signed', id: 'rdl-signed-off' }, t('signed_off'));
+    secretSec.append(signedStamp, h2, bq);
+    hintSpan.classList.add('is-heard');
     secretSec.hidden = false;
 
     writeStorage('rdl.secret', '1', true);
@@ -584,6 +632,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     dialLabel.textContent = t('dial_label');
     wornLabel.textContent = t('worn_label', { khz: deadKhz, path });
     hintSpan.textContent = t('hint');
+    if (secretKept) hintSpan.setAttribute('aria-description', t('secret_kept'));
     seekPrevBtn.textContent = t('seek_prev');
     seekNextBtn.textContent = t('seek_next');
 
@@ -621,6 +670,8 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
         const bq = secretSec.querySelector('blockquote');
         if (h2) h2.textContent = t('secret_title');
         if (bq) bq.textContent = secretBody;
+        const st = secretSec.querySelector('.rdl-stamp--signed');
+        if (st) st.textContent = t('signed_off');
       }
     }
   });

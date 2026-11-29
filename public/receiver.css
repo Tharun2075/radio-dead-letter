@@ -493,6 +493,7 @@
 
 /* Secret section */
 #rdl-secret {
+  position: relative;
   background-color: var(--rdl-tint);
   color: var(--rdl-ink);
   border: 1px solid var(--rdl-accent);
@@ -568,3 +569,14 @@
 @media (prefers-reduced-motion: reduce) {
   .rdl-stamp { animation: none; }
 }
+
+/* Nila answers the typed address; the story line says which part of the broadcast this is. */
+.rdl-operator { margin: 1rem 0 0.25rem; font-family: var(--rdl-font-mono); color: var(--rdl-ink); }
+.rdl-story { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--rdl-muted); }
+.rdl-story.is-end { color: var(--rdl-brass); }
+
+/* After the secret is heard, the hint mark on the scale stays lit on every later visit. */
+.rdl-hint.is-heard { color: var(--rdl-accent); outline: 1px solid var(--rdl-accent); outline-offset: 1px; }
+
+/* SIGNED OFF uses the OFF AIR stamp style, placed top-right of the secret card. */
+.rdl-stamp--signed { top: 0.6rem; right: 0.8rem; left: auto; bottom: auto; }

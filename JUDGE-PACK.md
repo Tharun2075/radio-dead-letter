@@ -57,9 +57,10 @@ cache-control: no-store
 | Test | Result | Target | Saved output |
 |---|---|---|---|
 | Status script | 39/39 (25 nonsense paths 404, 14 real 200) | all pass | [tests/results/status.txt](tests/results/status.txt) |
-| Browser checks (Playwright) | 27/27 | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
+| Browser checks (Playwright) | 39/39 | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
 | axe-core 4.13 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
-| Lighthouse 13.5 mobile, 404 path | Perf 100, A11y 100, Best Practices 96, SEO 54 | A11y >= 95 | [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt) |
+| Lighthouse 13.5 mobile, 404 path | Perf 100, A11y 100, Best Practices 96, SEO 54 | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt) |
+| Lighthouse, home and 404, mobile and desktop | Perf 99-100, A11y 100 on all four | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt) |
 | Guess unit tests | 30 typo and old-route cases | all pass | `npm test` |
 
 SEO 54 and Best Practices 96 are by design: the 404 page is noindex, answers 404, and Chrome logs that 404 status.
@@ -110,3 +111,15 @@ All collected by `tests/evidence.mjs`; index with tables: [docs/evidence/README.
 - Computed styles of body, h1 and button on the 404 page and home: [section](docs/evidence/README.md#computed-styles)
 - Dial labels at 1280 px: [dial-1280.png](docs/evidence/dial-1280.png); favicon at 32/16 px: [favicon-32.png](docs/evidence/favicon-32.png)
 - Brand note (brand-check blocked until the brand lock exists): [docs/brand.md](docs/brand.md)
+
+## Evidence (cycle 4)
+
+All collected by `tests/evidence-c4.mjs`; one page with every table: [docs/evidence/C4.md](docs/evidence/C4.md)
+
+- Every button's computed style on 8 pages (65 buttons, one shared rule): [buttons-computed.tsv](docs/evidence/buttons-computed.tsv)
+- /abuot, /weather/mooon, /zz-nonsense-qq: network dumps with the 404 document first, the plain-words sentence, visits 1-3 story chain: [C4.md](docs/evidence/C4.md)
+- The 13th fragment opened by click and by Enter, the "SIGNED OFF" stamp and the operator's last words: [C4.md](docs/evidence/C4.md)
+- Reduced motion for the needle and the stamp: [C4.md](docs/evidence/C4.md); 375 px fold with Home, Back and Search: [fold-375.png](docs/evidence/fold-375.png)
+- Four panels (404 page, home, a captioned video frame, README): [four-panel.png](docs/evidence/four-panel.png); video colours against the lock tokens: [C4.md](docs/evidence/C4.md)
+- Console: 0 unexpected errors; the one expected line is the document's own 404 status: [docs/evidence/README.md](docs/evidence/README.md)
+- Brand note (accent now #F46454; brand-check still blocked until the brand lock exists): [docs/brand.md](docs/brand.md)

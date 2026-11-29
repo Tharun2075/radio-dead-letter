@@ -61,12 +61,12 @@ What changed between visits: visit 1 is a first-time visit (no "You again" line,
 
 ## Console and network on /abuot (fresh profile)
 
-| Width | Requests | Transferred KB | Console errors | Console warnings | Dump |
+| Width | Requests | Transferred KB | Unexpected console errors | Expected console lines | Dump |
 |---|---|---|---|---|---|
-| 1280 | 17 | 72.3 | 1 | 0 | [txt](network-1280.txt) |
-| 375 | 17 | 72.1 | 1 | 0 | [txt](network-375.txt) |
+| 1280 | 17 | 72.3 | 0 | 1 (expected: the document's own 404 status) | [txt](network-1280.txt) |
+| 375 | 17 | 72.1 | 0 | 1 (expected: the document's own 404 status) | [txt](network-375.txt) |
 
-The one console error is the browser logging the 404 status of the page itself (that is the point of the page); the first row of each dump is the 404 document and its own transfer size.
+The one expected console line is the browser logging the 404 status of the page itself (that is the point of the page); the first row of each dump is the 404 document and its own transfer size.
 
 ## Reduced motion
 
@@ -87,12 +87,16 @@ The one console error is the browser logging the 404 status of the page itself (
 | muted #A8A090 | bg #0F0E0C | 7.44:1 | pass |
 | muted #A8A090 | surface #1B1916 | 6.76:1 | pass |
 | muted #A8A090 | tint #2A1513 | 6.66:1 | pass |
-| accent #F0503F | bg #0F0E0C | 5.44:1 | pass |
-| accent #F0503F | surface #1B1916 | 4.95:1 | pass |
-| accent #F0503F | tint #2A1513 | 4.88:1 | pass |
+| accent #F46454 | bg #0F0E0C | 6.25:1 | pass |
+| accent #F46454 | surface #1B1916 | 5.68:1 | pass |
+| accent #F46454 | tint #2A1513 | 5.59:1 | pass |
 | brass #D4AE62 | bg #0F0E0C | 9.22:1 | pass |
 | brass #D4AE62 | surface #1B1916 | 8.38:1 | pass |
 | brass #D4AE62 | tint #2A1513 | 8.25:1 | pass |
 | success #8CC79A | bg #0F0E0C | 9.88:1 | pass |
 | success #8CC79A | surface #1B1916 | 8.98:1 | pass |
 | success #8CC79A | tint #2A1513 | 8.85:1 | pass |
+
+## Cycle 4
+
+Cycle 4 proof (buttons, network dumps for /abuot, /weather/mooon, /zz-nonsense-qq, visits 1-3, the 13th fragment, reduced motion, 375 px fold, video colours): [C4.md](C4.md). Four-panel image: [four-panel.png](four-panel.png).

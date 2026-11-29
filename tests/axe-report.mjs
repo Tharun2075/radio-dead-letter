@@ -1,7 +1,8 @@
 // Saves an axe-core report for one URL using an existing Chrome (own-browser).
 // Usage: CDP_URL=http://127.0.0.1:PORT node tests/axe-report.mjs <url> > docs/reports/axe-404.txt
+import { existsSync } from "node:fs";
 import { chromium } from "playwright";
-const AXE = process.env.AXE_JS || "/opt/homebrew/lib/node_modules/@axe-core/cli/node_modules/axe-core/axe.min.js";
+const AXE = process.env.AXE_JS || [new URL("../node_modules/axe-core/axe.min.js", import.meta.url).pathname].find((p) => existsSync(p)) || "/opt/homebrew/lib/node_modules/@axe-core/cli/node_modules/axe-core/axe.min.js";
 const url = process.argv[2];
 const browser = await chromium.connectOverCDP(process.env.CDP_URL);
 for (const [label, vp] of [["phone 390x844", { width: 390, height: 844 }], ["laptop 1280x800", { width: 1280, height: 800 }]]) {

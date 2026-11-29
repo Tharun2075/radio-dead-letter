@@ -7,6 +7,15 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/",
-    "status": "bash tests/status.sh"
+    "status": "bash tests/status.sh",
+    "serve": "python3 tests/serve404.py 8417",
+    "test:status": "bash tests/status.sh ${BASE:-https://radio-dead-letter.pages.dev}",
+    "test:guess": "node --test tests/guess.test.mjs",
+    "test:e2e": "node tests/e2e.mjs ${BASE:-https://radio-dead-letter.pages.dev}",
+    "evidence": "node tests/evidence.mjs ${BASE:-https://radio-dead-letter.pages.dev} && node tests/evidence-c4.mjs ${BASE:-https://radio-dead-letter.pages.dev}"
+  },
+  "devDependencies": {
+    "playwright": "^1.64.1",
+    "axe-core": "^4.13.0"
   }
 }

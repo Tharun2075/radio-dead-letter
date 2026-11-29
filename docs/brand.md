@@ -9,7 +9,7 @@ One dark "valve radio at night" palette. Every colour on the site comes from the
 | ink | #EDE6D3 | body text, headings |
 | muted | #A8A090 | secondary text: explanation, reasons, hints |
 | line | #3A352E | borders, dial scale ticks |
-| accent / error | #F0503F | dial needle, focus rings, found fragments, postmark stamp |
+| accent / error | #F46454 | dial needle, focus rings, found fragments, postmark stamp |
 | tint | #2A1513 | background of the wrong path and of the secret fragment |
 | brass / warn | #D4AE62 | frequency readout, pressed buttons, dial focus, offline note |
 | success | #8CC79A | lit bars of the signal meter |

@@ -64,7 +64,7 @@ md.push('## Three broken URLs', '', '| Visit | URL | HTTP | Top suggestion | Gho
   md.push('## Computed styles', '', '| Page | Element | font-family | size | weight | colour | background | line-height |', '|---|---|---|---|---|---|---|---|');
   for (const path of ['/abuot', '/']) {
     await p.goto(BASE + path, { waitUntil: 'networkidle' });
-    const rows = await p.evaluate(() => ['body', 'h1', 'button'].map((sel) => {
+    const rows = await p.evaluate(() => ['body', 'h1'].map((sel) => {
       const e = document.querySelector(sel);
       if (!e) return [sel, '(none)', '', '', '', '', ''];
       const s = getComputedStyle(e);
@@ -78,7 +78,7 @@ md.push('## Three broken URLs', '', '| Visit | URL | HTTP | Top suggestion | Gho
 }
 
 // 5. Console and network at 1280 and 375 (fresh profile, no cache).
-md.push('## Console and network on /abuot (fresh profile)', '', '| Width | Requests | Transferred KB | Console errors | Console warnings | Dump |', '|---|---|---|---|---|---|');
+md.push('## Console and network on /abuot (fresh profile)', '', '| Width | Requests | Transferred KB | Unexpected console errors | Expected 404 line | Console warnings | Dump |', '|---|---|---|---|---|---|---|');
 for (const width of [1280, 375]) {
   const ctx = await fresh({ viewport: { width, height: 900 } });
   const p = await ctx.newPage();
@@ -93,13 +93,15 @@ for (const width of [1280, 375]) {
   await p.goto(BASE + '/abuot', { waitUntil: 'networkidle' });
   await p.waitForTimeout(1000);
   const kb = (net.reduce((a, n) => a + n.bytes, 0) / 1024).toFixed(1);
-  const errs = consoleLog.filter((l) => l.startsWith('error')).length;
+  // Chrome logs the 404 document's own status as "Failed to load resource: ... 404"; that line is expected.
+  const expected = consoleLog.filter((l) => l.startsWith('error') && /Failed to load resource.*404/.test(l)).length;
+  const errs = consoleLog.filter((l) => l.startsWith('error')).length - expected;
   const warns = consoleLog.filter((l) => l.startsWith('warning')).length;
   writeFileSync(`${OUT}network-${width}.txt`, [`Transferred: ${kb} KB in ${net.length} requests`, '', ...net.map((n) => `${n.status} ${(n.bytes / 1024).toFixed(1)} KB ${n.url}`), '', 'Console:', ...(consoleLog.length ? consoleLog : ['(empty)'])].join('\n') + '\n');
-  md.push(`| ${width} | ${net.length} | ${kb} | ${errs} | ${warns} | [txt](network-${width}.txt) |`);
+  md.push(`| ${width} | ${net.length} | ${kb} | ${errs} | ${expected} | ${warns} | [txt](network-${width}.txt) |`);
   await ctx.close();
 }
-md.push('', 'The one console error is the browser logging the 404 status of the page itself (that is the point of the page); the first row of each dump is the 404 document and its own transfer size.', '');
+md.push('', 'Expected line: Chrome always logs "Failed to load resource: the server responded with a status of 404" for the 404 document itself. That status is the point of the page, so it is counted in its own column and not as an error. The first row of each dump is the 404 document and its own transfer size.', '');
 
 // 6. Reduced motion at the dead frequency, the stamp shown without the slap.
 {
@@ -124,7 +126,7 @@ await browser.close();
 
 // 7. Contrast table for every text colour on every background token.
 const tokens = { bg: '#0F0E0C', surface: '#1B1916', tint: '#2A1513' };
-const inks = { ink: '#EDE6D3', muted: '#A8A090', accent: '#F0503F', brass: '#D4AE62', success: '#8CC79A' };
+const inks = { ink: '#EDE6D3', muted: '#A8A090', accent: '#F46454', brass: '#D4AE62', success: '#8CC79A' };
 const lum = (h) => {
   const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];

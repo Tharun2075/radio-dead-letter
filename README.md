@@ -33,52 +33,34 @@ From a fresh clone, three commands (needs Node 18+):
 
 Any static server also works (`npx http-server public`); the guestbook then saves on your device only.
 
-Tests:
+Tests, from the same fresh clone:
 
-    npm test                                               # guess unit tests (30 typo and old-route cases)
-    bash tests/status.sh https://radio-dead-letter.pages.dev   # 25 bad paths answer 404, 14 real paths answer 200
-    CDP_URL=http://127.0.0.1:<port> node tests/e2e.mjs https://radio-dead-letter.pages.dev   # 27 browser checks + axe
+    npm install                        # dev only: Playwright and axe-core (nothing ships to the browser)
+    npx playwright install chromium    # once: downloads the Chromium the browser tests use
+    npm run test:guess                 # guess unit tests (30 typo and old-route cases, >= 27/30 top-1)
+    npm run test:status                # 25 bad paths answer 404, 14 real paths answer 200 (live site by default)
+    npm run test:e2e                   # browser checks at 375, 390 and 1280 px, plus axe
 
-## Screenshots
-
-| | Phone, 390 px | Laptop, 1280 px |
-|---|---|---|
-| 404 page (`/weather/mooon`) | ![404 on a phone](docs/screenshots/404-390.png) | ![404 on a laptop](docs/screenshots/404-1280.png) |
-| Home | ![home on a phone](docs/screenshots/home-390.png) | ![home on a laptop](docs/screenshots/home-1280.png) |
-
-Colours and fonts: [docs/brand.md](docs/brand.md).
-
-## How it works
-
-Cloudflare Pages serves `public/404.html` with a real HTTP 404 for every unknown path.
-`js/guess.js` matches your address against the site map (normalising, Levenshtein spelling distance,
-word overlap, aliases and old routes). The receiver lays those guesses out on the dial. A service worker
-keeps the 404 page and its files so it still works offline. The guestbook is a Pages Function over KV.
-Plain HTML, CSS and JavaScript modules: no framework, no build step, no analytics, no trackers.
-
-## Side quests (all six)
-
-1. Guestbook of the lost: "Messages left on this frequency", text and time only, deleted after 90 days.
-2. It knows the way back: the dial and the plain list of the 3 closest pages.
-3. Sound with a mute: radio static made with Web Audio, silent until you press Sound; the button stays visible.
-4. Works offline: the service worker serves the saved 404 page and says you are offline.
-5. Secret with a visible hint: "something still breathes below 400.0" — tune all the way down for the 13th fragment.
-6. Lost in three languages: English, हिंदी and తెలుగు on the 404 page.
-
-## Story
-
-See [STORY.md](STORY.md).
+How the browser tests find Chrome: with no setting, `tests/e2e.mjs` launches the Chromium that
+`npx playwright install chromium` downloaded. To use a Chrome you already run instead, start it with
+`--remote-debugging-port=<port>` and set `CDP_URL=http://127.0.0.1:<port>`. axe-core comes from
+`node_modules/axe-core` (or `AXE_JS=/path/to/axe.min.js`). To test your local copy instead of the
+live site, run `npm run serve` (a tiny server that answers unknown paths with 404 like Pages does) and
+prefix any command with `BASE=http://127.0.0.1:8417`. The guestbook API (`/api/notes`) only exists
+under `npx wrangler pages dev public`, so status.sh reports that one path as 404 on the tiny server.
 
 ## Tests run
 
 Saved output from the live site, 29 Nov 2026:
 
 - [tests/results/status.txt](tests/results/status.txt): 25 nonsense paths answer 404, 14 real paths answer 200 (39/39).
-- [tests/results/e2e.txt](tests/results/e2e.txt): 27/27 browser checks (sound, languages, secret by Home and by Page Down,
+- [tests/results/e2e.txt](tests/results/e2e.txt): 39/39 browser checks (sound, languages, secret by Home and by Page Down,
   Tab path, phone dial strip above the fold, live filter, "No close match" list, reduced motion, JavaScript off, offline, 0 console errors).
 - [docs/reports/axe-404.txt](docs/reports/axe-404.txt): axe-core 4.13 on a 404 path, 0 violations at 390 px and 1280 px.
-- [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt): Lighthouse mobile on a 404 path,
-  Performance 100, Accessibility 100, Best Practices 96, SEO 54 (the page is noindex and answers 404 on purpose; [full report](docs/reports/lighthouse-404-mobile.report.html)).
+- [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt): Lighthouse category scores for home and a 404 path,
+  mobile and desktop ([404 mobile detail](docs/reports/lighthouse-404-mobile.txt); SEO points are lost on purpose: the 404 page is noindex and answers 404).
+- [docs/evidence/C4.md](docs/evidence/C4.md): cycle 4 proof: every button's computed style, network dumps for three broken
+  paths, the visit 1-3 story chain, the signed-off 13th fragment, reduced motion and the 375 px fold.
 - `npm test`: 30-case guess set. Tested by the team only.
 
 ## AI tools used and what for
