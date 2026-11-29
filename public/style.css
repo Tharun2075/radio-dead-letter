@@ -194,3 +194,35 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
   body[data-rdl="page"] #rdl-lang { order: 2; }
   .rdl-sitenav ul { padding: 4px 12px; gap: 0 16px; }
 }
+
+/* C9 M3: search and language sit behind one "Tune ▾" fold on phones (plain <details>, works without JS).
+   From 521 px up the fold is invisible: its summary hides and its content flows in the header row as before. */
+.rdl-tune > summary {
+  display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 14px;
+  border: 1px solid var(--rdl-line); border-radius: 4px; color: var(--rdl-ink); font: 15px/1 var(--rdl-font-body);
+  cursor: pointer; list-style: none;
+}
+.rdl-tune > summary::-webkit-details-marker { display: none; }
+.rdl-tune > summary:hover, .rdl-tune[open] > summary { border-color: var(--rdl-brass); }
+@media (min-width: 521px) {
+  .rdl-tune { display: contents; }
+  .rdl-tune > summary { display: none; }
+  .rdl-tune::details-content { display: contents; content-visibility: visible; }
+}
+@media (max-width: 520px) {
+  body[data-rdl="404"] #rdl-top { padding: 8px 12px; gap: 8px; }
+  /* two rows: station line + Tune on top, Home/Back below */
+  body[data-rdl="404"] .rdl-station-line { flex: 1 1 0; min-width: 0; margin: 0; font-size: 12px; letter-spacing: .08em; }
+  body[data-rdl="404"] .rdl-nav { order: 2; flex: 1 1 100%; }
+  body[data-rdl="404"] #rdl-h1 { font-size: 26px; }
+  body[data-rdl="404"] .rdl-nav .rdl-sub { display: none; }
+  body[data-rdl="404"] #rdl-sound { order: 1; }
+  .rdl-tune { order: 1; }
+  /* open: the summary stays top-right, search gets its own row, sound + languages share the next one */
+  .rdl-tune[open], .rdl-tune[open]::details-content { display: contents; }
+  .rdl-tune[open] > summary { order: 1; }
+  .rdl-tune[open] #rdl-search { order: 3; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid var(--rdl-line); }
+  .rdl-tune[open] #rdl-search input { flex: 1 1 auto; width: auto; max-width: none; min-width: 0; }
+  .rdl-tune[open] #rdl-lang { order: 4; }
+  .rdl-tune[open] #rdl-q-live { flex: 1 1 100%; }
+}

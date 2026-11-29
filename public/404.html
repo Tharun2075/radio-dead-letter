@@ -20,18 +20,21 @@
     <a id="rdl-home" href="/"><span data-i18n="home">Home</span><span class="rdl-sub" data-i18n="home_sub"> · back to base frequency</span></a>
     <a id="rdl-back" href="/"><span id="rdl-back-text" data-i18n="back">Back</span><span class="rdl-sub" data-i18n="back_sub"> · rewind signal</span></a>
   </nav>
-  <form id="rdl-search" action="/search/" method="get" role="search">
-    <label for="rdl-q" class="rdl-skip" data-i18n="search_label">Search the site</label>
-    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" aria-controls="rdl-q-live">
-    <button class="rdl-btn" type="submit"><span data-i18n="search_button">Search</span><span class="rdl-sub" data-i18n="search_sub"> · scan the band</span></button>
-    <ul id="rdl-q-live" class="rdl-q-live" aria-live="polite" hidden></ul>
-  </form>
   <button id="rdl-sound" type="button" aria-pressed="false" hidden>Sound: off</button>
-  <nav id="rdl-lang" aria-label="Language" hidden>
-    <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
-    <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button>
-    <button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
-  </nav>
+  <details id="rdl-tune" class="rdl-tune">
+    <summary><span data-i18n="tune.open">Tune ▾</span><span class="rdl-skip" data-i18n="tune.plain"> (search and language)</span></summary>
+    <form id="rdl-search" action="/search/" method="get" role="search">
+      <label for="rdl-q" class="rdl-skip" data-i18n="search_label">Search the site</label>
+      <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" aria-controls="rdl-q-live">
+      <button class="rdl-btn" type="submit"><span data-i18n="search.scan">Scan the band</span><span class="rdl-skip" data-i18n="search.plain"> (search this site)</span></button>
+      <ul id="rdl-q-live" class="rdl-q-live" aria-live="polite" hidden></ul>
+    </form>
+    <nav id="rdl-lang" aria-label="Language" hidden>
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button>
+      <button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+    </nav>
+  </details>
 </header>
 <main id="rdl-main">
   <h1 id="rdl-h1"><span class="rdl-kicker">Radio Dead Letter · 404 kHz</span> <span id="rdl-h1-text" data-i18n="h1">Dead air at this address: the page was not found.</span></h1>

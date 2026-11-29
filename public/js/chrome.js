@@ -10,6 +10,25 @@ export async function initChrome() {
       if (b) i18n.setLang(b.dataset.lang);
     });
   }
+  // C9 M3: the "Tune ▾" fold is open on wide screens (CSS hides its summary), folded on phones.
+  // Browsers without ::details-content need the open attribute to show the content.
+  const tune = document.getElementById("rdl-tune");
+  if (tune && window.matchMedia) {
+    const wide = window.matchMedia("(min-width: 521px)");
+    const sync = () => { tune.open = wide.matches; };
+    sync();
+    wide.addEventListener("change", sync);
+  }
+  // C9 M3: footer links in station voice; the plain words stay in the visible text, so the name matches.
+  const footLinks = [["a[href$='/radio-dead-letter']", "foot.source"], ["a[href$='/LICENSE']", "foot.licence"], ["a[href='/about/']", "foot.room"]];
+  const relabelFoot = () => {
+    for (const [sel, key] of footLinks) {
+      const a = document.querySelector(`#rdl-footer ${sel}`);
+      if (a) { a.textContent = i18n.t(key); a.removeAttribute("aria-label"); }
+    }
+  };
+  relabelFoot();
+  document.addEventListener("rdl:lang", relabelFoot);
   i18n.applyI18n(document);
   const btn = document.getElementById("rdl-sound");
   if (btn) {

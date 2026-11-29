@@ -2,14 +2,23 @@
 // The needle leans toward the pointer or tap; the signal meter rises as the pointer nears
 // the dead frequency (the centre). Static crackles only when sound is on. Reduced motion: still.
 import { isOn, tick } from "/js/sound.js";
+import { normalise, deadFrequency } from "/js/guess.js";
+
+// One frequency per address, shared by the strip and the receiver (C9: they used to disagree).
+export const rdlFreq = (path) => deadFrequency(normalise(path ?? location.pathname));
+window.RDL = window.RDL || {};
+window.RDL.rdlFreq = rdlFreq;
 
 export function initStrip(strip, deadKhz, path) {
   if (!strip) return;
   const khz = strip.querySelector("#rdl-strip-khz");
   const mark = strip.querySelector(".rdl-strip-mark");
   const post = strip.querySelector("#rdl-postmark-line");
-  if (khz) khz.textContent = `${deadKhz} kHz`;
-  if (mark) mark.textContent = deadKhz;
+  deadKhz = rdlFreq(location.pathname);
+  // The strip shows whatever the receiver dial reads (rdl:tune), so the two numbers always match.
+  const show = (k) => { if (khz) khz.textContent = `${k} kHz`; if (mark) mark.textContent = k; };
+  show(window.RDL.tunedKhz || deadKhz);
+  document.addEventListener("rdl:tune", (e) => show(e.detail.khz));
   if (post) post.textContent = `${path.length > 28 ? path.slice(0, 27) + "…" : path} · no such address`;
   strip.setAttribute("aria-label", `Returned to sender: ${path}. Dead air at ${deadKhz} kHz.`);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

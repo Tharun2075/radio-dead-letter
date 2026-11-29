@@ -63,7 +63,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   const section = document.getElementById('rdl-receiver');
   if (!section) return;
 
-  const baseKhz = Number(deadKhz) || 404.0;
+  const baseKhz = Number((window.RDL && window.RDL.rdlFreq) ? window.RDL.rdlFreq(location.pathname) : deadKhz) || 404.0;
   // kHz per dial step. Wide enough that the far left end always sits below 400.0 (the secret).
   const khzStep = Math.max(0.1, (baseKhz - 399.5) / 50);
   const pageById = new Map();
@@ -216,25 +216,10 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
 
   // Station markers
   const markerMap = new Map();
-  // A label drops to the low row when it sits too close to the last top-row label.
-  // If it is also too close to the last low-row label, it drops one row further.
-  let lastTopPos = -100;
-  let lastLowPos = -100;
-  stations.forEach((st, idx) => {
-    const isLow = st.pos - lastTopPos < 14;
-    const isLower = isLow && st.pos - lastLowPos < 14;
-    if (!isLow) lastTopPos = st.pos;
-    else if (!isLower) lastLowPos = st.pos;
+  stations.forEach((st) => {
     const isBright = st.rank <= 2;
-    const isDense = stations.length > 5 && idx % 2 === 1 && st.rank > 2;
     const marker = el('span', {
-      className: [
-        'rdl-station-mark',
-        isBright ? 'rdl-station-mark--bright' : '',
-        isDense ? 'rdl-station-mark--alt' : '',
-        isLow ? 'rdl-station-mark--low' : '',
-        isLower ? 'rdl-station-mark--lower' : ''
-      ].filter(Boolean).join(' ')
+      className: ['rdl-station-mark', isBright ? 'rdl-station-mark--bright' : ''].filter(Boolean).join(' ')
     });
     marker.style.left = `${st.pos}%`;
     const dot = el('span', { className: 'rdl-station-pip' });
@@ -243,6 +228,53 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     scale.appendChild(marker);
     markerMap.set(st.id, { marker, lbl, station: st });
   });
+
+  // C9: dial labels sit in 3 lanes, placed by measured width so no two ever touch.
+  // A label that fits no lane in full uses its short form (whole words only, never cut mid-word);
+  // if even that fits nowhere it hides, and the readout still names the station when tuned.
+  // "You were lost here before" gets a 4th lane of its own. Full name stays in the title.
+  const LANE_GAP = 8;
+  const shortTitle = (id) => {
+    const key = 'short_' + id;
+    const v = t(key);
+    return v !== key ? v : t('title_' + id).split(/[\s,]+/)[0];
+  };
+  function layoutLabels() {
+    const W = scale.clientWidth;
+    if (!W) return;
+    const lanes = [[], [], []];
+    const fits = (lane, a, b) => lanes[lane].every(([l, r]) => b + LANE_GAP <= l || a - LANE_GAP >= r);
+    const byRank = [...markerMap.entries()].sort((a, b) => a[1].station.rank - b[1].station.rank);
+    for (const [id, { lbl, station }] of byRank) {
+      const full = t('title_' + id);
+      lbl.title = full;
+      lbl.className = 'rdl-station-name';
+      lbl.style.transform = '';
+      const x = station.pos / 100 * W;
+      let placed = false;
+      for (const text of [...new Set([full, shortTitle(id)])]) {
+        lbl.textContent = text;
+        const w = lbl.getBoundingClientRect().width;
+        const left = clamp(x - w / 2, 2, Math.max(2, W - 2 - w));
+        const lane = [0, 1, 2].find((l) => fits(l, left, left + w));
+        if (lane === undefined) continue;
+        lanes[lane].push([left, left + w]);
+        lbl.classList.add('dial-lane-' + lane);
+        lbl.style.transform = `translateX(${(left - (x - w / 2)).toFixed(1)}px)`;
+        placed = true;
+        break;
+      }
+      if (!placed) { lbl.textContent = full; lbl.classList.add('dial-lane-none'); }
+    }
+    for (const g of ghostItems) {
+      g.label.classList.add('dial-lane-ghost');
+      const gx = parseFloat(g.el.style.left) / 100 * W;
+      const w = g.label.getBoundingClientRect().width;
+      const left = clamp(gx - w / 2, 2, Math.max(2, W - 2 - w));
+      g.label.style.transform = `translateX(${(left - gx).toFixed(1)}px)`;
+    }
+    dialWrap.classList.toggle('has-ghost-lane', ghostItems.length > 0);
+  }
 
   // Accessible range control overlaid on scale
   const dialLabel = el('label', { for: 'rdl-dial', className: 'rdl-dial-label' }, t('dial_label'));
@@ -257,6 +289,8 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   });
 
   dialWrap.append(scale, dialInput);
+  if ('ResizeObserver' in window) new ResizeObserver(() => layoutLabels()).observe(dialWrap);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutLabels);
   if (secretKept) {
     hintSpan.classList.add('is-heard');
     hintSpan.setAttribute('aria-description', t('secret_kept'));
@@ -417,12 +451,12 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     storyP.classList.toggle('is-end', heardCount >= 12 || visitCount >= 13);
   }
 
-  // The h1 moves with the visit (first / return / signed off) and always says plainly that the page was not found.
+  // The h1 moves with the visit (first / return / signed off); later visits get a short station line (≤8 words) and the explain sentence carries "page not found".
   function renderHeading() {
     const h1 = document.getElementById('rdl-h1');
     if (!h1) return;
     const signedOff = heardCount >= 12 || visitCount >= 13 || secretKept;
-    const key = signedOff ? 'h1_signed' : visitCount >= 2 ? 'h1_return' : 'h1';
+    const key = signedOff ? 'h1.again.signed' : visitCount >= 2 ? 'h1.again.n' : 'h1';
     const target = document.getElementById('rdl-h1-text') || h1; // the station kicker stays
     target.removeAttribute('data-i18n'); // re-rendered on rdl:lang with the visit number
     target.textContent = t(key, { n: visitCount });
@@ -577,6 +611,8 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
 
     const khzStr = formatKhz(pos);
     khzOut.textContent = `${khzStr} kHz`;
+    window.RDL = window.RDL || {};
+    window.RDL.tunedKhz = khzStr;
 
     const lockedSt = findLockedStation(pos);
     const dist = nearestStationDistance(pos);
@@ -602,6 +638,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     document.dispatchEvent(new CustomEvent('rdl:tune', {
       detail: {
         pos,
+        khz: khzStr,
         id: newLockedId,
         locked: Boolean(lockedSt)
       }
@@ -727,9 +764,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     for (const g of ghostItems) {
       g.label.textContent = t('visits_ghost');
     }
-    for (const [id, entry] of markerMap.entries()) {
-      entry.lbl.textContent = t('title_' + id);
-    }
+    layoutLabels();
 
     if (!isTyping) {
       renderFragmentStatic();

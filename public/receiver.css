@@ -168,12 +168,6 @@
 .rdl-hint:hover { text-decoration-style: solid; }
 .rdl-hint:focus-visible { outline: 2px solid var(--rdl-brass); outline-offset: 1px; }
 
-/* Wide dials: every other station label drops one line so neighbours never touch */
-@media (min-width: 521px) {
-  .rdl-station-mark--low .rdl-station-name { margin-top: 1.4rem; }
-  .rdl-station-mark--lower .rdl-station-name { margin-top: 2.55rem; }
-  .rdl-dial-wrap:has(.rdl-station-mark--lower) { height: 158px; }
-}
 
 /* Frequency ticks and numerals */
 .rdl-scale-tick {
@@ -204,10 +198,6 @@
 /* Hide odd major frequency numbers on narrow viewports to prevent overlap */
 @media (max-width: 520px) {
   .rdl-scale-tick--odd .rdl-scale-num {
-    display: none;
-  }
-
-  .rdl-station-mark--alt .rdl-station-name {
     display: none;
   }
 }
@@ -266,12 +256,17 @@
   font-size: 0.875rem;
   line-height: 1.15;
   color: var(--rdl-ink);
-  max-width: 5.5rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
   text-align: center;
 }
+
+/* C9: three label lanes under the pips (receiver.js places each label by measured width),
+   plus a fourth lane of its own for "you were lost here before". */
+.rdl-station-name.dial-lane-1 { margin-top: 1.3rem; }
+.rdl-station-name.dial-lane-2 { margin-top: 2.35rem; }
+.rdl-station-name.dial-lane-none { visibility: hidden; }
+.rdl-ghost-label.dial-lane-ghost { top: 5.15rem; }
+.rdl-dial-wrap.has-ghost-lane { height: 144px; }
 
 .rdl-station-mark.is-locked {
   opacity: 1;
@@ -284,7 +279,11 @@
 
 .rdl-station-mark.is-locked .rdl-station-name {
   color: var(--rdl-brass);
-  font-weight: 700;
+  /* tuned in: a hidden label shows its full name over the others while the dial sits on it */
+  visibility: visible;
+  position: relative;
+  z-index: 1;
+  background: var(--rdl-bg);
 }
 
 /* Range input laid directly over the scale; thumb acts as the red tuning needle */
@@ -534,10 +533,6 @@
   }
 }
 
-/* Narrow dials: show only the locked station name so labels never collide */
-@media (max-width: 520px) {
-  .rdl-station-mark:not(.is-locked) .rdl-station-name { display: none; }
-}
 
 /* Signature effect: red-ink stamp on the operator log at the dead frequency */
 .rdl-fragment { position: relative; }
