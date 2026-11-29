@@ -25,6 +25,9 @@ async function fresh(opts = {}) {
   return { ctx, page, errors, failed };
 }
 
+// Phones (<521 px) fold search and language behind "Tune"; open it before using them.
+const openTune = (page) => page.evaluate(() => { const d = document.getElementById("rdl-tune"); if (d && innerWidth < 521) d.open = true; });
+
 async function axe(page) {
   await page.addScriptTag({ content: readFileSync(AXE, "utf8") });
   const r = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length })));
@@ -50,6 +53,7 @@ async function axe(page) {
   await page.click("#rdl-sound");
   await page.waitForTimeout(300);
   ok("audio starts on click", await page.evaluate(() => !!window.__rdlAudio), await page.getAttribute("#rdl-sound", "aria-pressed"), "AudioContext after click");
+  await openTune(page);
   await page.click("#rdl-lang button[data-lang=hi]");
   const hi = await page.evaluate(() => [document.documentElement.lang, document.querySelector("h1").textContent]);
   await page.click("#rdl-lang button[data-lang=te]");
@@ -99,10 +103,11 @@ for (const w of [375, 390, 1280]) {
   const seen = new Set();
   for (let i = 0; i < 40; i++) {
     await page.keyboard.press("Tab");
-    seen.add(await page.evaluate(() => { const a = document.activeElement; return a.id || (a.dataset && a.dataset.lang ? "lang-" + a.dataset.lang : a.tagName); }));
+    seen.add(await page.evaluate(() => { const a = document.activeElement; return a.tagName === "SUMMARY" && a.parentElement.id ? a.parentElement.id : a.id || (a.dataset && a.dataset.lang ? "lang-" + a.dataset.lang : a.tagName); }));
   }
   const need = ["rdl-home", "rdl-back", "rdl-q", "rdl-dial", "rdl-sound", "lang-en", "lang-hi", "lang-te"];
-  const miss = need.filter((n) => !seen.has(n));
+  // Folded on phones: reaching the Tune summary stands in for search and languages behind it.
+  const miss = need.filter((n) => !seen.has(n) && !(seen.has("rdl-tune") && (n === "rdl-q" || n.startsWith("lang-"))));
   ok("Tab reaches HOME/BACK/SEARCH/dial/mute/language", miss.length === 0, miss.length ? { missing: miss } : need, "all reached");
   await ctx.close();
 }
@@ -151,6 +156,16 @@ for (const w of [375, 390, 1280]) {
   await ctx.close();
 }
 
+// 1280 px: the 404 top bar is one row in every language (all controls share one line, none spill off screen).
+for (const lang of ["en", "hi", "te"]) {
+  const { ctx, page } = await fresh({ viewport: { width: 1280, height: 800 } });
+  await page.addInitScript((l) => { try { localStorage.setItem("rdl.lang", l); } catch (e) {} }, lang);
+  await page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
+  const r = await page.evaluate(() => { const h = document.getElementById("rdl-top"), hb = h.getBoundingClientRect(); const c = [...h.querySelectorAll("a, button, input, .rdl-station-line")].filter((e) => e.offsetParent && e.getBoundingClientRect().width > 0).map((e) => e.getBoundingClientRect()); const mids = c.map((b) => (b.top + b.bottom) / 2); return { header: Math.round(hb.height), spread: Math.round(Math.max(...mids) - Math.min(...mids)), right: Math.round(Math.max(...c.map((b) => b.right))), innerW: innerWidth }; });
+  ok(`1280px ${lang}: 404 top bar is one row`, r.header <= 90 && r.spread <= 12 && r.right <= r.innerW, r, "header <=90, centres within 12 px, nothing off screen");
+  await ctx.close();
+}
+
 // 2b. Cycle 2: phone strip, Tab after seek, Page Down to the secret, live filter, honest weak heading.
 {
   const { ctx, page, errors } = await fresh({ viewport: { width: 375, height: 667 } });
@@ -167,6 +182,11 @@ for (const w of [375, 390, 1280]) {
   let presses = 0;
   while (presses < 12 && await page.evaluate(() => document.getElementById("rdl-secret").hidden)) { await page.keyboard.press("PageDown"); presses++; await page.waitForTimeout(1700); }
   ok("Page Down reaches the secret below 400.0", presses < 12, { presses, khz: await page.textContent("#rdl-khz").catch(() => "?") }, "<12 presses");
+  const hd = await page.evaluate(() => { const h = document.querySelector("main h1"), cs = getComputedStyle(h); return { header: Math.round(document.getElementById("rdl-top").getBoundingClientRect().height), h1Lines: Math.round(h.getBoundingClientRect().height / parseFloat(cs.lineHeight)), strip: (document.getElementById("rdl-strip-khz").textContent.match(/[\d.]+/) || [""])[0], receiver: (document.getElementById("rdl-khz").textContent.match(/[\d.]+/) || [""])[0] }; });
+  ok("375px: header <=140 px", hd.header <= 140, hd.header, "<=140");
+  ok("375px: h1 <=3 lines", hd.h1Lines <= 3, hd.h1Lines, "<=3");
+  ok("375px: strip kHz == receiver kHz", hd.strip !== "" && hd.strip === hd.receiver, { strip: hd.strip, receiver: hd.receiver }, "same number");
+  await openTune(page);
   await page.fill("#rdl-q", "moon");
   const live = await page.$$eval("#rdl-q-live a", (a) => a.map((x) => x.textContent));
   ok("live filter while typing (404 header box)", live.length >= 1, live, ">=1 match");
@@ -205,13 +225,17 @@ for (const w of [375, 390, 1280]) {
   for (const w of [375, 390, 1280]) {
     const v = await fresh({ viewport: { width: w, height: w < 500 ? 740 : 800 }, reducedMotion: "reduce" });
     await v.page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
+    // Third lost visit draws the ghost lane ("you were lost here before") from the earlier frequencies; it must not touch any station label.
+    for (const p of ["/shows/tonite", "/abuot", "/weather/mooon"]) await v.page.goto(BASE + p, { waitUntil: "networkidle" });
     const r = await v.page.evaluate(() => {
-      const boxes = [...document.querySelectorAll(".rdl-station-name")].map((n) => n.getBoundingClientRect()).filter((b) => b.width > 0);
+      const shown = [...document.querySelectorAll(".rdl-station-name, .rdl-ghost-label")].filter((n) => getComputedStyle(n).visibility !== "hidden");
+      const ghosts = shown.filter((n) => n.classList.contains("rdl-ghost-label")).length;
+      const boxes = shown.map((n) => n.getBoundingClientRect()).filter((b) => b.width > 0);
       let overlaps = 0;
       for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) { const a = boxes[i], b = boxes[j]; if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) overlaps++; }
-      return { labels: boxes.length, overlaps, scrollW: document.documentElement.scrollWidth, innerW: innerWidth };
+      return { labels: boxes.length, ghosts, overlaps, scrollW: document.documentElement.scrollWidth, innerW: innerWidth };
     });
-    ok(`${w}px: station labels never overlap`, r.overlaps === 0, r, "0 overlaps");
+    ok(`${w}px: station + ghost labels never overlap`, r.overlaps === 0 && r.ghosts >= 1, r, "0 overlaps, ghost lane drawn");
     ok(`${w}px: no sideways scroll`, r.scrollW <= r.innerW, r, "scrollWidth <= innerWidth");
     await v.ctx.close();
   }

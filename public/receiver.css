@@ -576,7 +576,7 @@
 /* SIGNED OFF uses the OFF AIR stamp style, placed top-right of the secret card. */
 .rdl-stamp--signed { top: 0.6rem; right: 0.8rem; left: auto; bottom: auto; }
 
-/* Desk lamp (cycle 6): quiet companion to the OFF AIR stamp. */
+/* Desk lamp: quiet companion to the OFF AIR stamp. */
 .rdl-frag-count { font-family: var(--rdl-font-mono); font-size: 0.875rem; letter-spacing: 0.08em; color: var(--rdl-muted); margin-left: auto; }
 .rdl-lamp { display: inline-flex; line-height: 0; }
 .rdl-lamp svg { display: block; }

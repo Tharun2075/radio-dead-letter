@@ -1,6 +1,6 @@
 # Video colours: caption and card regions vs BRAND.lock
 
-Source: `public/demo/radio-dead-letter-60s.mp4` (cycle 6 re-record: H.264 yuv420p, crf 16, bt709 tagged and decoded with the bt709 matrix; caption boxes are flat #1B1916 with a 1px #3A352E border, no alpha, shadow or gradient). 10 frames, one every 6 s from 0:03; the video is 55.9 s long, so frame 10 is taken at 0:55.5 (end card) instead of 0:57. Region per frame: the burned-in caption box (x 1032-1274, y 380-714) on page frames; the whole card on card frames (right half on the phone panel). In each region, pixels are binned (step 6 per channel) and the 5 most frequent bins are reported as their mean colour, then matched to the nearest lock token by CIEDE2000. A miss is dE00 > 3.
+Source: `public/demo/radio-dead-letter-60s.mp4` (re-record: H.264 yuv420p, crf 16, bt709 tagged and decoded with the bt709 matrix; caption boxes are flat #1B1916 with a 1px #3A352E border, no alpha, shadow or gradient). 10 frames, one every 6 s from 0:03; the video is 55.9 s long, so frame 10 is taken at 0:55.5 (end card) instead of 0:57. Region per frame: the burned-in caption box (x 1032-1274, y 380-714) on page frames; the whole card on card frames (right half on the phone panel). In each region, pixels are binned (step 6 per channel) and the 5 most frequent bins are reported as their mean colour, then matched to the nearest lock token by CIEDE2000. A miss is dE00 > 3.
 
 | frame | time | region | sampled hex | token | dE00 |
 |---|---|---|---|---|---|

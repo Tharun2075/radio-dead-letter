@@ -245,7 +245,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     const lanes = [[], [], []];
     const fits = (lane, a, b) => lanes[lane].every(([l, r]) => b + LANE_GAP <= l || a - LANE_GAP >= r);
     const byRank = [...markerMap.entries()].sort((a, b) => a[1].station.rank - b[1].station.rank);
-    for (const [id, { lbl, station }] of byRank) {
+    for (const [id, { marker, lbl, station }] of byRank) {
       const full = t('title_' + id);
       lbl.title = full;
       lbl.className = 'rdl-station-name';
@@ -264,6 +264,8 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
         placed = true;
         break;
       }
+      // No lane fits: the label hides, so the marker carries the full name on hover.
+      marker.title = placed ? '' : full;
       if (!placed) { lbl.textContent = full; lbl.classList.add('dial-lane-none'); }
     }
     for (const g of ghostItems) {
