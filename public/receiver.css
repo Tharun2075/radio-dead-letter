@@ -512,3 +512,8 @@
     transition: none !important;
   }
 }
+
+/* Narrow dials: show only the locked station name so labels never collide */
+@media (max-width: 520px) {
+  .rdl-station-mark:not(.is-locked) .rdl-station-name { display: none; }
+}

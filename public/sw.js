@@ -1,6 +1,6 @@
 // sw.js: offline cache. Real pages and assets are cached on install, plus one copy of the 404 page.
 // Navigations go to the network first and pass through unchanged (a 404 stays a 404).
-const CACHE = "rdl-v3";
+const CACHE = "rdl-v4";
 const PRECACHE = [
   "/", "/schedule/", "/archive/", "/archive/last-night/", "/operators/", "/about/", "/search/",
   "/style.css", "/receiver.css", "/sitemap.json", "/favicon.svg",
