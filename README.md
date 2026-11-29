@@ -8,6 +8,15 @@ Built for the 404 Hackathon (haX.baby), world: Haunted / The Last Transmission.
 - Judge pack (links, curl checks, test numbers): [JUDGE-PACK.md](JUDGE-PACK.md)
 - Source: https://github.com/Tharun2075/radio-dead-letter
 
+## Demo video
+
+[Watch the 57 s demo](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (silent, captions burned in; also on the About page).
+
+- 0:03 a nonsense URL returns a real HTTP 404
+- 0:14 the dial and the guess list find the closest real pages
+- 0:26 a typo (/abuot) recovers to About; 0:32 English, Hindi, Telugu
+- 0:37 below 400.0 kHz the secret opens; 0:45 the same page on a phone
+
 ## How it helps when you are lost
 
 - It says what happened in plain words and gives the 3 pages you most likely meant.
