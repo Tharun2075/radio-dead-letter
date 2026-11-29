@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { normalise, tokens, lev, sim, guess, fnv1a, deadFrequency, fragmentIndex, dialLayout } from "../public/js/guess.js";
+import { normalise, tokens, lev, sim, guess, fnv1a, deadFrequency, fragmentIndex, dialLayout, searchWords, noMatchHelp } from "../public/js/guess.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const sitemap = JSON.parse(readFileSync(join(here, "../public/sitemap.json"), "utf8"));
@@ -96,4 +96,33 @@ test("honest labels: far matches never say close spelling (cycle 3)", () => {
     if (r.score < 0.4 && r.reason !== "exact" && r.reason !== "old-route") assert.equal(r.reason, "far", path);
   assert.equal(guess("/abc", sitemap).weak, true);
   assert.equal(guess("/archive/1999", sitemap)[0].reason !== "far", true);
+});
+
+// No-match help: a pre-filled search first, the newest pages next, Home last (never first).
+const NOMATCH = [
+  ["/cats/are/liquid", "cats liquid"],
+  ["/xyzzy/qwerty", "xyzzy qwerty"],
+  ["/lost/letter/zzqv", "lost letter zzqv"],
+];
+for (const [path, words] of NOMATCH) {
+  test(`no-match help ${path}: search "${words}" first, newest next, Home last`, () => {
+    assert.equal(guess(path, sitemap).weak, true, "fixture must be a real no-match");
+    assert.equal(searchWords(path), words);
+    const help = noMatchHelp(path, sitemap);
+    assert.equal(help[0].kind, "scan");
+    assert.equal(help[0].href, "/search/?q=" + words.replace(/ /g, "+"));
+    assert.deepEqual(help.slice(1, 3).map((h) => h.kind), ["newest", "newest"]);
+    assert.equal(help.at(-1).kind, "home");
+    assert.equal(help.at(-1).href, "/");
+    assert.equal(help.filter((h) => h.href === "/").length, 1);
+    const ids = help.filter((h) => h.id).map((h) => h.id);
+    assert.equal(new Set(ids).size, ids.length, "no page listed twice");
+  });
+}
+
+test("no-match help with no usable words (/12345) still ends with Home and keeps the search page", () => {
+  const help = noMatchHelp("/12345", sitemap);
+  assert.notEqual(help[0].kind, "scan");
+  assert.ok(help.some((h) => h.href === "/search/"));
+  assert.equal(help.at(-1).kind, "home");
 });

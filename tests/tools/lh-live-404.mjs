@@ -1,0 +1,20 @@
+import fs from "node:fs";
+// Usage: node tests/tools/lh-live-404.mjs <chrome DevTools URL> [out prefix]. Needs a global lighthouse 13 install.
+const L = process.env.LIGHTHOUSE_DIR || "/opt/homebrew/lib/node_modules/lighthouse";
+const { startFlow } = await import(L + "/core/index.js");
+const puppeteer = (await import(L + "/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js")).default;
+const browser = await puppeteer.connect({ browserURL: process.argv[2] });
+const page = await browser.newPage();
+const flow = await startFlow(page, { name: "Live 404: /weather/mooon (timespan load + snapshot)" });
+await flow.startTimespan({ name: "Load of the unknown address /weather/mooon" });
+const resp = await page.goto("https://radio-dead-letter.pages.dev/weather/mooon", { waitUntil: "networkidle0" });
+await flow.endTimespan();
+await flow.snapshot({ name: "Real 404 page, after load" });
+const out = process.argv[3] || "docs/evidence/lh-live-404";
+const json = await flow.createFlowResult();
+fs.writeFileSync(out + ".json", JSON.stringify({ httpStatus: resp.status(), url: resp.url(), fetchedAt: new Date().toISOString(), flow: json }, null, 1));
+fs.writeFileSync(out + ".html", await flow.generateReport());
+const lhr = json.steps[1].lhr; const doc = json.steps[0].lhr.audits["network-requests"].details.items.find((i) => i.url.endsWith("/weather/mooon")); console.log("doc request in report", doc && doc.statusCode, doc && doc.url);
+console.log("status", resp.status(), Object.fromEntries(Object.entries(lhr.categories).map(([k, c]) => [k, c.score === null ? null : Math.round(c.score * 100)])));
+const errs = lhr.audits["errors-in-console"]; console.log("console audit", errs?.score, JSON.stringify(errs?.details?.items || []).slice(0,300));
+await page.close(); browser.disconnect();

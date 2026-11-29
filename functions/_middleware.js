@@ -1,11 +1,12 @@
 // _middleware.js: no-JS guesses. For a 404 HTML response only, write the typed path and the
 // top 3 guessed pages into the page on the server, so visitors without JavaScript still get the
 // typo match. Status stays 404. Real pages (200), the API and any error fall through untouched.
-import { guess } from "../public/js/guess.js";
+import { guess, noMatchHelp } from "../public/js/guess.js";
 
 const WHY = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "matching words", far: "distant guess" };
 
 const NONE = "No close match. These are the main pages of the station, not guesses:";
+const NOMATCH = { scan: "(search, already filled in)", newest: "(newest on air)", page: "(main page)", home: "(back to the start)" };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -17,22 +18,28 @@ export async function onRequest(context) {
   const res = await context.next();
   try {
     const { request, env } = context;
+    if (res.status === 200 && request.method === "GET") return prefillSearch(request, res);
     if (res.status !== 404 || (request.method !== "GET" && request.method !== "HEAD")) return res;
     if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
     const url = new URL(request.url);
     const smRes = await env.ASSETS.fetch(new URL("/sitemap.json", url.origin));
     if (!smRes.ok) return res;
     const sitemap = await smRes.json();
-    let ranked = guess(url.pathname + url.search, sitemap);
-    // Nothing close: say so, and list the main pages without pretending they are guesses.
+    const ranked = guess(url.pathname + url.search, sitemap);
+    // Nothing close: say so, then offer a pre-filled search, the newest pages, the rest, and Home last.
     const weak = ranked.weak;
-    if (weak) ranked = sitemap.pages.map((p) => ({ id: p.id, reason: "" }));
-    const items = ranked.map((r) => {
-      const page = sitemap.pages.find((p) => p.id === r.id);
-      if (!page) return "";
-      const why = WHY[r.reason] || r.reason || "";
-      return `<li><a href="${esc(page.path)}">${esc(page.title)}</a><span class="rdl-why">${why ? ` (${esc(why)})` : ""}</span></li>`;
-    }).join("");
+    const title = (id) => (sitemap.pages.find((p) => p.id === id) || {}).title || "";
+    const items = weak
+      ? noMatchHelp(url.pathname, sitemap).map((h) => {
+          const label = h.kind === "scan" ? `Scan the band for “${esc(h.words)}”` : esc(title(h.id));
+          return `<li class="nomatch-${h.kind}"><a href="${esc(h.href)}">${label}</a><span class="rdl-why"> ${esc(NOMATCH[h.kind])}</span></li>`;
+        }).join("")
+      : ranked.map((r) => {
+          const page = sitemap.pages.find((p) => p.id === r.id);
+          if (!page) return "";
+          const why = WHY[r.reason] || r.reason || "";
+          return `<li><a href="${esc(page.path)}">${esc(page.title)}</a><span class="rdl-why">${why ? ` (${esc(why)})` : ""}</span></li>`;
+        }).join("");
     if (!items) return res;
     const typed = decodeSafe(url.pathname).slice(0, 200);
     const headers = new Headers(res.headers);
@@ -48,4 +55,17 @@ export async function onRequest(context) {
   } catch (e) {
     return res;
   }
+}
+
+// /search/?q=words without JS: put the words into the page's search box (the JS search does the same).
+function prefillSearch(request, res) {
+  const url = new URL(request.url);
+  const q = (url.searchParams.get("q") || "").slice(0, 200);
+  if (url.pathname !== "/search/" || !q || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  const headers = new Headers(res.headers);
+  headers.delete("content-length");
+  headers.delete("etag");
+  return new HTMLRewriter()
+    .on("#rdl-q-page", { element(el) { el.setAttribute("value", q); } })
+    .transform(new Response(res.body, { status: 200, headers }));
 }
