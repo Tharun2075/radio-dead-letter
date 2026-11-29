@@ -1,0 +1,121 @@
+{
+ "width": 375,
+ "list": [
+  {
+   "url": "https://radio-dead-letter.pages.dev/weather/mooon",
+   "status": 404,
+   "type": "Document",
+   "bytes": 2304
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/style.css",
+   "status": 200,
+   "type": "Stylesheet",
+   "bytes": 3663
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/js/app.js",
+   "status": 200,
+   "type": "Script",
+   "bytes": 1919
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/fonts/oswald-500-latin.woff2",
+   "status": 200,
+   "type": "Font",
+   "bytes": 13028
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/receiver.css",
+   "status": 200,
+   "type": "Stylesheet",
+   "bytes": 4124
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/js/chrome.js",
+   "status": 200,
+   "type": "Script",
+   "bytes": 998
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/js/guess.js",
+   "status": 200,
+   "type": "Script",
+   "bytes": 3279
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/fonts/courier-prime-400-latin.woff2",
+   "status": 200,
+   "type": "Font",
+   "bytes": 19154
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/js/i18n.js",
+   "status": 200,
+   "type": "Script",
+   "bytes": 10899
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/favicon.svg",
+   "status": 200,
+   "type": "Other",
+   "bytes": 721
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/js/sound.js",
+   "status": 200,
+   "type": "Script",
+   "bytes": 3713
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/sitemap.json",
+   "status": 200,
+   "type": "Fetch",
+   "bytes": 1420
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/js/strip.js",
+   "status": 200,
+   "type": "Script",
+   "bytes": 1421
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/js/search.js",
+   "status": 200,
+   "type": "Script",
+   "bytes": 1550
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/js/receiver.js",
+   "status": 200,
+   "type": "Script",
+   "bytes": 9854
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/js/guestbook.js",
+   "status": 200,
+   "type": "Script",
+   "bytes": 2151
+  },
+  {
+   "url": "https://radio-dead-letter.pages.dev/api/notes",
+   "status": 200,
+   "type": "Fetch",
+   "bytes": 508
+  }
+ ],
+ "consoleMsgs": [
+  {
+   "type": "error",
+   "text": "Failed to load resource: the server responded with a status of 404 ()"
+  }
+ ],
+ "totalBytes": 80706,
+ "totalKB": 78.8,
+ "loadMs": 380,
+ "nav": {
+  "dcl": 358,
+  "load": 377,
+  "fcp": 352
+ }
+}

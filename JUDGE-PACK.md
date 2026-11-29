@@ -9,15 +9,16 @@ Radio Dead Letter is a night station that went silent mid-sentence. Every missin
 | Nonsense URL (no close match) | https://radio-dead-letter.pages.dev/zzqxkv |
 | Source code | https://github.com/Tharun2075/radio-dead-letter |
 | Story | [STORY.md](STORY.md) |
-| Demo video | [radio-dead-letter-60s.mp4](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (56 s, page sound after 0:09, also on /about/), timestamps below |
+| Demo video | [radio-dead-letter-60s.mp4](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (56 s, page sound after the toggle at 0:08, also on /about/), timestamps below |
 
 ## Demo video timestamps
 
-- 0:03 a nonsense URL returns a real HTTP 404; 0:06 Nila quotes the typed word
-- 0:09 the optional sound toggle (muted by default); the page's own sound starts here
-- 0:11 the dial and the guess list find the closest real pages; 0:19 a second visit continues the story
-- 0:22 English, Hindi, Telugu; 0:27 a typo (/abuot) recovers to About
-- 0:33 the riddle; 0:39 below 400.0 kHz the secret opens; 0:42 SIGNED OFF; 0:46 the same page on a phone; 0:51 end card
+- 0:03 a broken URL (/weather/mooon) returns a real HTTP 404; 0:06 Nila quotes the typed word
+- 0:08 the optional sound toggle (muted by default); the page's own sound starts here
+- 0:11 the dial and the guess list find the closest real pages; 0:20 a second visit continues the story (0:22 "night 2 of the silence")
+- 0:23 English, Hindi, Telugu; 0:27 a typo (/abuot) recovers to About
+- 0:33 the riddle; 0:37 below 400.0 kHz the secret opens; 0:39 the 13th fragment, SIGNED OFF; 0:42 the heading says the station has signed off
+- 0:46 the same page on a phone; 0:52 end card
 
 Stills: [real 404](docs/screenshots/still-1-real-404.png), [Hindi](docs/screenshots/still-2-hindi.png), [secret](docs/screenshots/still-3-secret.png).
 
@@ -53,6 +54,17 @@ cache-control: no-store
 5. The red note says "something still breathes below 400.0": turn the dial all the way left (Home, or Page Down 3 to 7 times) for the 13th fragment.
 6. Sound is off until you press "Sound: off". Hindi and Telugu at the top. Works with JavaScript off and offline.
 
+## Six side quests
+
+| Quest | How to try it in 10 seconds | Proof |
+|---|---|---|
+| The secret 13th fragment | On any broken URL press Home on the dial (or click the red note "Below 400.0 ..."). The station signs off. | [secret-click.png](docs/evidence/secret-click.png) |
+| The story chain | Open three different broken URLs in one browser. The heading counts "night 2", "night 3" of the silence. | [visits-1-3.png](docs/evidence/visits-1-3.png) |
+| The typed-word echo | Open /abuot. Nila says "Someone is asking for 'abuot'". | [dial-1280.png](docs/evidence/dial-1280.png) |
+| The desk lamp | Turn the dial slowly toward a station mark. The small lamp at the top left of the receiver warms near it and is full when a broadcast comes in. | [dial-1280.png](docs/evidence/dial-1280.png) (lamp unlit, away from a station) |
+| Leave a letter, read intercepted letters | Write a note in the guestbook, then open another broken URL. From the second visit, Nila forwards notes from earlier listeners. | [guestbook-post.png](docs/evidence/guestbook-post.png) (the post; no screenshot of a forwarded letter yet) |
+| Works offline | Load a broken URL, go offline, reload. The receiver still answers. | [offline-reload.png](docs/evidence/offline-reload.png) |
+
 ## Test results (live site, 29 Nov 2026)
 
 | Test | Result | Target | Saved output |
@@ -60,12 +72,12 @@ cache-control: no-store
 | Status script | 39/39 (25 nonsense paths 404, 14 real 200) | all pass | [tests/results/status.txt](tests/results/status.txt) |
 | Browser checks (Playwright, 375/390/1280 + no-JS) | 46/46 (cycle 6) | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
 | axe-core 4.13 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
-| Lighthouse 13.5 mobile, 404 path | Perf 100, A11y 100, Best Practices 96, SEO 54 | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt) |
+| Lighthouse mobile, `404.html` (latest, local) | Perf 99, A11y 100 | Perf >= 90, A11y >= 95 | served with status 200 locally, because Lighthouse refuses to audit a 404 document; earlier live run: [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt) |
 | Lighthouse, home and 404, mobile and desktop | Perf 99-100, A11y 100 on all four | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt) |
-| Guess unit tests | 30 typo and old-route cases, >= 27/30 top-1 | all pass | `npm test` (local server, no network); `npm run test:live` for the live site |
+| Guess unit tests | 30 typo and old-route cases: 30/30 top-1, 30/30 top-3 | gate >= 27/30 top-1 | `npm test` (local server, no network); `npm run test:live` for the live site |
 
 SEO 54 and Best Practices 96 are by design: the 404 page is noindex, answers 404, and Chrome logs that 404 status.
-LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile.
+LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile (earlier live run).
 
 ## Screenshots
 
@@ -74,13 +86,13 @@ LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile.
 - Home, phone 390 px: [docs/screenshots/home-390.png](docs/screenshots/home-390.png)
 - Home, laptop 1280 px: [docs/screenshots/home-1280.png](docs/screenshots/home-1280.png)
 
-## Three visits, one broken address
+## Three visits, three broken addresses
 
-The same fresh browser opens `/abuot` three times. Every visit answers HTTP 404; the heading counts the nights of silence.
+One browser profile on the live site opens `/abuot`, then `/weather/mooon`, then `/zz-nonsense-qq`. Every visit answers HTTP 404; the heading counts the nights of silence ("night 2", "night 3").
 
-![Visits 1, 2 and 3 to /abuot side by side](docs/evidence/visits-1-3.png)
+![Visits 1, 2 and 3 to three broken URLs side by side](docs/evidence/visits-1-3.png)
 
-Made by [tests/tools/visits-1-3.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/tools/visits-1-3.mjs).
+Made by [tests/tools/c7-evidence.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/tools/c7-evidence.mjs) (see Evidence (cycle 7) below).
 
 ## Key source files
 
@@ -97,28 +109,19 @@ Made by [tests/tools/visits-1-3.mjs](https://github.com/Tharun2075/radio-dead-le
 
 ## Story
 
-Radio Dead Letter was a small night station that read out letters nobody could deliver. Every night at
-404 kHz, the operator, Nila, read them aloud.
-One night the station went silent, mid-sentence.
+Same text as [STORY.md](STORY.md).
 
-On this site, a missing page is that dead frequency. When you type an address that does not exist,
-you land on the station's old receiver. It still does the one job it always did: it forwards lost
-things. It tells you plainly that the page is not here, and the dial puts the pages you most likely
-meant closest to your dead frequency, so a small turn finds your page.
+Radio Dead Letter was a small night station that read out letters nobody could deliver. Every night at 404 kHz, the operator, Nila, read them aloud. One night the station went silent, mid-sentence.
 
-Each wrong address brings in a different fragment of the final broadcast, so a third visit still
-surprises. Twelve fragments are easy to find. The thirteenth is hidden: a red-ink note says something
-still breathes below 400.0. Turn the dial all the way down and you hear the last thing Nila said.
+On this site, a missing page is that dead frequency. A wrong address lands you on the station's old receiver, which still forwards lost things. It says plainly that the page is not here, and the dial puts the pages you most likely meant closest to your dead frequency, so a small turn finds your page.
 
-You can leave a message on the frequency for the next lost visitor. Messages fade after ninety days,
-like the signal did.
+Nila reads back the exact word you typed, so the page answers you, not a generic error. The heading changes night by night: each return visit is another night of the silence, until the station signs off. A small desk lamp warms as the needle nears a live station and burns full when you recover a broadcast. From the second visit on, Nila forwards intercepted letters: real notes that earlier listeners left on the frequency.
 
-We built it with plain HTML, CSS and JavaScript, no framework. Cloudflare Pages serves a real 404 page,
-a small function keeps the guestbook, Web Audio makes the static, and a service worker keeps the receiver
-working offline.
+Each wrong address brings in a different fragment of the final broadcast. Twelve fragments are easy to find. The thirteenth is hidden: a red-ink note says something still breathes below 400.0. Turn the dial all the way down and you hear the last thing Nila said.
 
-Claude Code wrote code, copy and tests with us; Gemini drafted the first Hindi and Telugu lines and
-receiver parts. Next we would add more fragments and voice for the operator.
+You can leave a letter for the next lost visitor. Letters fade after ninety days, like the signal did.
+
+We built it with plain HTML, CSS and JavaScript on Cloudflare Pages: a real HTTP 404, a small function for the guestbook, Web Audio for the static (muted until you switch it on), and a service worker that keeps the receiver working offline. Next we would add more fragments and a voice for the operator.
 
 Built for the 404 Hackathon (haX.baby); chosen world: Haunted / The Last Transmission.
 
@@ -147,3 +150,17 @@ All collected by `tests/evidence-c4.mjs`; one page with every table: [docs/evide
 - Four panels (404 page, home, a captioned video frame, README): [four-panel.png](docs/evidence/four-panel.png); video colours against the lock tokens: [C4.md](docs/evidence/C4.md)
 - Console: 0 unexpected errors; the one expected line is the document's own 404 status: [docs/evidence/README.md](docs/evidence/README.md)
 - Brand note (accent now #F46454; brand-check still blocked until the brand lock exists): [docs/brand.md](docs/brand.md)
+
+## Evidence (cycle 7)
+
+Made on 29 Nov 2026 against the live site by [tests/tools/c7-evidence.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/tools/c7-evidence.mjs), from real Chrome DevTools Protocol data in a headless Chrome. To make it again: `CDP_URL=http://127.0.0.1:<port> node tests/tools/c7-evidence.mjs https://radio-dead-letter.pages.dev docs/evidence`.
+
+- [visits-1-3.png](docs/evidence/visits-1-3.png): one browser profile, three broken URLs, all HTTP 404; the heading moves to night 2 and night 3.
+- [console-network-1280.png](docs/evidence/console-network-1280.png) / [.json](docs/evidence/console-network-1280.json): cold cache at 1280 px, 17 requests, 78.8 KB transferred, first paint about 340 ms; the console shows only the expected 404 line for the page itself.
+- [console-network-375.png](docs/evidence/console-network-375.png) / [.json](docs/evidence/console-network-375.json): the same at 375 px.
+- [weight-slow4g.json](docs/evidence/weight-slow4g.json): DevTools Slow 4G (562.5 ms latency, 1474.56 kbps down, 675 kbps up), 375 px, 3 runs: 62.8-62.9 KB, first paint 1.42-1.43 s, load 2.06 s.
+- [guestbook-post.png](docs/evidence/guestbook-post.png) / [.json](docs/evidence/guestbook-post.json): a note posted through the real form; the API answered 201 and the note "Heard you loud and clear on 404 kHz." was listed after posting.
+- [offline-reload.png](docs/evidence/offline-reload.png) / [.json](docs/evidence/offline-reload.json): offline reload; the service worker serves the 404 page, the offline note shows and the dial is there.
+- Colours of every image linked in README and this pack, checked against the brand tokens: [video-colours.md](docs/evidence/video-colours.md#readme-and-judge-pack-images)
+
+Total transfer: 78.8 KB on a cold cache. On Slow 4G the page loads in 2.06 s.

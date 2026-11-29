@@ -1,0 +1,27 @@
+{
+ "url": "https://radio-dead-letter.pages.dev/weather/mooon",
+ "preset": "DevTools Slow 4G: latency 562.5 ms, down 1474.56 kbps, up 675 kbps, cache disabled, 375x812",
+ "runs": [
+  {
+   "totalKB": 62.9,
+   "requests": 17,
+   "fcp": 1420,
+   "dcl": 1910,
+   "load": 2062
+  },
+  {
+   "totalKB": 62.8,
+   "requests": 17,
+   "fcp": 1424,
+   "dcl": 1903,
+   "load": 2059
+  },
+  {
+   "totalKB": 62.9,
+   "requests": 17,
+   "fcp": 1432,
+   "dcl": 1910,
+   "load": 2066
+  }
+ ]
+}
