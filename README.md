@@ -9,7 +9,7 @@ Radio Dead Letter is a night station that went silent mid-sentence. Every missin
 
 ## Demo video
 
-[Watch the 59 s demo](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (silent, captions burned in; also on the About page).
+[Watch the 56 s demo](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (captions burned in; the page's own sound after the toggle at 0:09, muted by default; also on the About page).
 
 - 0:05 a nonsense URL returns a real HTTP 404 and Nila quotes the typed word
 - 0:11 the dial and the guess list find the closest real pages; 0:21 a second visit continues the story
