@@ -44,6 +44,13 @@ and `npx playwright install chromium` once (the browser the e2e checks use).
     npm run test:status                # 25 bad paths answer 404, 14 real paths answer 200 (live site by default)
     npm run test:e2e                   # browser checks at 375, 390 and 1280 px, plus axe (live by default)
 
+`npm test` ends with `PASS 39/39` (status), the guess tests passing, `PASS 64/64` (browser checks) and this summary:
+
+    == summary ==
+    PASS status
+    PASS guess
+    PASS e2e
+
 `npm test` serves `public/` with a Node-only stand-in for Pages (`tests/serve.mjs`: 404.html with status 404 for unknown
 paths, a fake `/api/notes`, and `functions/_middleware.js` run on 404s so the no-JS guesses appear). `npm run serve` starts
 the same server on port 8417.
