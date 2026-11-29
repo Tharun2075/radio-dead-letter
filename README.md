@@ -40,7 +40,7 @@ and `npx playwright install chromium` once (the browser the e2e checks use).
     npx playwright install chromium
     npm test                           # local: starts tests/serve.mjs, runs status + guess + browser checks, stops it
     npm run test:live                  # same status + browser checks against https://radio-dead-letter.pages.dev
-    npm run test:guess                 # guess unit tests only (30 typo and old-route cases: 30/30 top-1, 30/30 top-3; gate >= 27/30)
+    npm run test:guess                 # guess unit tests only (34 cases: 30 typo and old-route cases 30/30 top-1, 30/30 top-3, gate >= 27/30; plus 4 case and trailing-slash typos /Archive/, /About/, /SCHEDULE, /operators// 4/4 top-1)
     npm run test:status                # 25 bad paths answer 404, 14 real paths answer 200 (live site by default)
     npm run test:e2e                   # browser checks at 375, 390 and 1280 px, plus axe (live by default)
 
@@ -70,6 +70,8 @@ Saved output from the live site, 29 Nov 2026:
   paths, the visit 1-3 story chain, the signed-off 13th fragment, reduced motion and the 375 px fold.
 - [JUDGE-PACK.md](JUDGE-PACK.md#evidence-cycle-7): cycle 7 proof from the live site: three visits, console and network,
   Slow 4G weight, a real guestbook post and an offline reload.
+- [docs/evidence/console-script-errors.png](docs/evidence/console-script-errors.png) ([.json](docs/evidence/console-script-errors.json)): the only red line in the console on a 404 load is the browser's own network log of the 404 status we send on purpose; filtered to script errors, the count is 0 (made with Playwright by `tests/console-proof.mjs`).
+- Home page header and site menu at 1280 and 390 px, English and Hindi: [1280 en](docs/evidence/home-1280-en.png), [1280 hi](docs/evidence/home-1280-hi.png), [390 en](docs/evidence/home-390-en.png), [390 hi](docs/evidence/home-390-hi.png).
 - `npm test`: runs everything above locally (status, guess, browser checks) with no network.
 
 ## AI tools used and what for

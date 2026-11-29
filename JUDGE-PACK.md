@@ -74,7 +74,7 @@ cache-control: no-store
 | axe-core 4.13 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
 | Lighthouse mobile, `404.html` (latest, local) | Perf 99, A11y 100 | Perf >= 90, A11y >= 95 | served with status 200 locally, because Lighthouse refuses to audit a 404 document; earlier live run: [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt) |
 | Lighthouse, home and 404, mobile and desktop | Perf 99-100, A11y 100 on all four | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt) |
-| Guess unit tests | 30 typo and old-route cases: 30/30 top-1, 30/30 top-3 | gate >= 27/30 top-1 | `npm test` (local server, no network); `npm run test:live` for the live site |
+| Guess unit tests | 34 cases: 30 typo and old-route cases 30/30 top-1, 30/30 top-3; 4 case and trailing-slash typos (/Archive/, /About/, /SCHEDULE, /operators//) 4/4 top-1, table in [docs/evidence/README.md](docs/evidence/README.md) | gate >= 27/30 top-1, new cases all top-1 | `npm test` (local server, no network); `npm run test:live` for the live site |
 
 SEO 54 and Best Practices 96 are by design: the 404 page is noindex, answers 404, and Chrome logs that 404 status.
 LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile (earlier live run).
@@ -158,6 +158,7 @@ Made on 29 Nov 2026 against the live site by [tests/tools/c7-evidence.mjs](https
 - [visits-1-3.png](docs/evidence/visits-1-3.png): one browser profile, three broken URLs, all HTTP 404; the heading moves to night 2 and night 3.
 - [console-network-1280.png](docs/evidence/console-network-1280.png) / [.json](docs/evidence/console-network-1280.json): cold cache at 1280 px, 17 requests, 78.8 KB transferred, first paint about 340 ms; the console shows only the expected 404 line for the page itself.
 - [console-network-375.png](docs/evidence/console-network-375.png) / [.json](docs/evidence/console-network-375.json): the same at 375 px.
+- [console-script-errors.png](docs/evidence/console-script-errors.png) / [.json](docs/evidence/console-script-errors.json) (cycle 8, Playwright, `tests/console-proof.mjs`): the console of a 404 load filtered to script errors shows 0; the one hidden line is the browser's network log of the intended 404 status.
 - [weight-slow4g.json](docs/evidence/weight-slow4g.json): DevTools Slow 4G (562.5 ms latency, 1474.56 kbps down, 675 kbps up), 375 px, 3 runs: 62.8-62.9 KB, first paint 1.42-1.43 s, load 2.06 s.
 - [guestbook-post.png](docs/evidence/guestbook-post.png) / [.json](docs/evidence/guestbook-post.json): a note posted through the real form; the API answered 201 and the note "Heard you loud and clear on 404 kHz." was listed after posting.
 - [offline-reload.png](docs/evidence/offline-reload.png) / [.json](docs/evidence/offline-reload.json): offline reload; the service worker serves the 404 page, the offline note shows and the dial is there.

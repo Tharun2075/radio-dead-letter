@@ -54,6 +54,18 @@ test("guess cases: >= 27/30 top-1, 30/30 top-3, rank 0 nearest the dead frequenc
   assert.equal(top3, 30, lines.join("\n"));
 });
 
+// C8: case and trailing-slash typos (the judging sheet's own example). Every one must be top-1.
+const caseSlashCases = [["/Archive/", "archive"], ["/About/", "about"], ["/SCHEDULE", "schedule"], ["/operators//", "operators"]];
+test("case and trailing-slash typos: 4/4 top-1", () => {
+  const lines = [];
+  for (const [path, want] of caseSlashCases) {
+    const ranked = guess(path, sitemap);
+    lines.push(`${ranked[0].id === want ? "OK  " : "MISS"} ${path} -> ${ranked.map((r) => `${r.id}:${r.score}:${r.reason}`).join(" ")} (want ${want})`);
+  }
+  try { mkdirSync(join(here, "results"), { recursive: true }); writeFileSync(join(here, "results/guess-case-slash.txt"), lines.join("\n") + "\n"); } catch (e) {}
+  for (const [path, want] of caseSlashCases) assert.equal(guess(path, sitemap)[0].id, want, lines.join("\n"));
+});
+
 test("weak flag and empty path", () => {
   assert.equal(guess("/", sitemap)[0].id, "home");
   assert.equal(guess("/", sitemap)[0].reason, "exact");

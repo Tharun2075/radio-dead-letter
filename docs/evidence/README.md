@@ -13,6 +13,17 @@ What changed between visits: visit 1 is a first-time visit (no "You again" line,
 ## Typo and short search
 
 - `/abuot` top suggestions: About this receiver -> /about/; The last night -> /archive/last-night/; Night schedule -> /schedule/
+### Case and trailing-slash typos (C8, `tests/guess.test.mjs`, 4/4 top-1)
+
+| Typed address | Top suggestion | Link | Reason |
+|---|---|---|---|
+| `/Archive/` | Broadcast archive | /archive/ | exact (case ignored) |
+| `/About/` | About this receiver | /about/ | exact (case ignored) |
+| `/SCHEDULE` | Night schedule | /schedule/ | exact (case ignored) |
+| `/operators//` | The operators | /operators/ | exact (extra slash ignored) |
+
+Raw output: `tests/results/guess-case-slash.txt` (written by `npm run test:guess`). On the live Cloudflare site `/operators//` already answers 200 with the operators page (Pages folds the extra slash), so the guesser only matters for it on hosts that answer 404; the other three answer 404 live and show the suggestion.
+
 - Search "abo" (3 letters): live text "About this receiver"; links: About this receiver -> /about/ ([png](search-abo.png))
 
 ## Tab order on /abuot (first 30 stops)

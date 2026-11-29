@@ -1,0 +1,4 @@
+OK   /Archive/ -> archive:1:exact last-night:1:words home:0.286:far (want archive)
+OK   /About/ -> about:1:exact search:0.333:far last-night:0.267:far (want about)
+OK   /SCHEDULE -> schedule:1:exact operators:0.375:far about:0.375:far (want schedule)
+OK   /operators// -> operators:1:exact schedule:0.333:far archive:0.333:far (want operators)

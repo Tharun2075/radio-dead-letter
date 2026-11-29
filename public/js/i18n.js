@@ -4,9 +4,9 @@ const STORAGE_KEY = 'rdl.lang';
 export const STRINGS = {
   en: {
     station: 'RADIO DEAD LETTER · 404 kHz · OFF AIR',
-    h1: 'Page not found. Nothing is broadcasting at this address.',
-    h1_return: 'Page not found again. Still nothing on this frequency, night {n} of the silence.',
-    h1_signed: 'Page not found. The station has signed off, but the dial lamp is still on for you.',
+    h1: 'Dead air at this address: the page was not found.',
+    h1_return: 'Dead air here again: the page was still not found, night {n} of the silence.',
+    h1_signed: 'The station has signed off at this address: the page was not found, but the dial lamp is still on for you.',
     word_fallback: 'nowhere',
     explain: 'The page {path} does not exist on this site (error 404). It may have moved, or the link has a typo. The pages closest to what you typed are listed just below.',
     guesses_title: 'Stations still on air near you',
@@ -86,9 +86,9 @@ export const STRINGS = {
   },
   hi: {
     station: 'RADIO DEAD LETTER · 404 kHz · प्रसारण बंद',
-    h1: 'पेज नहीं मिला। इस पते पर अभी कुछ भी प्रसारित नहीं हो रहा है।',
-    h1_return: 'पेज फिर नहीं मिला। इस फ़्रीक्वेंसी पर अब भी कुछ नहीं, ख़ामोशी की {n}वीं रात।',
-    h1_signed: 'पेज नहीं मिला। स्टेशन साइन ऑफ़ कर चुका है, पर डायल का लैंप आपके लिए अब भी जल रहा है।',
+    h1: 'इस पते पर सन्नाटा है: पेज नहीं मिला।',
+    h1_return: 'यहाँ फिर सन्नाटा है: पेज अब भी नहीं मिला, ख़ामोशी की {n}वीं रात।',
+    h1_signed: 'इस पते पर स्टेशन साइन ऑफ़ कर चुका है: पेज नहीं मिला, पर डायल का लैंप आपके लिए अब भी जल रहा है।',
     word_fallback: 'कहीं नहीं',
     explain: 'पेज {path} इस साइट पर मौजूद नहीं है (एरर 404)। शायद यह कहीं और चला गया है, या लिंक में कोई टाइपो है। आपने जो लिखा, उसके सबसे क़रीब के पेज ठीक नीचे दिए गए हैं।',
     guesses_title: 'आपके पास के स्टेशन जो अभी चल रहे हैं',
@@ -168,9 +168,9 @@ export const STRINGS = {
   },
   te: {
     station: 'RADIO DEAD LETTER · 404 kHz · ప్రసారం ఆగింది',
-    h1: 'పేజీ దొరకలేదు. ఈ చిరునామాలో ప్రస్తుతం ఏ ప్రసారమూ లేదు.',
-    h1_return: 'పేజీ మళ్ళీ దొరకలేదు. ఈ ఫ్రీక్వెన్సీలో ఇంకా ఏమీ లేదు, నిశ్శబ్దంలో {n}వ రాత్రి.',
-    h1_signed: 'పేజీ దొరకలేదు. స్టేషన్ సైన్ ఆఫ్ అయింది, కానీ డయల్ దీపం మీ కోసం ఇంకా వెలుగుతోంది.',
+    h1: 'ఈ చిరునామాలో నిశ్శబ్దం: పేజీ దొరకలేదు.',
+    h1_return: 'ఇక్కడ మళ్ళీ నిశ్శబ్దం: పేజీ ఇంకా దొరకలేదు, నిశ్శబ్దంలో {n}వ రాత్రి.',
+    h1_signed: 'ఈ చిరునామాలో స్టేషన్ సైన్ ఆఫ్ అయింది: పేజీ దొరకలేదు, కానీ డయల్ దీపం మీ కోసం ఇంకా వెలుగుతోంది.',
     word_fallback: 'ఎక్కడా లేని చోటు',
     explain: '{path} అనే పేజీ ఈ సైట్‌లో లేదు (ఎర్రర్ 404). అది వేరే చోటికి మారి ఉండవచ్చు, లేదా లింక్‌లో టైపో ఉండవచ్చు. మీరు టైప్ చేసిన దానికి దగ్గరగా ఉన్న పేజీలు కింద జాబితాలో ఉన్నాయి.',
     guesses_title: 'మీకు దగ్గరలో ఇంకా ప్రసారంలో ఉన్న స్టేషన్లు',
