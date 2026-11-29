@@ -9,7 +9,16 @@
 | Nonsense URL (no close match) | https://radio-dead-letter.pages.dev/zzqxkv |
 | Source code | https://github.com/Tharun2075/radio-dead-letter |
 | Story | [STORY.md](STORY.md) |
-| Demo video | none; the live page is the demo |
+| Demo video | [radio-dead-letter-60s.mp4](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (57 s, also on /about/), timestamps below |
+
+## Demo video timestamps
+
+- 0:03 a nonsense URL returns a real HTTP 404
+- 0:14 the dial and the guess list find the closest real pages
+- 0:26 a typo (/abuot) recovers to About; 0:32 English, Hindi, Telugu
+- 0:37 below 400.0 kHz the secret opens; 0:45 the same page on a phone
+
+Stills: [real 404](docs/screenshots/still-1-real-404.png), [Hindi](docs/screenshots/still-2-hindi.png), [secret](docs/screenshots/still-3-secret.png).
 
 ## It is a real 404
 
@@ -87,3 +96,17 @@ working offline.
 
 Claude Code wrote code, copy and tests with us; Gemini drafted the first Hindi and Telugu lines and
 receiver parts. Next we would add more fragments and voice for the operator.
+
+## Evidence (cycle 3)
+
+All collected by `tests/evidence.mjs`; index with tables: [docs/evidence/README.md](docs/evidence/README.md)
+
+- 3 broken URLs with screenshots at 1280 and 375 px, plus what changed between visits 1-3: [table](docs/evidence/README.md#three-broken-urls)
+- 375 px e2e run with no sideways scroll and no label overlap at 375/390/1280: [tests/results/e2e.json](tests/results/e2e.json)
+- Typo top suggestion (`/abuot` -> About) and a 3-letter search ("abo"): [section](docs/evidence/README.md#typo-and-short-search)
+- Console and network dumps with transfer KB: [1280](docs/evidence/network-1280.txt), [375](docs/evidence/network-375.txt)
+- Contrast table for every text colour on every background: [section](docs/evidence/README.md#contrast-wcag-21-aa-body-text-needs-451)
+- Tab order: [section](docs/evidence/README.md#tab-order-on-abuot-first-30-stops); reduced motion: [reduced-motion.png](docs/evidence/reduced-motion.png)
+- Computed styles of body, h1 and button on the 404 page and home: [section](docs/evidence/README.md#computed-styles)
+- Dial labels at 1280 px: [dial-1280.png](docs/evidence/dial-1280.png); favicon at 32/16 px: [favicon-32.png](docs/evidence/favicon-32.png)
+- Brand note (brand-check blocked until the brand lock exists): [docs/brand.md](docs/brand.md)

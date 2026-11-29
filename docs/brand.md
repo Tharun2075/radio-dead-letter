@@ -24,4 +24,4 @@ One dark "valve radio at night" palette. Every colour on the site comes from the
 
 Contrast: ink, muted and brass on bg pass WCAG AA for body text (axe-core reports 0 contrast violations, see `docs/reports/axe-404.txt`).
 
-Note: our in-house `brand-check` tool cannot run on this repo yet, because the brand lock file has not been created for it. The tokens above are the source of truth until then.
+Note: our in-house `brand-check` tool is still blocked on this repo: it stays blocked until the chair initialises the brand lock for it. The tokens above are the source of truth until then.

@@ -151,6 +151,46 @@ async function axe(page) {
   await ctx.close();
 }
 
+// 2c. Cycle 3: secret by click / Enter / ArrowLeft, OFF AIR stamp, labels never overlap, no sideways scroll at 375.
+{
+  const secretOpen = (page) => page.evaluate(() => !document.getElementById("rdl-secret").hidden);
+  const { ctx, page, errors } = await fresh({ reducedMotion: "reduce" });
+  await page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
+  await page.click("#rdl-hint");
+  ok("hint click opens the secret", await secretOpen(page), await page.textContent("#rdl-khz"), "secret open");
+  await ctx.close();
+  const k = await fresh({ reducedMotion: "reduce" });
+  await k.page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
+  await k.page.focus("#rdl-hint");
+  await k.page.keyboard.press("Enter");
+  ok("Enter on the hint opens the secret", await secretOpen(k.page), "Enter", "secret open");
+  await k.page.goto(BASE + "/shows/tonite", { waitUntil: "networkidle" });
+  await k.page.focus("#rdl-dial");
+  let presses = 0;
+  while (presses < 120 && !(await secretOpen(k.page))) { await k.page.keyboard.press("ArrowLeft"); presses++; }
+  ok("ArrowLeft past the lowest station reaches the secret", presses < 120, { presses }, "<120 presses");
+  await k.page.evaluate(() => { const d = document.getElementById("rdl-dial"); d.value = "50"; d.dispatchEvent(new Event("input", { bubbles: true })); });
+  const st = await k.page.evaluate(() => { const s = document.querySelector("#rdl-fragment .rdl-stamp"); return { shown: !!s && !s.hidden && s.getBoundingClientRect().width > 0, text: s && s.textContent, anim: s && getComputedStyle(s).animationName }; });
+  ok("OFF AIR stamp at the dead frequency (reduced motion: no slap)", st.shown && st.anim === "none", st, "visible, animation none");
+  await k.page.evaluate(() => { const d = document.getElementById("rdl-dial"); d.value = "70"; d.dispatchEvent(new Event("input", { bubbles: true })); });
+  ok("stamp hidden off the dead frequency", await k.page.evaluate(() => document.querySelector("#rdl-fragment .rdl-stamp").hidden), "pos 70", "hidden");
+  ok("0 console errors (cycle 3 checks)", errors.length === 0 && k.errors.length === 0, [...errors, ...k.errors].slice(0, 3), 0);
+  await k.ctx.close();
+  for (const w of [375, 390, 1280]) {
+    const v = await fresh({ viewport: { width: w, height: w < 500 ? 740 : 800 }, reducedMotion: "reduce" });
+    await v.page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
+    const r = await v.page.evaluate(() => {
+      const boxes = [...document.querySelectorAll(".rdl-station-name")].map((n) => n.getBoundingClientRect()).filter((b) => b.width > 0);
+      let overlaps = 0;
+      for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) { const a = boxes[i], b = boxes[j]; if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) overlaps++; }
+      return { labels: boxes.length, overlaps, scrollW: document.documentElement.scrollWidth, innerW: innerWidth };
+    });
+    ok(`${w}px: station labels never overlap`, r.overlaps === 0, r, "0 overlaps");
+    ok(`${w}px: no sideways scroll`, r.scrollW <= r.innerW, r, "scrollWidth <= innerWidth");
+    await v.ctx.close();
+  }
+}
+
 writeFileSync(OUT + "e2e.json", JSON.stringify({ base: BASE, at: new Date().toISOString(), results }, null, 2));
 const fails = results.filter((r) => !r.pass).length;
 console.log(`${fails ? "FAIL" : "PASS"} ${results.length - fails}/${results.length}`);

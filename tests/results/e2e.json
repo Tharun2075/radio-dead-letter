@@ -1,6 +1,6 @@
 {
-  "base": "https://radio-dead-letter.pages.dev",
-  "at": "2026-11-29T13:04:34.510Z",
+  "base": "http://127.0.0.1:8799",
+  "at": "2026-11-29T13:36:50.038Z",
   "results": [
     {
       "name": "404 status",
@@ -29,7 +29,7 @@
     {
       "name": "hint visible",
       "pass": true,
-      "value": "something still breathes below 400.0: turn the dial all the way left (← or Page Down)",
+      "value": "something still breathes below 400.0: turn the dial all the way left, or tap here",
       "target": "visible"
     },
     {
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 62437,
+      "value": 68736,
       "target": "<307200"
     },
     {
@@ -217,6 +217,114 @@
       "pass": true,
       "value": [],
       "target": 0
+    },
+    {
+      "name": "hint click opens the secret",
+      "pass": true,
+      "value": "398.2 kHz",
+      "target": "secret open"
+    },
+    {
+      "name": "Enter on the hint opens the secret",
+      "pass": true,
+      "value": "Enter",
+      "target": "secret open"
+    },
+    {
+      "name": "ArrowLeft past the lowest station reaches the secret",
+      "pass": true,
+      "value": {
+        "presses": 48
+      },
+      "target": "<120 presses"
+    },
+    {
+      "name": "OFF AIR stamp at the dead frequency (reduced motion: no slap)",
+      "pass": true,
+      "value": {
+        "shown": true,
+        "text": "OFF AIR · 404",
+        "anim": "none"
+      },
+      "target": "visible, animation none"
+    },
+    {
+      "name": "stamp hidden off the dead frequency",
+      "pass": true,
+      "value": "pos 70",
+      "target": "hidden"
+    },
+    {
+      "name": "0 console errors (cycle 3 checks)",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "375px: station labels never overlap",
+      "pass": true,
+      "value": {
+        "labels": 1,
+        "overlaps": 0,
+        "scrollW": 375,
+        "innerW": 375
+      },
+      "target": "0 overlaps"
+    },
+    {
+      "name": "375px: no sideways scroll",
+      "pass": true,
+      "value": {
+        "labels": 1,
+        "overlaps": 0,
+        "scrollW": 375,
+        "innerW": 375
+      },
+      "target": "scrollWidth <= innerWidth"
+    },
+    {
+      "name": "390px: station labels never overlap",
+      "pass": true,
+      "value": {
+        "labels": 1,
+        "overlaps": 0,
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "target": "0 overlaps"
+    },
+    {
+      "name": "390px: no sideways scroll",
+      "pass": true,
+      "value": {
+        "labels": 1,
+        "overlaps": 0,
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "target": "scrollWidth <= innerWidth"
+    },
+    {
+      "name": "1280px: station labels never overlap",
+      "pass": true,
+      "value": {
+        "labels": 7,
+        "overlaps": 0,
+        "scrollW": 1280,
+        "innerW": 1280
+      },
+      "target": "0 overlaps"
+    },
+    {
+      "name": "1280px: no sideways scroll",
+      "pass": true,
+      "value": {
+        "labels": 7,
+        "overlaps": 0,
+        "scrollW": 1280,
+        "innerW": 1280
+      },
+      "target": "scrollWidth <= innerWidth"
     }
   ]
 }
