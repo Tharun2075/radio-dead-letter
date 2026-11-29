@@ -1,13 +1,20 @@
 // app.js: 404 page boot. The plain HTML already works; this upgrades it.
 import { normalise, guess, deadFrequency, fragmentIndex, dialLayout } from "/js/guess.js";
+import { initChrome } from "/js/chrome.js";
 
 const $ = (id) => document.getElementById(id);
 const path = location.pathname + location.search;
 const norm = normalise(location.pathname);
 
 $("rdl-path").textContent = decodeSafe(location.pathname);
-upgradeBack();
+const noHistory = upgradeBack();
 if (!navigator.onLine) $("rdl-offline").hidden = false;
+let i18n = null;
+try { i18n = await initChrome(); } catch (e) { /* plain English page stays */ }
+if (i18n) {
+  translateDynamic();
+  document.addEventListener("rdl:lang", translateDynamic);
+}
 
 let sitemap = null;
 try {
@@ -23,9 +30,15 @@ if (sitemap) {
   const fragment = fragmentIndex(norm);
   // Optional layers (receiver, language, sound, guestbook). Any failure leaves the plain page intact.
   tryLoad("/js/receiver.js", (m) => m.initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fragment }));
-  tryLoad("/js/i18n.js", (m) => m.applyI18n(document));
-  tryLoad("/js/sound.js", (m) => m.initSound($("rdl-sound")));
   tryLoad("/js/guestbook.js", (m) => m.initGuestbook($("rdl-guestbook")));
+}
+
+// Strings that hold live parts (the typed path, the back fallback) are rebuilt here, not by data-i18n.
+function translateDynamic() {
+  const [before, after = ""] = i18n.t("explain", { path: "\u0000" }).split("\u0000");
+  $("rdl-explain").replaceChildren(before, $("rdl-path"), after);
+  $("rdl-offline").textContent = i18n.t("offline");
+  if (noHistory) $("rdl-back").textContent = i18n.t("back_nohistory");
 }
 
 function decodeSafe(s) {
@@ -40,7 +53,10 @@ function upgradeBack() {
     back.addEventListener("click", (e) => { e.preventDefault(); history.back(); });
   } else {
     back.textContent = "Back (no earlier page: home)";
+    back.removeAttribute("data-i18n");
+    return true;
   }
+  return false;
 }
 
 function renderGuesses(ranked, sm) {

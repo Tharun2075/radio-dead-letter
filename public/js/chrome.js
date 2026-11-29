@@ -1,0 +1,24 @@
+// chrome.js: top bar wiring shared by every page: language buttons, sound button, offline cache.
+export async function initChrome() {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+  const i18n = await import("/js/i18n.js");
+  const lang = document.getElementById("rdl-lang");
+  if (lang) {
+    lang.hidden = false;
+    lang.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-lang]");
+      if (b) i18n.setLang(b.dataset.lang);
+    });
+  }
+  i18n.applyI18n(document);
+  const btn = document.getElementById("rdl-sound");
+  if (btn) {
+    try {
+      const sound = await import("/js/sound.js");
+      sound.initSound(btn, { on: i18n.t("sound_on"), off: i18n.t("sound_off") });
+      btn.hidden = false;
+      document.addEventListener("rdl:lang", () => sound.setLabels(i18n.t("sound_on"), i18n.t("sound_off")));
+    } catch (e) { /* no sound layer: button stays hidden */ }
+  }
+  return i18n;
+}
