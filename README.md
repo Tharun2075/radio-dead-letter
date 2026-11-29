@@ -1,41 +1,83 @@
 # Radio Dead Letter, 404 kHz
 
-A 404 page that is a radio receiver. When you land on an address that does not
-exist, the page says so in plain words, then tunes a dial: the dead frequency of
-your broken address sits in the middle, and the pages you most likely meant are
-the nearest stations.
+Radio Dead Letter: a 404 page that is the receiver of a station that went silent.
+Built for the 404 Hackathon (haX.baby), world: Haunted / The Last Transmission.
 
-Built in 24 hours for the 404 Hackathon on haX.baby by team Dead Letter Office
-(Dr. Tharun Reddy Kandukuri).
+- Live: https://radio-dead-letter.pages.dev
+- Broken URL to try: https://radio-dead-letter.pages.dev/weather/mooon
 
-## Try it
+## How it helps when you are lost
 
-- Live: https://radio-dead-letter.pages.dev/any-wrong-address
-- Typos work: `/schedul`, `/archive/last-nite`, `/operater`, `/abuot`.
+- It says what happened in plain words and gives the 3 pages you most likely meant.
+- Home, Back and Search are always at the top. Back with no history takes you home.
+- The dial puts the closest pages nearest your dead frequency, so turning it a little finds the right one.
 
-## What works without JavaScript
+## How to run
 
-The 404 page is a real HTTP 404 with a plain-text layer: what happened, three
-suggested links, Home, Back, Search, and a list of every page.
+    npx wrangler pages dev public      # pages, Functions and the guestbook KV, locally
+    npx http-server public             # any static server also works; the guestbook then saves on your device only
 
-## Run locally
+Tests:
 
-    npx wrangler pages dev public
-    npm test                                  # guess unit tests (plain node)
-    bash tests/status.sh https://radio-dead-letter.pages.dev   # live 404/200 check
+    npm test                                               # guess unit tests (30 typo and old-route cases)
+    bash tests/status.sh https://radio-dead-letter.pages.dev   # 25 bad paths answer 404, 14 real paths answer 200
+    CDP_URL=http://127.0.0.1:<port> node tests/e2e.mjs https://radio-dead-letter.pages.dev   # browser checks + axe
 
-## How it is made
+## How it works
 
-Plain HTML, CSS and JavaScript modules, no build step, no dependencies, no
-analytics or trackers. Hosted on Cloudflare Pages, which serves `404.html` with a
-404 status for unknown paths.
+Cloudflare Pages serves `public/404.html` with a real HTTP 404 for every unknown path.
+`js/guess.js` matches your address against the site map (normalising, Levenshtein spelling distance,
+word overlap, aliases and old routes). The receiver lays those guesses out on the dial. A service worker
+keeps the 404 page and its files so it still works offline. The guestbook is a Pages Function over KV.
+Plain HTML, CSS and JavaScript modules: no framework, no build step, no analytics, no trackers.
 
-## AI disclosure
+## Side quests (all six)
 
-This project was built with help from AI coding assistants (Anthropic Claude),
-directed and reviewed by the team. All design decisions, copy and testing were
-checked by a human.
+1. Guestbook of the lost: "Messages left on this frequency", text and time only, deleted after 90 days.
+2. It knows the way back: the dial and the plain list of the 3 closest pages.
+3. Sound with a mute: radio static made with Web Audio, silent until you press Sound; the button stays visible.
+4. Works offline: the service worker serves the saved 404 page and says you are offline.
+5. Secret with a visible hint: "something still breathes below 400.0" — tune all the way down for the 13th fragment.
+6. Lost in three languages: English, हिंदी and తెలుగు on the 404 page.
 
-## Licence
+## Story
 
-Code: MIT (see LICENSE). Fonts: SIL Open Font License 1.1 (see public/fonts/OFL.txt).
+See [STORY.md](STORY.md).
+
+## Tests run
+
+Status script over 25 + 14 paths, 30-case guess set, axe-core (0 serious or critical issues on the 404 page
+and home), Lighthouse mobile, and Playwright checks for sound, languages, the secret, keyboard path,
+reduced motion, JavaScript off and offline. Results are in `tests/results/`. Tested by the team only.
+
+## AI tools used and what for
+
+- Claude Code by Anthropic: code, copy, tests, and review of the Hindi and Telugu translations.
+- Gemini web (Google): first drafts of the Hindi and Telugu strings and of the receiver pieces
+  (`public/js/receiver.js`, `public/receiver.css`, `public/js/sound.js`).
+
+The operator's lines are AI-assisted writing, edited by the team.
+
+## Accessibility
+
+Checked against WCAG 2.2 AA: everything works by keyboard (the dial is a native range input), labels and
+live regions for screen readers, reduced motion shows the final state at once, text contrast at least
+4.5:1, touch targets at least 44 px. The 404 page is translated into English, Hindi and Telugu; the
+other pages' body text is English only. Without JavaScript you still get the explanation, 3 guesses and
+Home, Back and Search.
+
+## Data note
+
+The guestbook keeps the note text and the time only: no names, no IP addresses, no cookies, no analytics.
+Notes are deleted automatically after 90 days. Your language, sound and fragment choices stay in your
+browser only. Written with India's Digital Personal Data Protection Act 2023 in mind.
+
+## Credits and licences
+
+- Code: MIT (see LICENSE).
+- Fonts: Oswald and Courier Prime, SIL Open Font License 1.1 (see `public/fonts/OFL.txt`).
+- Sounds: synthesised live with the Web Audio API. Drawings: our own SVG and CSS.
+- Test tools, used in development only: Playwright (Apache-2.0), axe-core (MPL-2.0), Lighthouse (Apache-2.0).
+- The station, its operator and its broadcasts are fictional.
+
+prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)
