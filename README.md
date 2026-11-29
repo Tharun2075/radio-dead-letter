@@ -25,7 +25,7 @@ Radio Dead Letter is a night station that went silent mid-sentence. Every missin
 
 ## How to run
 
-From a fresh clone, three commands (Node 18 or newer; verified on Node 26):
+From a fresh clone, three commands (Node 20 or newer; verified on Node 26):
 
     git clone https://github.com/Tharun2075/radio-dead-letter.git
     cd radio-dead-letter
@@ -33,7 +33,7 @@ From a fresh clone, three commands (Node 18 or newer; verified on Node 26):
 
 Any static server also works (`npx http-server public`); the guestbook then saves on your device only.
 
-Tests, from the same fresh clone. Needs: Node 18 or newer; verified on Node 26 (no Python), `npm install` (dev only: Playwright and axe-core),
+Tests, from the same fresh clone. Needs: Node 20 or newer; verified on Node 26 (no Python), `npm install` (dev only: Playwright and axe-core),
 and `npx playwright install chromium` once (the browser the e2e checks use).
 
     npm install

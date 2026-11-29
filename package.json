@@ -18,5 +18,8 @@
   "devDependencies": {
     "playwright": "^1.64.1",
     "axe-core": "^4.13.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
