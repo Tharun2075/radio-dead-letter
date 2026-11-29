@@ -87,8 +87,8 @@ for (const w of [375, 390, 1280]) {
   const ssr = await page.evaluate(() => ({ ssr: document.getElementById("rdl-guesses").dataset.ssr, first: document.querySelector("#rdl-guesses a").getAttribute("href"), path: document.getElementById("rdl-path").textContent }));
   ok("no-JS: 404 + server guesses", resp.status() === 404 && ssr.ssr === "1" && ssr.first === "/about/" && ssr.path === "/abuot", ssr, "404, data-ssr=1, /about/ first, typed path");
   const r2 = await page.goto(BASE + "/zzqxkv", { waitUntil: "domcontentloaded" });
-  const nw = await page.evaluate(() => ({ h2: document.getElementById("rdl-guesses-h").textContent, n: document.querySelectorAll("#rdl-guesses li").length, labels: document.querySelector("#rdl-guesses").textContent.includes("(") }));
-  ok("no-JS: no close match says main pages, not guesses", r2.status() === 404 && /No close match/.test(nw.h2) && /not guesses/.test(nw.h2) && nw.n >= 6 && !nw.labels, nw, "404, honest h2, all pages, no labels");
+  const nw = await page.evaluate(() => ({ h2: document.getElementById("rdl-guesses-h").textContent, n: document.querySelectorAll("#rdl-guesses li").length, first: document.querySelector("#rdl-guesses a").getAttribute("href"), last: [...document.querySelectorAll("#rdl-guesses a")].pop().getAttribute("href") }));
+  ok("no-JS: no close match: honest h2, pre-filled search first, Home last", r2.status() === 404 && /No close match/.test(nw.h2) && /not guesses/.test(nw.h2) && nw.n >= 6 && nw.first === "/search/?q=zzqxkv" && nw.last === "/", nw, "404, honest h2, /search/?q=zzqxkv first, / last");
   await ctx.close();
 }
 
@@ -171,8 +171,8 @@ for (const w of [375, 390, 1280]) {
   const live = await page.$$eval("#rdl-q-live a", (a) => a.map((x) => x.textContent));
   ok("live filter while typing (404 header box)", live.length >= 1, live, ">=1 match");
   await page.goto(BASE + "/zzqxkv", { waitUntil: "networkidle" });
-  const weak = await page.evaluate(() => ({ h2: document.querySelector("#rdl-guesses").previousElementSibling.textContent, n: document.querySelectorAll("#rdl-guesses li").length, labels: [...document.querySelectorAll("#rdl-guesses .rdl-why")].map((s) => s.textContent).join("") }));
-  ok("no close match: honest heading + every page", /No close match/.test(weak.h2) && /not guesses/.test(weak.h2) && weak.n >= 6 && !weak.labels, weak, "heading + all pages, no labels");
+  const weak = await page.evaluate(() => ({ h2: document.querySelector("#rdl-guesses").previousElementSibling.textContent, n: document.querySelectorAll("#rdl-guesses li").length, first: document.querySelector("#rdl-guesses a").getAttribute("href"), last: [...document.querySelectorAll("#rdl-guesses a")].pop().getAttribute("href"), reasons: /similar|close spelling|matching words|distant guess/i.test(document.querySelector("#rdl-guesses").textContent) }));
+  ok("no close match: honest heading, search first, Home last, no guess reasons", /No close match/.test(weak.h2) && /not guesses/.test(weak.h2) && weak.n >= 6 && weak.first === "/search/?q=zzqxkv" && weak.last === "/" && !weak.reasons, weak, "heading, /search/?q=zzqxkv first, / last");
   ok("0 console errors (cycle 2 checks)", errors.length === 0, errors.slice(0, 3), 0);
   await ctx.close();
 }

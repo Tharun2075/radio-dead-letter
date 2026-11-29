@@ -178,3 +178,33 @@ export function dialLayout(ranked, all) {
   }
   return out;
 }
+
+// When nothing is close, help in this order: search the band for the typed words (pre-filled),
+// then the newest archive pages, then the other main pages, and Home last.
+const FILLER = new Set([...STOP, "is", "are", "was", "were", "be", "in", "on", "at", "for", "with", "my", "your", "it", "this", "that", "or", "by"]);
+
+export function searchWords(raw) {
+  return normalise(raw).split(/[\/-]/)
+    .filter((w) => w && !FILLER.has(w) && !/^\d+$/.test(w) && w.length <= 30)
+    .filter((w, i, all) => all.indexOf(w) === i)
+    .slice(0, 5)
+    .join(" ");
+}
+
+export function noMatchHelp(raw, sitemap) {
+  const pages = (sitemap && sitemap.pages) || [];
+  const words = searchWords(raw);
+  const out = [];
+  if (words) out.push({ kind: "scan", href: "/search/?q=" + encodeURIComponent(words).replace(/%20/g, "+"), words });
+  const home = pages.find((p) => p.path === "/");
+  const searchPage = pages.find((p) => p.id === "search");
+  const newest = pages.filter((p) => p.path.startsWith("/archive/"))
+    .sort((a, b) => (b.order || 0) - (a.order || 0)).slice(0, 2);
+  for (const p of newest) out.push({ kind: "newest", id: p.id, href: p.path });
+  for (const p of [...pages].sort((a, b) => (a.order || 0) - (b.order || 0))) {
+    if (p === home || newest.includes(p) || (words && p === searchPage)) continue;
+    out.push({ kind: "page", id: p.id, href: p.path });
+  }
+  if (home) out.push({ kind: "home", id: home.id, href: home.path });
+  return out;
+}
