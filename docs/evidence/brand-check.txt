@@ -1,23 +1,6 @@
-# brand-check output, 2026-11-29T18:51Z
+# brand-check output, 2026-11-29T19:38Z
 # lock: BRAND.lock (radio-dead-letter v1, approved), byte-identical copy of the master lock
 # excluded: node_modules (third-party packages), docs/evidence/lighthouse (Google Lighthouse's own generated report HTML, not our design)
 $ brand-check . --exclude node_modules --exclude docs/evidence/lighthouse
-brand-check: PASS radio-dead-letter v1 (43 files, 44 colour literals, 0.14s)
-exit=0
-
-$ brand-check . --file public/404.html
-brand-check: PASS radio-dead-letter v1 (1 files, 0 colour literals, 0.0s)
-exit=0
-
-$ brand-kit verify radio-dead-letter
-brand-kit verify: OK (1 locks)
-exit=0
-
-$ brand-check . --file public/style.css
-brand-check: PASS radio-dead-letter v1 (1 files, 11 colour literals, 0.01s)
-exit=0
-
-$ brand-check . --file public/receiver.css
-brand-check: PASS radio-dead-letter v1 (1 files, 0 colour literals, 0.01s)
-exit=0
-
+brand-check: PASS radio-dead-letter v1 (46 files, 44 colour literals, 0.14s)
+exit 0

@@ -15,10 +15,10 @@ export function initStrip(strip, deadKhz, path) {
   const mark = strip.querySelector(".rdl-strip-mark");
   const post = strip.querySelector("#rdl-postmark-line");
   deadKhz = rdlFreq(location.pathname);
-  // The strip shows whatever the receiver dial reads (rdl:tune), so the two numbers always match.
+  // On load the strip shows this address's dead frequency, like the heading; it follows the needle only once the listener turns the dial.
   const show = (k) => { if (khz) khz.textContent = `${k} kHz`; if (mark) mark.textContent = k; };
-  show(window.RDL.tunedKhz || deadKhz);
-  document.addEventListener("rdl:tune", (e) => show(e.detail.khz));
+  show(deadKhz);
+  document.addEventListener("rdl:tune", (e) => { if (!e.detail.silent) show(e.detail.khz); });
   if (post) post.textContent = `${path.length > 28 ? path.slice(0, 27) + "…" : path} · no such address`;
   strip.setAttribute("aria-label", `Returned to sender: ${path}. Dead air at ${deadKhz} kHz.`);
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;

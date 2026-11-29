@@ -642,7 +642,8 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
         pos,
         khz: khzStr,
         id: newLockedId,
-        locked: Boolean(lockedSt)
+        locked: Boolean(lockedSt),
+        silent
       }
     }));
 
@@ -678,30 +679,6 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
       isTyping = false;
       renderFragmentStatic();
     }
-  }
-
-  function glideTo(targetPos, durationMs = 400) {
-    const startPos = currentPos;
-    const delta = targetPos - startPos;
-    if (delta === 0 || reducedMotion()) {
-      setDialPosition(targetPos);
-      return;
-    }
-    const startTime = performance.now();
-    function step(now) {
-      const elapsed = now - startTime;
-      const tNorm = clamp(elapsed / durationMs, 0, 1);
-      const eased = 1 - Math.pow(1 - tNorm, 3);
-      const nextPos = Math.round(startPos + delta * eased);
-      setDialPosition(nextPos);
-      if (tNorm < 1) {
-        glideRaf = window.requestAnimationFrame(step);
-      } else {
-        glideRaf = null;
-        setDialPosition(targetPos);
-      }
-    }
-    glideRaf = window.requestAnimationFrame(step);
   }
 
   // Wire controls
@@ -808,7 +785,8 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
   renderForward();
   renderVisits();
 
-  const targetInitialPos = rank0 ? rank0.pos : 50;
+  // On load the needle rests on this address's own dead frequency (pos 50); the best guess waits for the listener's first turn.
+  const targetInitialPos = 50;
 
   if (reducedMotion()) {
     renderFragmentStatic();
@@ -844,7 +822,6 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
       }
       isTyping = false;
       renderFragmentStatic();
-      glideTo(targetInitialPos, 400);
     }, 1200);
   }
 }

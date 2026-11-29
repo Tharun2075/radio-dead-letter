@@ -1,6 +1,6 @@
 {
-  "base": "https://radio-dead-letter.pages.dev",
-  "at": "2026-11-29T19:33:41.035Z",
+  "base": "https://c15-preview.radio-dead-letter.pages.dev",
+  "at": "2026-11-29T19:41:22.043Z",
   "results": [
     {
       "name": "404 status",
@@ -35,7 +35,7 @@
     {
       "name": "guestbook notes shown",
       "pass": true,
-      "value": 3,
+      "value": 4,
       "target": ">=3"
     },
     {
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 86194,
+      "value": 85662,
       "target": "<307200"
     },
     {
@@ -652,7 +652,7 @@
       "name": "ArrowLeft past the lowest station reaches the secret",
       "pass": true,
       "value": {
-        "presses": 48
+        "presses": 38
       },
       "target": "<120 presses"
     },
