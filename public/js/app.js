@@ -25,6 +25,8 @@ try {
 if (sitemap) {
   const ranked = guess(path, sitemap);
   renderGuesses(ranked, sitemap);
+  tryLoad("/js/search.js", (m) => m.initLive($("rdl-q"), $("rdl-q-live"), sitemap));
+  tryLoad("/js/strip.js", (m) => m.initStrip($("rdl-strip"), deadFrequency(norm), decodeSafe(location.pathname)));
   const layout = dialLayout(ranked, sitemap.pages);
   const deadKhz = deadFrequency(norm);
   const fragment = fragmentIndex(norm);
@@ -61,6 +63,13 @@ function upgradeBack() {
 
 function renderGuesses(ranked, sm) {
   const list = $("rdl-guesses");
+  if (ranked.weak) {
+    // Nothing is close: say so plainly and offer every page, with no fake "close spelling" label.
+    const h2 = list.previousElementSibling;
+    h2.dataset.i18n = "guesses_none";
+    h2.textContent = i18n ? i18n.t("guesses_none") : "No close match. Every page on this station:";
+    ranked = sm.pages.map((p) => ({ id: p.id, reason: "" }));
+  }
   const why = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "matching words" };
   list.replaceChildren(...ranked.map((r) => {
     const page = sm.pages.find((p) => p.id === r.id);
@@ -70,7 +79,7 @@ function renderGuesses(ranked, sm) {
     a.textContent = page.title;
     const s = document.createElement("span");
     s.className = "rdl-why";
-    s.textContent = `(${why[r.reason] || r.reason})`;
+    s.textContent = r.reason ? `(${why[r.reason] || r.reason})` : "";
     li.append(a, s);
     return li;
   }));
