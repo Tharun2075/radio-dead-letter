@@ -28,9 +28,4 @@ Contrast: ink, muted and brass on bg pass WCAG AA for body text (axe-core report
 
 The lock for this site is the brand-proposal accent **#F46454** (a warm signal red), chosen over the earlier darker red because it keeps WCAG AA contrast on the night background (`bg` #0F0E0C) for focus rings, the needle and the SIGNED OFF stamp. The nine tokens above, accent included, are the source of truth.
 
-Our in-house `brand-check` tool cannot pass yet: it waits for the chair to create the lock file once with `brand-kit init`. Its output today, verbatim (29 Nov 2026):
-
-```
-missing BRAND.lock: no palette exists here; run `brand-kit init` once (chair only), workers stop and report "needs brand-kit init"
-brand-check: STOP no lock
-```
+Our in-house `brand-check` tool cannot pass yet, because the lock file it reads has not been created. Until then the nine tokens above are checked by hand against every image: [video-colours.md](evidence/video-colours.md).

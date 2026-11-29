@@ -64,11 +64,11 @@ Saved output from the live site, 29 Nov 2026:
 - [docs/reports/axe-404.txt](docs/reports/axe-404.txt): axe-core 4.13 on a 404 path, 0 violations at 390 px and 1280 px.
 - [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt): Lighthouse category scores for home and a 404 path,
   mobile and desktop ([404 mobile detail](docs/reports/lighthouse-404-mobile.txt); SEO points are lost on purpose: the 404 page is noindex and answers 404).
-  Latest local run on `404.html`: mobile performance 99, accessibility 100. Locally the file is served with status 200,
-  because Lighthouse refuses to audit a document that answers 404.
-- [docs/evidence/C4.md](docs/evidence/C4.md): cycle 4 proof: every button's computed style, network dumps for three broken
+  Live 404 run (Lighthouse 13.5, `/weather/mooon`, status 404): performance 100 on load; accessibility, best practices
+  and SEO 100 on the page after load ([report](docs/evidence/lh-live-404.html), [json](docs/evidence/lh-live-404.json)).
+- [docs/evidence/C4.md](docs/evidence/C4.md): tables: every button's computed style, network dumps for three broken
   paths, the visit 1-3 story chain, the signed-off 13th fragment, reduced motion and the 375 px fold.
-- [JUDGE-PACK.md](JUDGE-PACK.md#evidence-cycle-7): cycle 7 proof from the live site: three visits, console and network,
+- [JUDGE-PACK.md](JUDGE-PACK.md#evidence): one evidence table from the live site: three visits, console and network,
   Slow 4G weight, a real guestbook post and an offline reload.
 - [docs/evidence/console-script-errors.png](docs/evidence/console-script-errors.png) ([.json](docs/evidence/console-script-errors.json)): the only red line in the console on a 404 load is the browser's own network log of the 404 status we send on purpose; filtered to script errors, the count is 0 (made with Playwright by `tests/console-proof.mjs`).
 - Home page header and site menu at 1280 and 390 px, English and Hindi: [1280 en](docs/evidence/home-1280-en.png), [1280 hi](docs/evidence/home-1280-hi.png), [390 en](docs/evidence/home-390-en.png), [390 hi](docs/evidence/home-390-hi.png).

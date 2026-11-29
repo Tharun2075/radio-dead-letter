@@ -61,8 +61,8 @@ cache-control: no-store
 | The secret 13th fragment | On any broken URL press Home on the dial (or click the red note "Below 400.0 ..."). The station signs off. | [secret-click.png](docs/evidence/secret-click.png) |
 | The story chain | Open three different broken URLs in one browser. The heading counts "night 2", "night 3" of the silence. | [visits-1-3.png](docs/evidence/visits-1-3.png) |
 | The typed-word echo | Open /abuot. Nila says "Someone is asking for 'abuot'". | [dial-1280.png](docs/evidence/dial-1280.png) |
-| The desk lamp | Turn the dial slowly toward a station mark. The small lamp at the top left of the receiver warms near it and is full when a broadcast comes in. | [dial-1280.png](docs/evidence/dial-1280.png) (lamp unlit, away from a station) |
-| Leave a letter, read intercepted letters | Write a note in the guestbook, then open another broken URL. From the second visit, Nila forwards notes from earlier listeners. | [guestbook-post.png](docs/evidence/guestbook-post.png) (the post; no screenshot of a forwarded letter yet) |
+| The desk lamp | Turn the dial slowly toward a station mark. The small lamp at the top left of the receiver warms near it and is full when a broadcast comes in. | [needle-far.png](docs/evidence/needle-far.png) (away from any station: lamp off, full static) and [needle-near.png](docs/evidence/needle-near.png) (on "Night schedule": lamp lit, glow around the needle) |
+| Leave a letter, read intercepted letters | Write a note in the guestbook, then open another broken URL. From the second visit, Nila forwards notes from earlier listeners. | [guestbook-post.png](docs/evidence/guestbook-post.png) (the post) and [forwarded-letter.png](docs/evidence/forwarded-letter.png) (second visit: "Intercepted at 404 kHz. Nila forwards a letter an earlier listener left here:") |
 | Works offline | Load a broken URL, go offline, reload. The receiver still answers. | [offline-reload.png](docs/evidence/offline-reload.png) |
 
 ## Test results (live site, 29 Nov 2026)
@@ -70,13 +70,13 @@ cache-control: no-store
 | Test | Result | Target | Saved output |
 |---|---|---|---|
 | Status script | 39/39 (25 nonsense paths 404, 14 real 200) | all pass | [tests/results/status.txt](tests/results/status.txt) |
-| Browser checks (Playwright, 375/390/1280 + no-JS) | 46/46 (cycle 6) | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
+| Browser checks (Playwright, 375/390/1280 + no-JS) | 46/46 | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
 | axe-core 4.13 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
-| Lighthouse mobile, `404.html` (latest, local) | Perf 99, A11y 100 | Perf >= 90, A11y >= 95 | served with status 200 locally, because Lighthouse refuses to audit a 404 document; earlier live run: [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt) |
+| Lighthouse 13.5 on the live 404 (`/weather/mooon`, status 404) | Load: Perf 100. Page after load: A11y 100, Best Practices 100, SEO 100 | Perf >= 90, A11y >= 95 | [lh-live-404.html](docs/evidence/lh-live-404.html) / [.json](docs/evidence/lh-live-404.json); the network table in the report lists `/weather/mooon` with `"statusCode":404` |
 | Lighthouse, home and 404, mobile and desktop | Perf 99-100, A11y 100 on all four | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt) |
 | Guess unit tests | 34 cases: 30 typo and old-route cases 30/30 top-1, 30/30 top-3; 4 case and trailing-slash typos (/Archive/, /About/, /SCHEDULE, /operators//) 4/4 top-1, table in [docs/evidence/README.md](docs/evidence/README.md) | gate >= 27/30 top-1, new cases all top-1 | `npm test` (local server, no network); `npm run test:live` for the live site |
 
-SEO 54 and Best Practices 96 are by design: the 404 page is noindex, answers 404, and Chrome logs that 404 status.
+The one red line in the console is Chrome's own report that the page answered with status 404, which is the real 404 this page is meant to give. It is not a script error: there are 0 script errors ([console-script-errors.json](docs/evidence/console-script-errors.json)), and Lighthouse lists that single line with source "network" ([lh-live-404.json](docs/evidence/lh-live-404.json), audit errors-in-console). The same line is why the load step shows Best Practices 95.
 LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile (earlier live run).
 
 ## Screenshots
@@ -92,7 +92,7 @@ One browser profile on the live site opens `/abuot`, then `/weather/mooon`, then
 
 ![Visits 1, 2 and 3 to three broken URLs side by side](docs/evidence/visits-1-3.png)
 
-Made by [tests/tools/c7-evidence.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/tools/c7-evidence.mjs) (see Evidence (cycle 7) below).
+Made by [tests/tools/c7-evidence.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/tools/c7-evidence.mjs) (see Evidence below).
 
 ## Key source files
 
@@ -125,43 +125,30 @@ We built it with plain HTML, CSS and JavaScript on Cloudflare Pages: a real HTTP
 
 Built for the 404 Hackathon (haX.baby); chosen world: Haunted / The Last Transmission.
 
-## Evidence (cycle 3)
+## Evidence
 
-All collected by `tests/evidence.mjs`; index with tables: [docs/evidence/README.md](docs/evidence/README.md)
+Everything below was collected from real browser data. Scripts: [tests/evidence.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/evidence.mjs), [tests/evidence-c4.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/evidence-c4.mjs), [tests/tools/c7-evidence.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/tools/c7-evidence.mjs) (live site, Chrome DevTools Protocol: `CDP_URL=http://127.0.0.1:<port> node tests/tools/c7-evidence.mjs https://radio-dead-letter.pages.dev docs/evidence`), [tests/console-proof.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/console-proof.mjs) and [tests/tools/lh-live-404.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/tools/lh-live-404.mjs). Index with tables: [docs/evidence/README.md](docs/evidence/README.md); more tables: [docs/evidence/C4.md](docs/evidence/C4.md).
 
-- 3 broken URLs with screenshots at 1280 and 375 px, plus what changed between visits 1-3: [table](docs/evidence/README.md#three-broken-urls)
-- 375 px e2e run with no sideways scroll and no label overlap at 375/390/1280: [tests/results/e2e.json](tests/results/e2e.json)
-- Typo top suggestion (`/abuot` -> About) and a 3-letter search ("abo"): [section](docs/evidence/README.md#typo-and-short-search)
-- Console and network dumps with transfer KB: [1280](docs/evidence/network-1280.txt), [375](docs/evidence/network-375.txt)
-- Contrast table for every text colour on every background: [section](docs/evidence/README.md#contrast-wcag-21-aa-body-text-needs-451)
-- Tab order: [section](docs/evidence/README.md#tab-order-on-abuot-first-30-stops); reduced motion: [reduced-motion.png](docs/evidence/reduced-motion.png)
-- Computed styles of body, h1 and button on the 404 page and home: [section](docs/evidence/README.md#computed-styles)
-- Dial labels at 1280 px: [dial-1280.png](docs/evidence/dial-1280.png); favicon at 32/16 px: [favicon-32.png](docs/evidence/favicon-32.png)
-- Brand note (brand-check blocked until the brand lock exists): [docs/brand.md](docs/brand.md)
-
-## Evidence (cycle 4)
-
-All collected by `tests/evidence-c4.mjs`; one page with every table: [docs/evidence/C4.md](docs/evidence/C4.md)
-
-- Every button's computed style on 8 pages (65 buttons, one shared rule): [buttons-computed.tsv](docs/evidence/buttons-computed.tsv)
-- /abuot, /weather/mooon, /zz-nonsense-qq: network dumps with the 404 document first, the plain-words sentence, visits 1-3 story chain: [C4.md](docs/evidence/C4.md)
-- The 13th fragment opened by click and by Enter, the "SIGNED OFF" stamp and the operator's last words: [C4.md](docs/evidence/C4.md)
-- Reduced motion for the needle and the stamp: [C4.md](docs/evidence/C4.md); 375 px fold with Home, Back and Search: [fold-375.png](docs/evidence/fold-375.png)
-- Four panels (404 page, home, a captioned video frame, README): [four-panel.png](docs/evidence/four-panel.png); video colours against the lock tokens: [C4.md](docs/evidence/C4.md)
-- Console: 0 unexpected errors; the one expected line is the document's own 404 status: [docs/evidence/README.md](docs/evidence/README.md)
-- Brand note (accent now #F46454; brand-check still blocked until the brand lock exists): [docs/brand.md](docs/brand.md)
-
-## Evidence (cycle 7)
-
-Made on 29 Nov 2026 against the live site by [tests/tools/c7-evidence.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/tools/c7-evidence.mjs), from real Chrome DevTools Protocol data in a headless Chrome. To make it again: `CDP_URL=http://127.0.0.1:<port> node tests/tools/c7-evidence.mjs https://radio-dead-letter.pages.dev docs/evidence`.
-
-- [visits-1-3.png](docs/evidence/visits-1-3.png): one browser profile, three broken URLs, all HTTP 404; the heading moves to night 2 and night 3.
-- [console-network-1280.png](docs/evidence/console-network-1280.png) / [.json](docs/evidence/console-network-1280.json): cold cache at 1280 px, 17 requests, 78.8 KB transferred, first paint about 340 ms; the console shows only the expected 404 line for the page itself.
-- [console-network-375.png](docs/evidence/console-network-375.png) / [.json](docs/evidence/console-network-375.json): the same at 375 px.
-- [console-script-errors.png](docs/evidence/console-script-errors.png) / [.json](docs/evidence/console-script-errors.json) (cycle 8, Playwright, `tests/console-proof.mjs`): the console of a 404 load filtered to script errors shows 0; the one hidden line is the browser's network log of the intended 404 status.
-- [weight-slow4g.json](docs/evidence/weight-slow4g.json): DevTools Slow 4G (562.5 ms latency, 1474.56 kbps down, 675 kbps up), 375 px, 3 runs: 62.8-62.9 KB, first paint 1.42-1.43 s, load 2.06 s.
-- [guestbook-post.png](docs/evidence/guestbook-post.png) / [.json](docs/evidence/guestbook-post.json): a note posted through the real form; the API answered 201 and the note "Heard you loud and clear on 404 kHz." was listed after posting.
-- [offline-reload.png](docs/evidence/offline-reload.png) / [.json](docs/evidence/offline-reload.json): offline reload; the service worker serves the 404 page, the offline note shows and the dial is there.
-- Colours of every image linked in README and this pack, checked against the brand tokens: [video-colours.md](docs/evidence/video-colours.md#readme-and-judge-pack-images)
+| What | Result | File |
+|---|---|---|
+| Lighthouse on the live 404 | `/weather/mooon` answers status 404; Perf 100 on load; A11y, Best Practices and SEO 100 on the page after load | [lh-live-404.html](docs/evidence/lh-live-404.html), [.json](docs/evidence/lh-live-404.json) |
+| Console | 0 script errors; the one red line is Chrome's own report of the real 404 status | [console-script-errors.png](docs/evidence/console-script-errors.png), [.json](docs/evidence/console-script-errors.json) |
+| Three broken URLs, one browser | all HTTP 404; the heading moves to night 2 and night 3 | [visits-1-3.png](docs/evidence/visits-1-3.png), [table](docs/evidence/README.md#three-broken-urls) |
+| Network, cold cache, 1280 px | 17 requests, 78.8 KB, first paint about 340 ms | [console-network-1280.png](docs/evidence/console-network-1280.png), [.json](docs/evidence/console-network-1280.json) |
+| Network, cold cache, 375 px | same page at phone width | [console-network-375.png](docs/evidence/console-network-375.png), [.json](docs/evidence/console-network-375.json) |
+| Slow 4G (562.5 ms, 1474.56 kbps down), 375 px, 3 runs | 62.8-62.9 KB, first paint 1.42-1.43 s, load 2.06 s | [weight-slow4g.json](docs/evidence/weight-slow4g.json) |
+| 404 document first in every load | network dumps for /abuot, /weather/mooon, /zz-nonsense-qq | [network-abuot.txt](docs/evidence/network-abuot.txt), [network-weather-mooon.txt](docs/evidence/network-weather-mooon.txt), [network-zz-nonsense-qq.txt](docs/evidence/network-zz-nonsense-qq.txt) |
+| Leave a letter | posted through the real form, API answered 201, note listed | [guestbook-post.png](docs/evidence/guestbook-post.png), [.json](docs/evidence/guestbook-post.json) |
+| Forwarded letter | second visit: Nila forwards the earlier listener's note | [forwarded-letter.png](docs/evidence/forwarded-letter.png) |
+| Needle and lamp | far from a station: lamp off, full static; on a station: lamp lit | [needle-far.png](docs/evidence/needle-far.png), [needle-near.png](docs/evidence/needle-near.png) |
+| Works offline | the service worker serves the 404 page, the offline note shows, the dial is there | [offline-reload.png](docs/evidence/offline-reload.png), [.json](docs/evidence/offline-reload.json) |
+| Typo and short search | `/abuot` -> About; a 3-letter search ("abo") | [section](docs/evidence/README.md#typo-and-short-search), [search-abo.png](docs/evidence/search-abo.png) |
+| Layout | no sideways scroll, no label overlap at 375/390/1280; 375 px fold with Home, Back and Search | [tests/results/e2e.json](tests/results/e2e.json), [fold-375.png](docs/evidence/fold-375.png), [dial-1280.png](docs/evidence/dial-1280.png) |
+| Contrast | every text colour on every background | [section](docs/evidence/README.md#contrast-wcag-21-aa-body-text-needs-451) |
+| Keyboard and motion | tab order on /abuot; reduced motion for the needle and the stamp | [tab order](docs/evidence/README.md#tab-order-on-abuot-first-30-stops), [reduced-motion.png](docs/evidence/reduced-motion.png), [C4.md](docs/evidence/C4.md) |
+| Buttons | 65 buttons on 8 pages share one computed style | [buttons-computed.tsv](docs/evidence/buttons-computed.tsv) |
+| The 13th fragment | opened by click and by Enter; "SIGNED OFF" stamp and the operator's last words | [C4.md](docs/evidence/C4.md) |
+| Colours | every image linked here and in README checked against the brand tokens | [video-colours.md](docs/evidence/video-colours.md#readme-and-judge-pack-images), [four-panel.png](docs/evidence/four-panel.png), [docs/brand.md](docs/brand.md) |
+| Computed styles, favicon | body, h1 and button on the 404 page and home; favicon at 32/16 px | [section](docs/evidence/README.md#computed-styles), [favicon-32.png](docs/evidence/favicon-32.png) |
 
 Total transfer: 78.8 KB on a cold cache. On Slow 4G the page loads in 2.06 s.
