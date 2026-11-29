@@ -6,9 +6,10 @@
   "description": "A 404 page that is a radio receiver tuned to a dead frequency. 404 Hackathon haX.baby.",
   "license": "MIT",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node tests/run-local.mjs",
+    "test:live": "bash tests/status.sh https://radio-dead-letter.pages.dev && node tests/e2e.mjs https://radio-dead-letter.pages.dev",
     "status": "bash tests/status.sh",
-    "serve": "python3 tests/serve404.py 8417",
+    "serve": "node tests/serve.mjs 8417",
     "test:status": "bash tests/status.sh ${BASE:-https://radio-dead-letter.pages.dev}",
     "test:guess": "node --test tests/guess.test.mjs",
     "test:e2e": "node tests/e2e.mjs ${BASE:-https://radio-dead-letter.pages.dev}",

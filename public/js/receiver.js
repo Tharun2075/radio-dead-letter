@@ -143,7 +143,11 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   const recDot = el('span', { className: 'rdl-rec-dot' });
   const recText = el('span', { className: 'rdl-rec-text' }, t('rec'));
   recLamp.append(recDot, recText);
-  headerRow.append(titleEl, recLamp);
+  // Desk lamp: warms as the needle nears a station, full when a broadcast is recovered, dark once signed off.
+  const deskLamp = el('span', { className: 'rdl-lamp', 'aria-hidden': 'true' });
+  deskLamp.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path class="rdl-lamp-arm" d="M5 22h10M10 22l-2-8 7-6" fill="none" stroke-width="1.6" stroke-linecap="round"/><path class="rdl-lamp-shade" d="M13 4l8 4-4 4z"/><circle class="rdl-lamp-bulb" cx="17.5" cy="12" r="2"/></svg>';
+  const fragCount = el('span', { id: 'rdl-frag-count', className: 'rdl-frag-count' });
+  headerRow.append(titleEl, fragCount, deskLamp, recLamp);
 
   // Tuning scale assembly
   const dialWrap = el('div', { className: 'rdl-dial-wrap' });
@@ -155,6 +159,12 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   const hintSpan = el('button', { type: 'button', id: 'rdl-hint', className: 'rdl-hint' }, t('hint'));
 
   scale.append(staticOverlay, wornPatch, wornLabel);
+  // One worn scratch on the scale per collected fragment; it stays across visits.
+  fragList.forEach((n) => {
+    const mark = el('span', { className: 'rdl-frag-mark' });
+    mark.style.left = `${4 + n * 8.4}%`;
+    scale.appendChild(mark);
+  });
 
   // Frequency ticks every 0.5 kHz, numbered every 1.0 kHz from deadKhz - 5 to deadKhz + 5
   for (let p = 0; p <= 100; p += 5) {
@@ -369,8 +379,17 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     h1.textContent = t(key, { n: visitCount });
   }
 
+  function renderLamp(pos, lockedSt) {
+    const dark = secretOpened || heardCount >= 12 || visitCount >= 13 || secretKept;
+    const lit = !dark && (Boolean(lockedSt) || pos === 50);
+    deskLamp.classList.toggle('is-dark', dark);
+    deskLamp.classList.toggle('is-lit', lit);
+    deskLamp.classList.toggle('is-near', !dark && !lit && nearestStationDistance(pos) <= 6);
+  }
+
   function renderVisits() {
     renderStory();
+    fragCount.textContent = t('frag_count', { n: heardCount });
     visitsP.textContent = '';
     if (visitCount < 2) {
       visitsP.hidden = true;
@@ -468,6 +487,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     secretSec.append(signedStamp, h2, bq);
     hintSpan.classList.add('is-heard');
     secretSec.hidden = false;
+    renderLamp(currentPos, null);
 
     writeStorage('rdl.secret', '1', true);
     document.dispatchEvent(new CustomEvent('rdl:secret', { detail: {} }));
@@ -517,6 +537,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
 
     updateValueText(pos, khzStr, lockedSt);
     renderStationOutput(lockedSt);
+    renderLamp(pos, lockedSt);
     fragStamp.hidden = pos !== 50;
 
     const newLockedId = lockedSt ? lockedSt.id : null;

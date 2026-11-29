@@ -10,7 +10,7 @@ const BASE = (process.argv[2] || "https://radio-dead-letter.pages.dev").replace(
 const OUT = new URL("./results/", import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
 
-const browser = process.env.CDP_URL ? await pw.chromium.connectOverCDP(process.env.CDP_URL) : await pw.chromium.launch();
+const browser = process.env.CDP_URL ? await pw.chromium.connectOverCDP(process.env.CDP_URL) : await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const results = [];
 const ok = (name, pass, value, target) => { results.push({ name, pass: !!pass, value, target }); console.log(`${pass ? "PASS" : "FAIL"} ${name}: ${JSON.stringify(value)} (target ${target})`); };
 
@@ -86,6 +86,9 @@ for (const w of [375, 390, 1280]) {
   const resp = await page.goto(BASE + "/abuot", { waitUntil: "domcontentloaded" });
   const ssr = await page.evaluate(() => ({ ssr: document.getElementById("rdl-guesses").dataset.ssr, first: document.querySelector("#rdl-guesses a").getAttribute("href"), path: document.getElementById("rdl-path").textContent }));
   ok("no-JS: 404 + server guesses", resp.status() === 404 && ssr.ssr === "1" && ssr.first === "/about/" && ssr.path === "/abuot", ssr, "404, data-ssr=1, /about/ first, typed path");
+  const r2 = await page.goto(BASE + "/zzqxkv", { waitUntil: "domcontentloaded" });
+  const nw = await page.evaluate(() => ({ h2: document.getElementById("rdl-guesses-h").textContent, n: document.querySelectorAll("#rdl-guesses li").length, labels: document.querySelector("#rdl-guesses").textContent.includes("(") }));
+  ok("no-JS: no close match says main pages, not guesses", r2.status() === 404 && /No close match/.test(nw.h2) && /not guesses/.test(nw.h2) && nw.n >= 6 && !nw.labels, nw, "404, honest h2, all pages, no labels");
   await ctx.close();
 }
 
@@ -169,7 +172,7 @@ for (const w of [375, 390, 1280]) {
   ok("live filter while typing (404 header box)", live.length >= 1, live, ">=1 match");
   await page.goto(BASE + "/zzqxkv", { waitUntil: "networkidle" });
   const weak = await page.evaluate(() => ({ h2: document.querySelector("#rdl-guesses").previousElementSibling.textContent, n: document.querySelectorAll("#rdl-guesses li").length, labels: [...document.querySelectorAll("#rdl-guesses .rdl-why")].map((s) => s.textContent).join("") }));
-  ok("no close match: honest heading + every page", /No close match/.test(weak.h2) && weak.n >= 6 && !weak.labels, weak, "heading + all pages, no labels");
+  ok("no close match: honest heading + every page", /No close match/.test(weak.h2) && /not guesses/.test(weak.h2) && weak.n >= 6 && !weak.labels, weak, "heading + all pages, no labels");
   ok("0 console errors (cycle 2 checks)", errors.length === 0, errors.slice(0, 3), 0);
   await ctx.close();
 }

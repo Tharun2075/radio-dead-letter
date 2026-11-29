@@ -1,4 +1,4 @@
-# Evidence (collected from https://radio-dead-letter.pages.dev on 2026-11-29T13:38:18.074Z)
+# Evidence (collected from https://radio-dead-letter.pages.dev on 2026-11-29T15:22:51.928Z)
 
 ## Three broken URLs
 
@@ -30,23 +30,23 @@ What changed between visits: visit 1 is a first-time visit (no "You again" line,
 11. a "The last night"
 12. a "Night schedule"
 13. input#rdl-dial "50"
-14. button#rdl-hint "something still breathes below 400.0: turn the dia"
+14. button#rdl-hint "Below 400.0, where the numbers run out, something "
 15. button#rdl-seek-prev "Seek ◀"
 16. button#rdl-seek-next "Seek ▶"
 17. a "Tune in"
 18. input#rdl-note-text ""
 19. button "Leave message"
-20. a "Source code on GitHub"
-21. a "About, tests and reports"
-22. body "Skip to content RADIO DEAD LETTER · 404 kHz · OFF "
-23. a "Skip to content"
-24. a#rdl-home "Home"
-25. a#rdl-back "Back (no earlier page: home)"
-26. input#rdl-q ""
-27. button "Search"
-28. button#rdl-sound "Sound: off"
-29. button "EN"
-30. button "हिंदी"
+20. a "source code on GitHub"
+21. a "licence (MIT) on GitHub"
+22. a "transmitter room: about this site, tests and repor"
+23. body "Skip to content RADIO DEAD LETTER · 404 kHz · OFF "
+24. a "Skip to content"
+25. a#rdl-home "Home"
+26. a#rdl-back "Back (no earlier page: home)"
+27. input#rdl-q ""
+28. button "Search"
+29. button#rdl-sound "Sound: off"
+30. button "EN"
 
 ## Computed styles
 
@@ -54,19 +54,35 @@ What changed between visits: visit 1 is a first-time visit (no "You again" line,
 |---|---|---|---|---|---|---|---|
 | `/abuot` | body | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 17px | 400 | rgb(237, 230, 211) | rgb(15, 14, 12) | 26.35px |
 | `/abuot` | h1 | Oswald, "Arial Narrow", sans-serif | 44px | 500 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 48.4px |
-| `/abuot` | button | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/abuot` | a#rdl-home "Home" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/abuot` | a#rdl-back "Back (no earlier pag" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/abuot` | button "Search" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/abuot` | button#rdl-sound "Sound: off" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/abuot` | button "EN" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(212, 174, 98) | rgba(0, 0, 0, 0) | 15px |
+| `/abuot` | button "हिंदी" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/abuot` | button "తెలుగు" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/abuot` | button#rdl-hint "Below 400.0, where t" | "Courier Prime", "Courier New", monospace | 14px | 400 | rgb(244, 100, 84) | rgba(0, 0, 0, 0) | 18.2px |
+| `/abuot` | button#rdl-seek-prev "Seek ◀" | "Courier Prime", "Courier New", monospace | 15.2px | 400 | rgb(237, 230, 211) | rgb(15, 14, 12) | 15.2px |
+| `/abuot` | button#rdl-seek-next "Seek ▶" | "Courier Prime", "Courier New", monospace | 15.2px | 400 | rgb(237, 230, 211) | rgb(15, 14, 12) | 15.2px |
+| `/abuot` | button "Leave message" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
 | `/` | body | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 17px | 400 | rgb(237, 230, 211) | rgb(15, 14, 12) | 26.35px |
 | `/` | h1 | Oswald, "Arial Narrow", sans-serif | 44px | 500 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 48.4px |
-| `/` | button | Arial | 13.3333px | 400 | rgb(255, 255, 255) | rgb(107, 107, 107) | normal |
+| `/` | a#rdl-home "Home" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/` | a#rdl-back "Back" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/` | button "Search" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/` | button#rdl-sound "Sound: off" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/` | button "EN" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(212, 174, 98) | rgba(0, 0, 0, 0) | 15px |
+| `/` | button "हिंदी" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
+| `/` | button "తెలుగు" | system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif | 15px | 400 | rgb(237, 230, 211) | rgba(0, 0, 0, 0) | 15px |
 
 ## Console and network on /abuot (fresh profile)
 
-| Width | Requests | Transferred KB | Unexpected console errors | Expected console lines | Dump |
-|---|---|---|---|---|---|
-| 1280 | 17 | 72.3 | 0 | 1 (expected: the document's own 404 status) | [txt](network-1280.txt) |
-| 375 | 17 | 72.1 | 0 | 1 (expected: the document's own 404 status) | [txt](network-375.txt) |
+| Width | Requests | Transferred KB | Unexpected console errors | Expected 404 line | Console warnings | Dump |
+|---|---|---|---|---|---|---|
+| 1280 | 17 | 76.5 | 0 | 1 | 0 | [txt](network-1280.txt) |
+| 375 | 17 | 76.1 | 0 | 1 | 0 | [txt](network-375.txt) |
 
-The one expected console line is the browser logging the 404 status of the page itself (that is the point of the page); the first row of each dump is the 404 document and its own transfer size.
+Expected line: Chrome always logs "Failed to load resource: the server responded with a status of 404" for the 404 document itself. That status is the point of the page, so it is counted in its own column and not as an error. The first row of each dump is the 404 document and its own transfer size.
 
 ## Reduced motion
 
@@ -96,9 +112,3 @@ The one expected console line is the browser logging the 404 status of the page 
 | success #8CC79A | bg #0F0E0C | 9.88:1 | pass |
 | success #8CC79A | surface #1B1916 | 8.98:1 | pass |
 | success #8CC79A | tint #2A1513 | 8.85:1 | pass |
-
-## Cycle 4
-
-Cycle 4 proof (buttons, network dumps for /abuot, /weather/mooon, /zz-nonsense-qq, visits 1-3, the 13th fragment, reduced motion, 375 px fold, video colours): [C4.md](C4.md). Four-panel image: [four-panel.png](four-panel.png).
-
-Cycle 5 video (re-recorded in the lock accent #F46454, story chain and SIGNED OFF shown, 58.6 s, silent): colour table [video-colours.md](video-colours.md); the four-panel image is cut from this video.

@@ -32,21 +32,26 @@ From a fresh clone, three commands (needs Node 18+):
 
 Any static server also works (`npx http-server public`); the guestbook then saves on your device only.
 
-Tests, from the same fresh clone:
+Tests, from the same fresh clone. Needs: Node 26 (verified; no Python), `npm install` (dev only: Playwright and axe-core),
+and `npx playwright install chromium` once (the browser the e2e checks use).
 
-    npm install                        # dev only: Playwright and axe-core (nothing ships to the browser)
-    npx playwright install chromium    # once: downloads the Chromium the browser tests use
-    npm run test:guess                 # guess unit tests (30 typo and old-route cases, >= 27/30 top-1)
+    npm install
+    npx playwright install chromium
+    npm test                           # local: starts tests/serve.mjs, runs status + guess + browser checks, stops it
+    npm run test:live                  # same status + browser checks against https://radio-dead-letter.pages.dev
+    npm run test:guess                 # guess unit tests only (30 typo and old-route cases, >= 27/30 top-1)
     npm run test:status                # 25 bad paths answer 404, 14 real paths answer 200 (live site by default)
-    npm run test:e2e                   # browser checks at 375, 390 and 1280 px, plus axe
+    npm run test:e2e                   # browser checks at 375, 390 and 1280 px, plus axe (live by default)
+
+`npm test` serves `public/` with a Node-only stand-in for Pages (`tests/serve.mjs`: 404.html with status 404 for unknown
+paths, a fake `/api/notes`, and `functions/_middleware.js` run on 404s so the no-JS guesses appear). `npm run serve` starts
+the same server on port 8417.
 
 How the browser tests find Chrome: with no setting, `tests/e2e.mjs` launches the Chromium that
 `npx playwright install chromium` downloaded. To use a Chrome you already run instead, start it with
 `--remote-debugging-port=<port>` and set `CDP_URL=http://127.0.0.1:<port>`. axe-core comes from
-`node_modules/axe-core` (or `AXE_JS=/path/to/axe.min.js`). To test your local copy instead of the
-live site, run `npm run serve` (a tiny server that answers unknown paths with 404 like Pages does) and
-prefix any command with `BASE=http://127.0.0.1:8417`. The guestbook API (`/api/notes`) only exists
-under `npx wrangler pages dev public`, so status.sh reports that one path as 404 on the tiny server.
+`node_modules/axe-core` (or `AXE_JS=/path/to/axe.min.js`). To point one command at another copy, prefix it with `BASE=http://127.0.0.1:8417`.
+If Playwright's own Chromium is missing, `npm test` reuses one already in `~/Library/Caches/ms-playwright`; `CHROME_PATH=/path/to/chrome` forces one.
 
 ## Tests run
 
@@ -60,7 +65,7 @@ Saved output from the live site, 29 Nov 2026:
   mobile and desktop ([404 mobile detail](docs/reports/lighthouse-404-mobile.txt); SEO points are lost on purpose: the 404 page is noindex and answers 404).
 - [docs/evidence/C4.md](docs/evidence/C4.md): cycle 4 proof: every button's computed style, network dumps for three broken
   paths, the visit 1-3 story chain, the signed-off 13th fragment, reduced motion and the 375 px fold.
-- `npm test`: 30-case guess set. Tested by the team only.
+- `npm test`: runs everything above locally (status, guess, browser checks) with no network.
 
 ## AI tools used and what for
 

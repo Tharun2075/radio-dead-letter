@@ -1,4 +1,4 @@
-// Plain node tests for public/js/guess.js. Run: node --test tests/
+// Plain node tests for public/js/guess.js. Run: node --test tests/guess.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";

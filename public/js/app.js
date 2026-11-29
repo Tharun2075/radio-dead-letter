@@ -65,9 +65,9 @@ function renderGuesses(ranked, sm) {
   const list = $("rdl-guesses");
   if (ranked.weak) {
     // Nothing is close: say so plainly and offer every page, with no fake "close spelling" label.
-    const h2 = list.previousElementSibling;
+    const h2 = $("rdl-guesses-h");
     h2.dataset.i18n = "guesses_none";
-    h2.textContent = i18n ? i18n.t("guesses_none") : "No close match. Every page on this station:";
+    h2.textContent = i18n ? i18n.t("guesses_none") : "No close match. These are the main pages of the station, not guesses:";
     ranked = sm.pages.map((p) => ({ id: p.id, reason: "" }));
   }
   const why = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "matching words", far: "distant guess" };

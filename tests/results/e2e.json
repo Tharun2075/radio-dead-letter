@@ -1,6 +1,6 @@
 {
-  "base": "https://radio-dead-letter.pages.dev",
-  "at": "2026-11-29T14:45:09.705Z",
+  "base": "http://127.0.0.1:52840",
+  "at": "2026-11-29T15:28:08.799Z",
   "results": [
     {
       "name": "404 status",
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 74764,
+      "value": 158886,
       "target": "<307200"
     },
     {
@@ -107,7 +107,7 @@
       "pass": true,
       "value": {
         "w": 309,
-        "h": 47,
+        "h": 52,
         "overlap": false
       },
       "target": ">=44x44, no overlap"
@@ -117,7 +117,7 @@
       "pass": true,
       "value": {
         "w": 324,
-        "h": 47,
+        "h": 52,
         "overlap": false
       },
       "target": ">=44x44, no overlap"
@@ -138,7 +138,7 @@
       "name": "hint >=44x44 and clear of dial @1280",
       "pass": true,
       "value": {
-        "w": 480,
+        "w": 558,
         "h": 44,
         "overlap": false
       },
@@ -153,6 +153,16 @@
         "path": "/abuot"
       },
       "target": "404, data-ssr=1, /about/ first, typed path"
+    },
+    {
+      "name": "no-JS: no close match says main pages, not guesses",
+      "pass": true,
+      "value": {
+        "h2": "No close match. These are the main pages of the station, not guesses:",
+        "n": 7,
+        "labels": false
+      },
+      "target": "404, honest h2, all pages, no labels"
     },
     {
       "name": "Tab reaches HOME/BACK/SEARCH/dial/mute/language",
@@ -258,7 +268,7 @@
       "name": "no close match: honest heading + every page",
       "pass": true,
       "value": {
-        "h2": "No close match. Every page on this station:",
+        "h2": "No close match. These are the main pages of the station, not guesses:",
         "n": 7,
         "labels": ""
       },

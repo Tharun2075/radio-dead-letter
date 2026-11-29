@@ -5,6 +5,8 @@ import { guess } from "../public/js/guess.js";
 
 const WHY = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "matching words", far: "distant guess" };
 
+const NONE = "No close match. These are the main pages of the station, not guesses:";
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function decodeSafe(s) {
@@ -21,7 +23,10 @@ export async function onRequest(context) {
     const smRes = await env.ASSETS.fetch(new URL("/sitemap.json", url.origin));
     if (!smRes.ok) return res;
     const sitemap = await smRes.json();
-    const ranked = guess(url.pathname + url.search, sitemap);
+    let ranked = guess(url.pathname + url.search, sitemap);
+    // Nothing close: say so, and list the main pages without pretending they are guesses.
+    const weak = ranked.weak;
+    if (weak) ranked = sitemap.pages.map((p) => ({ id: p.id, reason: "" }));
     const items = ranked.map((r) => {
       const page = sitemap.pages.find((p) => p.id === r.id);
       if (!page) return "";
@@ -35,6 +40,7 @@ export async function onRequest(context) {
     headers.delete("etag");
     headers.set("cache-control", "no-cache");
     const out = new HTMLRewriter()
+      .on("#rdl-guesses-h", { element(el) { if (weak) { el.setInnerContent(NONE); el.setAttribute("data-i18n", "guesses_none"); } } })
       .on("#rdl-path", { element(el) { el.setInnerContent(typed); } })
       .on("#rdl-guesses", { element(el) { el.setInnerContent(items, { html: true }); el.setAttribute("data-ssr", "1"); } })
       .transform(new Response(res.body, { status: 404, statusText: "Not Found", headers }));

@@ -64,12 +64,16 @@ md.push('## Three broken URLs', '', '| Visit | URL | HTTP | Top suggestion | Gho
   md.push('## Computed styles', '', '| Page | Element | font-family | size | weight | colour | background | line-height |', '|---|---|---|---|---|---|---|---|');
   for (const path of ['/abuot', '/']) {
     await p.goto(BASE + path, { waitUntil: 'networkidle' });
-    const rows = await p.evaluate(() => ['body', 'h1'].map((sel) => {
-      const e = document.querySelector(sel);
-      if (!e) return [sel, '(none)', '', '', '', '', ''];
-      const s = getComputedStyle(e);
-      return [sel, s.fontFamily, s.fontSize, s.fontWeight, s.color, s.backgroundColor, s.lineHeight];
-    }));
+    // Body, h1 and every button / nav link, so the table shows the lock fonts and colours on controls too.
+    const rows = await p.evaluate(() => {
+      const els = [['body', document.body], ['h1', document.querySelector('h1')],
+        ...[...document.querySelectorAll('button, .rdl-nav a, #rdl-home, #rdl-back')].map((b) => [b.tagName.toLowerCase() + (b.id ? '#' + b.id : '') + ' "' + (b.textContent || '').trim().slice(0, 20) + '"', b])];
+      return els.map(([sel, e]) => {
+        if (!e) return [sel, '(none)', '', '', '', '', ''];
+        const s = getComputedStyle(e);
+        return [sel, s.fontFamily, s.fontSize, s.fontWeight, s.color, s.backgroundColor, s.lineHeight];
+      });
+    });
     for (const r of rows) md.push(`| \`${path}\` | ${r.join(' | ')} |`);
   }
   md.push('');

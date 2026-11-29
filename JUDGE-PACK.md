@@ -57,11 +57,11 @@ cache-control: no-store
 | Test | Result | Target | Saved output |
 |---|---|---|---|
 | Status script | 39/39 (25 nonsense paths 404, 14 real 200) | all pass | [tests/results/status.txt](tests/results/status.txt) |
-| Browser checks (Playwright) | 39/39 | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
+| Browser checks (Playwright, 375/390/1280 + no-JS) | 46/46 (cycle 6) | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
 | axe-core 4.13 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
 | Lighthouse 13.5 mobile, 404 path | Perf 100, A11y 100, Best Practices 96, SEO 54 | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-404-mobile.txt](docs/reports/lighthouse-404-mobile.txt) |
 | Lighthouse, home and 404, mobile and desktop | Perf 99-100, A11y 100 on all four | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt) |
-| Guess unit tests | 30 typo and old-route cases | all pass | `npm test` |
+| Guess unit tests | 30 typo and old-route cases, >= 27/30 top-1 | all pass | `npm test` (local server, no network); `npm run test:live` for the live site |
 
 SEO 54 and Best Practices 96 are by design: the 404 page is noindex, answers 404, and Chrome logs that 404 status.
 LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile.
@@ -72,6 +72,27 @@ LCP 1.0 s, CLS 0.059, TBT 0 ms on mobile.
 - 404 page, laptop 1280 px: [docs/screenshots/404-1280.png](docs/screenshots/404-1280.png)
 - Home, phone 390 px: [docs/screenshots/home-390.png](docs/screenshots/home-390.png)
 - Home, laptop 1280 px: [docs/screenshots/home-1280.png](docs/screenshots/home-1280.png)
+
+## Three visits, one broken address
+
+The same fresh browser opens `/abuot` three times. Every visit answers HTTP 404; the heading counts the nights of silence.
+
+![Visits 1, 2 and 3 to /abuot side by side](docs/evidence/visits-1-3.png)
+
+Made by [tests/tools/visits-1-3.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/tools/visits-1-3.mjs).
+
+## Key source files
+
+| File | What it does |
+|---|---|
+| [public/404.html](https://github.com/Tharun2075/radio-dead-letter/blob/main/public/404.html) | The 404 page: receiver markup, nearest-page list, no-JS fallback |
+| [public/js/receiver.js](https://github.com/Tharun2075/radio-dead-letter/blob/main/public/js/receiver.js) | Dial, stations, fragments, desk lamp, OFF AIR stamp |
+| [public/js/guess.js](https://github.com/Tharun2075/radio-dead-letter/blob/main/public/js/guess.js) | Typo and old-route matching for "closest pages" |
+| [functions/_middleware.js](https://github.com/Tharun2075/radio-dead-letter/blob/main/functions/_middleware.js) | Forces status 404 and writes the no-JS guesses server-side |
+| [tests/status.sh](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/status.sh) | Every broken path 404 with marker, real pages 200 |
+| [tests/guess.test.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/guess.test.mjs) | 30 guess cases |
+| [tests/e2e.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/e2e.mjs) | Browser checks at 375/390/1280 and with JavaScript off |
+| [tests/run-local.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/run-local.mjs) | `npm test`: all of the above on a local server |
 
 ## Story
 
