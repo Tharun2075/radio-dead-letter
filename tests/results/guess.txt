@@ -1,12 +1,8 @@
-
-> radio-dead-letter@0.1.0 test
-> node --test tests/
-
-✔ normalise (1.329291ms)
-✔ tokens, lev, sim (0.439042ms)
-✔ guess cases: >= 27/30 top-1, 30/30 top-3, rank 0 nearest the dead frequency (8.727084ms)
-✔ weak flag and empty path (0.414875ms)
-✔ deadFrequency and fragmentIndex are deterministic and in range (0.411334ms)
+✔ normalise (1.728208ms)
+✔ tokens, lev, sim (0.475292ms)
+✔ guess cases: >= 27/30 top-1, 30/30 top-3, rank 0 nearest the dead frequency (11.94925ms)
+✔ weak flag and empty path (0.460166ms)
+✔ deadFrequency and fragmentIndex are deterministic and in range (0.666166ms)
 ℹ tests 5
 ℹ suites 0
 ℹ pass 5
@@ -14,4 +10,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 99.74
+ℹ duration_ms 106.859584

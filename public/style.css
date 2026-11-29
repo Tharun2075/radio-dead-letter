@@ -112,3 +112,6 @@ code, #rdl-path { font-family: var(--rdl-font-mono); background: var(--rdl-tint)
 .rdl-page-search input:focus-visible, .rdl-page-search button:focus-visible { outline: 2px solid var(--rdl-accent); outline-offset: 2px; }
 #rdl-search-results { padding-left: 1.2rem; }
 @media (prefers-reduced-motion: reduce) { #rdl-main * { animation: none !important; transition: none !important; } }
+
+/* 404: keep the footer below the fold while the receiver and guestbook load, so nothing shifts in view */
+body[data-rdl="404"] #rdl-main { min-height: 100vh; min-height: 100svh; }

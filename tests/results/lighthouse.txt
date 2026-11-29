@@ -1,0 +1,4 @@
+home https://radio-dead-letter.pages.dev/ {'performance': 100, 'accessibility': 100, 'best-practices': 100} LCP 1.1 s CLS 0
+local404 http://127.0.0.1:8791/404.html {'performance': 99, 'accessibility': 100, 'best-practices': 96} LCP 1.7 s CLS 0.051
+live404: Lighthouse refuses to score a page whose HTTP status is 404 (runtimeError ERRORED_DOCUMENT_REQUEST); the same 404.html is scored locally at /404.html with status 200.
+local404 best-practices 96: the only failing audit is errors-in-console = /api/notes 404, because the local server has no Pages Function; live it answers 200.

@@ -1,0 +1,132 @@
+// e2e.mjs: browser checks for the 404 receiver and home (PLAN 9, T5). Usage:
+//   CDP_URL=http://127.0.0.1:PORT node tests/e2e.mjs [base-url]     (connects to a browser you started)
+// Writes tests/results/e2e.json and 390 px screenshots. Exit 0 only when every check passes.
+import { createRequire } from "node:module";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+const require = createRequire(import.meta.url);
+const pw = (() => { for (const p of ["playwright", process.env.HOME + "/node_modules/playwright"]) { try { return require(p); } catch (e) {} } throw new Error("playwright not found"); })();
+const AXE = process.env.AXE_JS || "/opt/homebrew/lib/node_modules/@axe-core/cli/node_modules/axe-core/axe.min.js";
+const BASE = (process.argv[2] || "https://radio-dead-letter.pages.dev").replace(/\/$/, "");
+const OUT = new URL("./results/", import.meta.url).pathname;
+mkdirSync(OUT, { recursive: true });
+
+const browser = process.env.CDP_URL ? await pw.chromium.connectOverCDP(process.env.CDP_URL) : await pw.chromium.launch();
+const results = [];
+const ok = (name, pass, value, target) => { results.push({ name, pass: !!pass, value, target }); console.log(`${pass ? "PASS" : "FAIL"} ${name}: ${JSON.stringify(value)} (target ${target})`); };
+
+async function fresh(opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, ...opts });
+  const page = await ctx.newPage();
+  const errors = [], failed = [];
+  // Chrome logs the 404 document's own status as a console error; that status is the point of the page, so skip it.
+  page.on("console", (m) => { if (m.type() === "error" && !(/status of 404/.test(m.text()) && m.location().url === page.url())) errors.push(m.text()); });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("requestfailed", (r) => failed.push(r.url()));
+  return { ctx, page, errors, failed };
+}
+
+async function axe(page) {
+  await page.addScriptTag({ content: readFileSync(AXE, "utf8") });
+  const r = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length })));
+  return r.filter((v) => v.impact === "serious" || v.impact === "critical");
+}
+
+// 1. 404 page: load, sound, axe, transfer, console.
+{
+  const { ctx, page, errors, failed } = await fresh();
+  const resp = await page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
+  ok("404 status", resp.status() === 404, resp.status(), 404);
+  ok("receiver dial visible", await page.isVisible("#rdl-dial"), await page.isVisible("#rdl-dial"), true);
+  ok("audio silent before click", await page.evaluate(() => window.__rdlAudio === undefined), "no AudioContext", "none until click");
+  ok("mute button visible", await page.isVisible("#rdl-sound"), await page.textContent("#rdl-sound"), "visible");
+  ok("hint visible", await page.isVisible("#rdl-hint"), await page.textContent("#rdl-hint"), "visible");
+  ok("guestbook notes shown", (await page.$$("#rdl-notes li")).length >= 3, (await page.$$("#rdl-notes li")).length, ">=3");
+  ok("BACK with no history goes home", (await page.getAttribute("#rdl-back", "href")) === "/", [await page.getAttribute("#rdl-back", "href"), await page.textContent("#rdl-back")], "/ + no-history label");
+  const bytes = await page.evaluate(() => performance.getEntriesByType("navigation").concat(performance.getEntriesByType("resource")).reduce((s, e) => s + (e.transferSize || e.encodedBodySize || 0), 0));
+  ok("404 transfer bytes", bytes < 300 * 1024, bytes, "<307200");
+  const ax = await axe(page);
+  ok("axe 404 serious/critical", ax.length === 0, ax, 0);
+  await page.screenshot({ path: OUT + "404-390.png", fullPage: true });
+  await page.click("#rdl-sound");
+  await page.waitForTimeout(300);
+  ok("audio starts on click", await page.evaluate(() => !!window.__rdlAudio), await page.getAttribute("#rdl-sound", "aria-pressed"), "AudioContext after click");
+  await page.click("#rdl-lang button[data-lang=hi]");
+  const hi = await page.evaluate(() => [document.documentElement.lang, document.querySelector("h1").textContent]);
+  await page.click("#rdl-lang button[data-lang=te]");
+  const te = await page.evaluate(() => [document.documentElement.lang, document.querySelector("h1").textContent]);
+  await page.click("#rdl-lang button[data-lang=en]");
+  ok("language EN/HI/TE", hi[0] === "hi" && te[0] === "te" && hi[1] !== te[1], { hi, te }, "lang attr + h1 change");
+  await page.focus("#rdl-dial");
+  await page.keyboard.press("Home");
+  await page.waitForTimeout(2200);
+  const secret = await page.evaluate(() => ({ open: !document.getElementById("rdl-secret").hidden, focus: document.activeElement && document.activeElement.tagName, key: localStorage.getItem("rdl.secret") }));
+  ok("13th fragment below 400.0", secret.open && secret.key === "1", secret, "open + rdl.secret=1");
+  ok("0 console errors (404)", errors.length === 0, errors.slice(0, 3), 0);
+  ok("0 failed requests (404)", failed.length === 0, failed.slice(0, 3), 0);
+  await ctx.close();
+}
+
+// 2. Keyboard-only Tab path.
+{
+  const { ctx, page } = await fresh();
+  await page.goto(BASE + "/shows/tonight", { waitUntil: "networkidle" });
+  const seen = new Set();
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press("Tab");
+    seen.add(await page.evaluate(() => { const a = document.activeElement; return a.id || (a.dataset && a.dataset.lang ? "lang-" + a.dataset.lang : a.tagName); }));
+  }
+  const need = ["rdl-home", "rdl-back", "rdl-q", "rdl-dial", "rdl-sound", "lang-en", "lang-hi", "lang-te"];
+  const miss = need.filter((n) => !seen.has(n));
+  ok("Tab reaches HOME/BACK/SEARCH/dial/mute/language", miss.length === 0, miss.length ? { missing: miss } : need, "all reached");
+  await ctx.close();
+}
+
+// 3. Reduced motion: final state at once.
+{
+  const { ctx, page } = await fresh({ reducedMotion: "reduce" });
+  await page.goto(BASE + "/weather/mooon", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#rdl-fragment", { timeout: 5000 });
+  await page.waitForTimeout(150);
+  const s = await page.evaluate(() => ({ anims: document.getAnimations().filter((a) => a.playState === "running").length, typed: (document.querySelector("#rdl-fragment .rdl-fragment-body") || {}).textContent || "" }));
+  ok("reduced motion final state at once", s.anims === 0 && s.typed.length > 10, { running: s.anims, chars: s.typed.length }, "0 running, full text");
+  await ctx.close();
+}
+
+// 4. JS off: plain-text layer.
+{
+  const { ctx, page } = await fresh({ javaScriptEnabled: false });
+  await page.goto(BASE + "/weather/mooon");
+  const s = await page.evaluate(() => ({ h1: !!document.querySelector("h1"), guesses: document.querySelectorAll("#rdl-guesses li").length, home: !!document.getElementById("rdl-home"), back: !!document.getElementById("rdl-back"), search: !!document.getElementById("rdl-q") }));
+  ok("JS off: explain + 3 guesses + HOME/BACK/SEARCH", s.h1 && s.guesses === 3 && s.home && s.back && s.search, s, "all present");
+  await ctx.close();
+}
+
+// 5. Home: axe, screenshot, console.
+{
+  const { ctx, page, errors, failed } = await fresh();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const ax = await axe(page);
+  ok("axe home serious/critical", ax.length === 0, ax, 0);
+  await page.screenshot({ path: OUT + "home-390.png", fullPage: true });
+  ok("0 console errors (home)", errors.length === 0, errors.slice(0, 3), 0);
+  ok("0 failed requests (home)", failed.length === 0, failed.slice(0, 3), 0);
+  // 6. Offline: the service worker serves the cached 404 shell.
+  await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 }).catch(() => {});
+  await page.reload({ waitUntil: "networkidle" });
+  await ctx.setOffline(true);
+  let off = { err: null };
+  try {
+    await page.goto(BASE + "/no/such/place", { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(800);
+    off = await page.evaluate(() => ({ body: document.body.dataset.rdl, offlineShown: !document.getElementById("rdl-offline").hidden, dial: !!document.getElementById("rdl-dial") }));
+  } catch (e) { off.err = String(e).slice(0, 120); }
+  ok("offline: cached 404 page", off.body === "404" && off.offlineShown, off, "404 shell + offline note");
+  await ctx.setOffline(false);
+  await ctx.close();
+}
+
+writeFileSync(OUT + "e2e.json", JSON.stringify({ base: BASE, at: new Date().toISOString(), results }, null, 2));
+const fails = results.filter((r) => !r.pass).length;
+console.log(`${fails ? "FAIL" : "PASS"} ${results.length - fails}/${results.length}`);
+await browser.close();
+process.exit(fails ? 1 : 0);

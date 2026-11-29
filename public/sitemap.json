@@ -9,7 +9,7 @@
     { "id": "schedule", "path": "/schedule/", "order": 2, "title": "Night schedule",
       "summary": "Tonight's programmes hour by hour, with the moon forecast.",
       "keywords": ["schedule", "programme", "program", "shows", "listings", "timetable", "forecast", "weather", "moon", "lunar"],
-      "aliases": ["/programmes", "/programs", "/shows", "/listings", "/timetable", "/weather", "/weather/moon", "/forecast", "/lunar-forecast"] },
+      "aliases": ["/programmes", "/programs", "/shows", "/shows/tonight", "/tonight", "/listings", "/timetable", "/weather", "/weather/moon", "/forecast", "/lunar-forecast"] },
     { "id": "archive", "path": "/archive/", "order": 3, "title": "Broadcast archive",
       "summary": "Logs and transcripts of past broadcasts.",
       "keywords": ["archive", "logs", "transcripts", "recordings", "broadcasts", "history", "past"],

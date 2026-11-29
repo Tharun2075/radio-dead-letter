@@ -1,0 +1,170 @@
+{
+  "base": "https://radio-dead-letter.pages.dev",
+  "at": "2026-11-29T12:30:50.625Z",
+  "results": [
+    {
+      "name": "404 status",
+      "pass": true,
+      "value": 404,
+      "target": 404
+    },
+    {
+      "name": "receiver dial visible",
+      "pass": true,
+      "value": true,
+      "target": true
+    },
+    {
+      "name": "audio silent before click",
+      "pass": true,
+      "value": "no AudioContext",
+      "target": "none until click"
+    },
+    {
+      "name": "mute button visible",
+      "pass": true,
+      "value": "Sound: off",
+      "target": "visible"
+    },
+    {
+      "name": "hint visible",
+      "pass": true,
+      "value": "something still breathes below 400.0 ←",
+      "target": "visible"
+    },
+    {
+      "name": "guestbook notes shown",
+      "pass": true,
+      "value": 4,
+      "target": ">=3"
+    },
+    {
+      "name": "BACK with no history goes home",
+      "pass": true,
+      "value": [
+        "/",
+        "Back (no earlier page: home)"
+      ],
+      "target": "/ + no-history label"
+    },
+    {
+      "name": "404 transfer bytes",
+      "pass": true,
+      "value": 66296,
+      "target": "<307200"
+    },
+    {
+      "name": "axe 404 serious/critical",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "audio starts on click",
+      "pass": true,
+      "value": "true",
+      "target": "AudioContext after click"
+    },
+    {
+      "name": "language EN/HI/TE",
+      "pass": true,
+      "value": {
+        "hi": [
+          "hi",
+          "इस पते पर अभी कुछ भी प्रसारित नहीं हो रहा है।"
+        ],
+        "te": [
+          "te",
+          "ఈ చిరునామాలో ప్రస్తుతం ఏ ప్రసారమూ లేదు."
+        ]
+      },
+      "target": "lang attr + h1 change"
+    },
+    {
+      "name": "13th fragment below 400.0",
+      "pass": true,
+      "value": {
+        "open": true,
+        "focus": "H2",
+        "key": "1"
+      },
+      "target": "open + rdl.secret=1"
+    },
+    {
+      "name": "0 console errors (404)",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "0 failed requests (404)",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "Tab reaches HOME/BACK/SEARCH/dial/mute/language",
+      "pass": true,
+      "value": [
+        "rdl-home",
+        "rdl-back",
+        "rdl-q",
+        "rdl-dial",
+        "rdl-sound",
+        "lang-en",
+        "lang-hi",
+        "lang-te"
+      ],
+      "target": "all reached"
+    },
+    {
+      "name": "reduced motion final state at once",
+      "pass": true,
+      "value": {
+        "running": 0,
+        "chars": 90
+      },
+      "target": "0 running, full text"
+    },
+    {
+      "name": "JS off: explain + 3 guesses + HOME/BACK/SEARCH",
+      "pass": true,
+      "value": {
+        "h1": true,
+        "guesses": 3,
+        "home": true,
+        "back": true,
+        "search": true
+      },
+      "target": "all present"
+    },
+    {
+      "name": "axe home serious/critical",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "0 console errors (home)",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "0 failed requests (home)",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "offline: cached 404 page",
+      "pass": true,
+      "value": {
+        "body": "404",
+        "offlineShown": true,
+        "dial": true
+      },
+      "target": "404 shell + offline note"
+    }
+  ]
+}
