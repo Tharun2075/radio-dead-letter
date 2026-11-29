@@ -1,6 +1,6 @@
 {
-  "base": "https://c15-preview.radio-dead-letter.pages.dev",
-  "at": "2026-11-29T19:41:22.043Z",
+  "base": "http://127.0.0.1:50164",
+  "at": "2026-11-29T19:47:12.808Z",
   "results": [
     {
       "name": "404 status",
@@ -35,7 +35,7 @@
     {
       "name": "guestbook notes shown",
       "pass": true,
-      "value": 4,
+      "value": 3,
       "target": ">=3"
     },
     {
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 85662,
+      "value": 195459,
       "target": "<307200"
     },
     {
