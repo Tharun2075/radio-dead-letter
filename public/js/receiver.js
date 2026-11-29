@@ -127,9 +127,10 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   const staticOverlay = el('div', { className: 'rdl-scale-static' });
   const wornPatch = el('div', { className: 'rdl-worn-patch' });
   const wornLabel = el('span', { className: 'rdl-worn-label' }, t('worn_label', { khz: deadKhz, path }));
-  const hintSpan = el('span', { id: 'rdl-hint', className: 'rdl-hint' }, t('hint'));
+  // The hint is a real button: click, tap, Enter or Space opens the secret without dragging.
+  const hintSpan = el('button', { type: 'button', id: 'rdl-hint', className: 'rdl-hint' }, t('hint'));
 
-  scale.append(staticOverlay, wornPatch, wornLabel, hintSpan);
+  scale.append(staticOverlay, wornPatch, wornLabel);
 
   // Frequency ticks every 0.5 kHz, numbered every 1.0 kHz from deadKhz - 5 to deadKhz + 5
   for (let p = 0; p <= 100; p += 5) {
@@ -180,14 +181,24 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
 
   // Station markers
   const markerMap = new Map();
+  // A label drops to the low row when it sits too close to the last top-row label.
+  // If it is also too close to the last low-row label, it drops one row further.
+  let lastTopPos = -100;
+  let lastLowPos = -100;
   stations.forEach((st, idx) => {
+    const isLow = st.pos - lastTopPos < 14;
+    const isLower = isLow && st.pos - lastLowPos < 14;
+    if (!isLow) lastTopPos = st.pos;
+    else if (!isLower) lastLowPos = st.pos;
     const isBright = st.rank <= 2;
     const isDense = stations.length > 5 && idx % 2 === 1 && st.rank > 2;
     const marker = el('span', {
       className: [
         'rdl-station-mark',
         isBright ? 'rdl-station-mark--bright' : '',
-        isDense ? 'rdl-station-mark--alt' : ''
+        isDense ? 'rdl-station-mark--alt' : '',
+        isLow ? 'rdl-station-mark--low' : '',
+        isLower ? 'rdl-station-mark--lower' : ''
       ].filter(Boolean).join(' ')
     });
     marker.style.left = `${st.pos}%`;
@@ -210,7 +221,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     value: '50'
   });
 
-  dialWrap.append(scale, dialInput);
+  dialWrap.append(scale, dialInput, hintSpan);
 
   // Readout & seek bar
   const controlsRow = el('div', { className: 'rdl-controls' });
@@ -250,7 +261,9 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   const fragSrText = el('span', { className: 'rdl-sr-only' });
   const fragVisText = el('span', { className: 'rdl-fragment-body', 'aria-hidden': 'true' });
   const fragSig = el('footer', { className: 'rdl-fragment-sig' });
-  fragQuote.append(fragHeader, fragSrText, fragVisText, fragSig);
+  // Red-ink stamp, shown only while the needle sits on the dead frequency.
+  const fragStamp = el('span', { className: 'rdl-stamp', hidden: true }, 'OFF AIR · 404');
+  fragQuote.append(fragStamp, fragHeader, fragSrText, fragVisText, fragSig);
 
   // Forwarding & visits notes
   const forwardP = el('p', { id: 'rdl-forward', className: 'rdl-forward' });
@@ -442,6 +455,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
 
     updateValueText(pos, khzStr, lockedSt);
     renderStationOutput(lockedSt);
+    fragStamp.hidden = pos !== 50;
 
     const newLockedId = lockedSt ? lockedSt.id : null;
     if (!silent && changed) {
@@ -518,7 +532,21 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     setDialPosition(dialInput.value);
   });
 
+  function tuneToSecret() {
+    stopIntroAnimations();
+    setDialPosition(0);
+    openSecret();
+  }
+
+  hintSpan.addEventListener('click', tuneToSecret);
+
   dialInput.addEventListener('keydown', (ev) => {
+    // Arrow left/down past the lowest station drops straight into the secret band.
+    if ((ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') && stations.length && currentPos <= stations[0].pos) {
+      ev.preventDefault();
+      tuneToSecret();
+      return;
+    }
     // ARIA slider convention: Page Down lowers the value (toward 0 and the secret), Page Up raises it.
     if (ev.key === 'PageDown') {
       ev.preventDefault();

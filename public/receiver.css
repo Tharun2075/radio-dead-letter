@@ -147,12 +147,32 @@
 
 .rdl-hint {
   position: absolute;
-  bottom: 0.3rem;
-  left: 0.45rem;
+  z-index: 3;
+  bottom: 0.15rem;
+  left: 0.3rem;
+  max-width: calc(100% - 0.6rem);
+  min-height: 24px;
+  padding: 0.15rem;
+  border: 0;
+  background: transparent;
   font-family: var(--rdl-font-mono);
   font-size: 0.75rem;
   line-height: 1.2;
+  text-align: left;
   color: var(--rdl-accent);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.rdl-hint:hover { text-decoration-style: solid; }
+.rdl-hint:focus-visible { outline: 2px solid var(--rdl-brass); outline-offset: 1px; }
+
+/* Wide dials: every other station label drops one line so neighbours never touch */
+@media (min-width: 521px) {
+  .rdl-station-mark--low .rdl-station-name { margin-top: 1.15rem; }
+  .rdl-station-mark--lower .rdl-station-name { margin-top: 2.3rem; }
+  .rdl-dial-wrap:has(.rdl-station-mark--lower) { height: 146px; }
 }
 
 /* Frequency ticks and numerals */
@@ -516,4 +536,35 @@
 /* Narrow dials: show only the locked station name so labels never collide */
 @media (max-width: 520px) {
   .rdl-station-mark:not(.is-locked) .rdl-station-name { display: none; }
+}
+
+/* Signature effect: red-ink stamp on the operator log at the dead frequency */
+.rdl-fragment { position: relative; }
+
+.rdl-stamp {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.6rem;
+  padding: 0.1rem 0.45rem;
+  border: 2px solid var(--rdl-accent);
+  border-radius: 3px;
+  font-family: var(--rdl-font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rdl-accent);
+  transform: rotate(-8deg);
+  pointer-events: none;
+  animation: rdl-stamp-slap 260ms cubic-bezier(.2,.9,.3,1.2) both;
+}
+
+.rdl-stamp[hidden] { display: none; }
+
+@keyframes rdl-stamp-slap {
+  from { transform: rotate(-8deg) scale(1.9); opacity: 0; }
+  to { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rdl-stamp { animation: none; }
 }
