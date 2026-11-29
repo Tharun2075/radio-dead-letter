@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "station": { "name": "Radio Dead Letter", "home_khz": 404.0 },
+  "pages": [
+    { "id": "home", "path": "/", "order": 1, "title": "Radio Dead Letter, 404 kHz",
+      "summary": "The station's front page: what plays tonight and how to tune in.",
+      "keywords": ["home", "radio", "station", "listen", "start", "front"],
+      "aliases": ["/home", "/index", "/index.html", "/index.php", "/index.htm", "/start", "/listen"] },
+    { "id": "schedule", "path": "/schedule/", "order": 2, "title": "Night schedule",
+      "summary": "Tonight's programmes hour by hour, with the moon forecast.",
+      "keywords": ["schedule", "programme", "program", "shows", "listings", "timetable", "forecast", "weather", "moon", "lunar"],
+      "aliases": ["/programmes", "/programs", "/shows", "/listings", "/timetable", "/weather", "/weather/moon", "/forecast", "/lunar-forecast"] },
+    { "id": "archive", "path": "/archive/", "order": 3, "title": "Broadcast archive",
+      "summary": "Logs and transcripts of past broadcasts.",
+      "keywords": ["archive", "logs", "transcripts", "recordings", "broadcasts", "history", "past"],
+      "aliases": ["/logs", "/transcripts", "/recordings", "/broadcasts", "/archives", "/history"] },
+    { "id": "last-night", "path": "/archive/last-night/", "order": 4, "title": "The last night",
+      "summary": "The station's final broadcast, kept in full.",
+      "keywords": ["last", "night", "final", "transmission", "sign-off", "signoff", "broadcast", "end"],
+      "aliases": ["/final", "/last", "/last-transmission", "/the-last-transmission", "/final-broadcast", "/sign-off", "/signoff", "/lastnight"] },
+    { "id": "operators", "path": "/operators/", "order": 5, "title": "The operators",
+      "summary": "Who kept the station on air: Nila and the night crew.",
+      "keywords": ["operators", "operator", "staff", "team", "people", "nila", "engineer", "crew"],
+      "aliases": ["/staff", "/team", "/people", "/nila", "/operator", "/night-operator", "/engineer", "/crew"] },
+    { "id": "about", "path": "/about/", "order": 6, "title": "About this receiver",
+      "summary": "Credits, accessibility, privacy and licence.",
+      "keywords": ["about", "contact", "credits", "colophon", "accessibility", "privacy", "licence", "license"],
+      "aliases": ["/contact", "/credits", "/colophon", "/accessibility", "/privacy", "/licence", "/license", "/about-us"] },
+    { "id": "search", "path": "/search/", "order": 7, "title": "Search the band",
+      "summary": "Search every page on the station.",
+      "keywords": ["search", "find", "lookup", "query"],
+      "aliases": ["/find", "/lookup", "/search.php", "/query"] }
+  ],
+  "oldRoutes": [
+    { "prefix": "/logs/", "to": "archive" },
+    { "prefix": "/transcripts/", "to": "archive" },
+    { "prefix": "/19", "to": "archive" },
+    { "prefix": "/20", "to": "archive" }
+  ]
+}

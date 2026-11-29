@@ -1,0 +1,14 @@
+/
+/schedule/
+/archive/
+/archive/last-night/
+/operators/
+/about/
+/search/
+/search/?q=moon
+/sitemap.json
+/style.css
+/receiver.css
+/js/guess.js
+/sw.js
+/api/notes

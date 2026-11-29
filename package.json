@@ -1,0 +1,12 @@
+{
+  "name": "radio-dead-letter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A 404 page that is a radio receiver tuned to a dead frequency. 404 Hackathon haX.baby.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/",
+    "status": "bash tests/status.sh"
+  }
+}

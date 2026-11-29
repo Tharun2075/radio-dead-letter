@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nothing on this frequency (404) · Radio Dead Letter</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="This address does not exist on Radio Dead Letter. The closest pages are listed here.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/oswald-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/receiver.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body data-rdl="404">
+<a class="rdl-skip" href="#rdl-main">Skip to content</a>
+<header id="rdl-top">
+  <p class="rdl-station-line" data-i18n="station">RADIO DEAD LETTER · <b>404 kHz</b> · OFF AIR</p>
+  <nav class="rdl-nav" aria-label="Way out">
+    <a id="rdl-home" href="/" data-i18n="home">Home</a>
+    <a id="rdl-back" href="/" data-i18n="back">Back</a>
+  </nav>
+  <form id="rdl-search" action="/search/" method="get" role="search">
+    <label for="rdl-q" class="rdl-skip" data-i18n="search-label">Search the site</label>
+    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
+    <button class="rdl-btn" type="submit" data-i18n="search">Search</button>
+  </form>
+  <button id="rdl-sound" type="button" aria-pressed="false" hidden>Sound: off</button>
+  <nav id="rdl-lang" aria-label="Language" hidden>
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button>
+    <button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+  </nav>
+</header>
+<main id="rdl-main">
+  <h1 data-i18n="h1">Nothing is broadcasting at this address.</h1>
+  <p id="rdl-explain">The page <code id="rdl-path">you asked for</code> does not exist on this site (error 404). It may have moved, or the link has a typo. The pages closest to what you typed are listed below.</p>
+  <p id="rdl-offline" hidden>You are offline. These suggestions come from the copy saved on your device.</p>
+
+  <h2 data-i18n="closest">Closest pages</h2>
+  <ol id="rdl-guesses">
+    <li><a href="/schedule/">Night schedule</a></li>
+    <li><a href="/archive/">Broadcast archive</a></li>
+    <li><a href="/archive/last-night/">The last night</a></li>
+  </ol>
+
+  <section id="rdl-receiver" aria-label="Receiver" hidden></section>
+  <section id="rdl-secret" hidden></section>
+  <section id="rdl-guestbook" hidden></section>
+
+  <noscript>
+    <h2>Every page on this station</h2>
+    <ul id="rdl-noscript-list">
+      <li><a href="/">Radio Dead Letter, 404 kHz (home)</a></li>
+      <li><a href="/schedule/">Night schedule</a></li>
+      <li><a href="/archive/">Broadcast archive</a></li>
+      <li><a href="/archive/last-night/">The last night</a></li>
+      <li><a href="/operators/">The operators</a></li>
+      <li><a href="/about/">About this receiver</a></li>
+    </ul>
+  </noscript>
+</main>
+<footer id="rdl-footer">
+  <p>prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p>
+</footer>
+</body>
+</html>

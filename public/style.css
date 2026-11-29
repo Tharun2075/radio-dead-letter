@@ -1,0 +1,79 @@
+/* Radio Dead Letter: shared styles. Colours are the PLAN.md section 6 tokens, verbatim. */
+@font-face { font-family: "Oswald"; src: url("/fonts/oswald-500-latin.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --rdl-bg: #0F0E0C;
+  --rdl-surface: #1B1916;
+  --rdl-ink: #EDE6D3;
+  --rdl-muted: #A8A090;
+  --rdl-line: #3A352E;
+  --rdl-accent: #F0503F;
+  --rdl-tint: #2A1513;
+  --rdl-brass: #D4AE62;
+  --rdl-success: #8CC79A;
+  --rdl-warn: #D4AE62;
+  --rdl-error: #F0503F;
+  --rdl-font-display: "Oswald", "Arial Narrow", sans-serif;
+  --rdl-font-mono: "Courier Prime", "Courier New", monospace;
+  --rdl-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--rdl-bg); color: var(--rdl-ink);
+  font: 17px/1.55 var(--rdl-font-body);
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+a { color: var(--rdl-brass); text-underline-offset: 3px; }
+a:hover { color: var(--rdl-ink); }
+:focus-visible { outline: 3px solid var(--rdl-brass); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.rdl-skip { position: absolute; left: -999px; top: 0; }
+.rdl-skip:focus { left: 8px; top: 8px; z-index: 10; background: var(--rdl-surface); padding: 10px 14px; }
+
+#rdl-top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: 10px 20px; border-bottom: 1px solid var(--rdl-line); background: var(--rdl-surface);
+}
+.rdl-station-line { font: 500 15px/1.2 var(--rdl-font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--rdl-muted); margin-right: auto; }
+.rdl-station-line b { color: var(--rdl-accent); font-weight: 500; }
+.rdl-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.rdl-btn, .rdl-nav a, #rdl-lang button, #rdl-sound {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 0 14px;
+  border: 1px solid var(--rdl-line); border-radius: 4px; background: transparent;
+  color: var(--rdl-ink); font: 15px/1 var(--rdl-font-body); text-decoration: none; cursor: pointer;
+}
+.rdl-nav a:hover, .rdl-btn:hover, #rdl-lang button:hover, #rdl-sound:hover { border-color: var(--rdl-brass); color: var(--rdl-ink); }
+#rdl-lang { display: flex; gap: 4px; }
+#rdl-lang button[aria-pressed="true"], #rdl-sound[aria-pressed="true"] { border-color: var(--rdl-brass); color: var(--rdl-brass); }
+
+#rdl-search { display: flex; gap: 6px; }
+#rdl-search input {
+  min-height: 44px; width: 12em; max-width: 50vw; padding: 0 10px;
+  background: var(--rdl-bg); color: var(--rdl-ink); border: 1px solid var(--rdl-line); border-radius: 4px; font: inherit;
+}
+
+#rdl-main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 32px 20px 48px; }
+h1, h2 { font-family: var(--rdl-font-display); font-weight: 500; line-height: 1.15; letter-spacing: .01em; }
+h1 { font-size: clamp(30px, 6vw, 48px); margin: 0 0 16px; }
+h2 { font-size: 24px; margin: 32px 0 10px; }
+code, #rdl-path { font-family: var(--rdl-font-mono); background: var(--rdl-tint); color: var(--rdl-ink); padding: 1px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+#rdl-explain { color: var(--rdl-ink); max-width: 62ch; }
+.rdl-muted { color: var(--rdl-muted); }
+
+#rdl-guesses, #rdl-noscript-list, #rdl-search-results { padding-left: 1.4em; }
+#rdl-guesses li, #rdl-noscript-list li, #rdl-search-results li { margin: 6px 0; }
+#rdl-guesses a, #rdl-noscript-list a, #rdl-search-results a { display: inline-block; min-height: 44px; padding: 10px 0; font-size: 19px; }
+.rdl-why { color: var(--rdl-muted); font-size: 15px; margin-left: 6px; }
+
+#rdl-offline { border-left: 3px solid var(--rdl-warn); padding: 6px 12px; background: var(--rdl-surface); }
+
+#rdl-footer { border-top: 1px solid var(--rdl-line); padding: 16px 20px; color: var(--rdl-muted); font-size: 14px; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
