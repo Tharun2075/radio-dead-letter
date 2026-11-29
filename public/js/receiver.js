@@ -51,6 +51,8 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   if (!section) return;
 
   const baseKhz = Number(deadKhz) || 404.0;
+  // kHz per dial step. Wide enough that the far left end always sits below 400.0 (the secret).
+  const khzStep = Math.max(0.1, (baseKhz - 399.5) / 50);
   const pageById = new Map();
   if (sitemap && Array.isArray(sitemap.pages)) {
     for (const p of sitemap.pages) {
@@ -139,7 +141,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     });
     tickEl.style.left = `${p}%`;
     if (isMajor) {
-      const freqVal = (baseKhz + (p - 50) * 0.1).toFixed(1);
+      const freqVal = (baseKhz + (p - 50) * khzStep).toFixed(1);
       const numEl = el('span', { className: 'rdl-scale-num' }, freqVal);
       tickEl.appendChild(numEl);
     }
@@ -157,14 +159,19 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
       const fNum = Number(fStr);
       if (!Number.isFinite(fNum)) continue;
       const diff = fNum - baseKhz;
-      if (Math.abs(diff) <= 5.0) {
-        const gPos = clamp(Math.round(50 + diff * 10), 0, 100);
+      if (Math.abs(diff) <= 50 * khzStep) {
+        const gPos = clamp(Math.round(50 + diff / khzStep), 0, 100);
+        if (seenGhost.has('pos' + gPos)) continue;
+        seenGhost.add('pos' + gPos);
         const ghostEl = el('span', { className: 'rdl-ghost-tick' });
         ghostEl.style.left = `${gPos}%`;
-        const ghostLbl = el('span', { className: 'rdl-ghost-label' }, t('visits_ghost'));
-        ghostEl.appendChild(ghostLbl);
         scale.appendChild(ghostEl);
-        ghostItems.push({ el: ghostEl, label: ghostLbl });
+        // One label for all ghost ticks, on the first one only (no repeated text).
+        if (!ghostItems.length) {
+          const ghostLbl = el('span', { className: 'rdl-ghost-label' }, t('visits_ghost'));
+          ghostEl.appendChild(ghostLbl);
+          ghostItems.push({ el: ghostEl, label: ghostLbl });
+        }
       } else {
         outsideFreqs.push(fStr);
       }
@@ -331,7 +338,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   }
 
   function formatKhz(pos) {
-    return (baseKhz + (pos - 50) * 0.1).toFixed(1);
+    return (baseKhz + (pos - 50) * khzStep).toFixed(1);
   }
 
   function updateValueText(pos, khzStr, lockedSt) {
@@ -348,7 +355,12 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     }
   }
 
-  function renderStationOutput(lockedSt) {
+  // Rebuild only when the locked station (or language) changes, so a focused "Tune in" link survives dial moves.
+  let renderedId;
+  function renderStationOutput(lockedSt, force = false) {
+    const id = lockedSt ? lockedSt.id : null;
+    if (!force && id === renderedId) return;
+    renderedId = id;
     stationOut.textContent = '';
     for (const [id, entry] of markerMap.entries()) {
       entry.marker.classList.toggle('is-locked', Boolean(lockedSt && lockedSt.id === id));
@@ -394,13 +406,14 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
 
   function handleSecretCheck(pos) {
     if (secretOpened) return;
-    if (pos === 0) {
+    const below = (p) => p === 0 || Number(formatKhz(p)) < 400;
+    if (below(pos)) {
       if (reducedMotion()) {
         openSecret();
       } else if (!secretTimer) {
         secretTimer = window.setTimeout(() => {
           secretTimer = null;
-          if (currentPos === 0) {
+          if (below(currentPos)) {
             openSecret();
           }
         }, 1500);
@@ -506,11 +519,12 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
   });
 
   dialInput.addEventListener('keydown', (ev) => {
-    if (ev.key === 'PageUp') {
+    // ARIA slider convention: Page Down lowers the value (toward 0 and the secret), Page Up raises it.
+    if (ev.key === 'PageDown') {
       ev.preventDefault();
       stopIntroAnimations();
       seekStation(-1);
-    } else if (ev.key === 'PageDown') {
+    } else if (ev.key === 'PageUp') {
       ev.preventDefault();
       stopIntroAnimations();
       seekStation(1);
@@ -567,7 +581,7 @@ export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fra
     const khzStr = formatKhz(currentPos);
     const lockedSt = findLockedStation(currentPos);
     updateValueText(currentPos, khzStr, lockedSt);
-    renderStationOutput(lockedSt);
+    renderStationOutput(lockedSt, true);
 
     if (secretOpened) {
       const secretSec = document.getElementById('rdl-secret');
