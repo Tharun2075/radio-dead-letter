@@ -19,8 +19,9 @@
   <form id="rdl-search" action="/search/" method="get" role="search"><label for="rdl-q" data-i18n="search_label">Search this site</label><input id="rdl-q" name="q" type="search"><button type="submit" data-i18n="search_button">Search</button></form></header>
 <nav class="rdl-sitenav" aria-label="Site" data-i18n-attr="aria-label:nav_label"><ul><li><a href="/" data-i18n="title_home">Radio Dead Letter, 404 kHz</a></li><li><a href="/schedule/" data-i18n="title_schedule">Night schedule</a></li><li><a href="/archive/" data-i18n="title_archive">Broadcast archive</a></li><li><a href="/archive/last-night/" data-i18n="title_last-night">The last night</a></li><li><a href="/operators/" data-i18n="title_operators">The operators</a></li><li><a href="/about/" data-i18n="title_about">About this receiver</a></li><li><a href="/search/" data-i18n="title_search" aria-current="page">Search the band</a></li></ul></nav>
 <main id="rdl-main">
-<h1 data-i18n="title_search">Search the band</h1>
-<p class="rdl-page-lede">Type a word and we will look through every page on the station.</p>
+<h1 data-i18n="title_search" data-rdl-swap>Search the band</h1>
+<p class="rdl-page-lede" data-i18n="lede_search" data-rdl-swap>Type a word and we will look through every page on the station.</p>
+<p class="rdl-rest-en" data-i18n="rest_en" data-rdl-swap hidden></p>
 <form class="rdl-page-search" action="/search/" method="get" role="search">
 <label for="rdl-q-page">Search this site</label>
 <input id="rdl-q-page" name="q" type="search">

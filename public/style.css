@@ -3,6 +3,11 @@
 
 @font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-400-latin.woff2") format("woff2"); font-weight: 400; font-display: optional; }
 
+/* Hindi and Telugu type (OFL-1.1). unicode-range keeps English visitors from downloading them. */
+@font-face { font-family: "Noto Sans Devanagari"; src: url("/fonts/noto-sans-devanagari-400.woff2") format("woff2"); font-weight: 400; font-display: optional; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
+
+@font-face { font-family: "Noto Sans Telugu"; src: url("/fonts/noto-sans-telugu-400.woff2") format("woff2"); font-weight: 400; font-display: optional; unicode-range: U+0C00-0C7F, U+200C-200D, U+25CC; }
+
 :root {
   color-scheme: dark;
 
@@ -17,8 +22,8 @@
   --rdl-success: #8CC79A;
   --rdl-warn: #D4AE62;
   --rdl-error: #F46454;
-  --rdl-font-display: "Oswald", "Arial Narrow", sans-serif;
-  --rdl-font-mono: "Courier Prime", "Courier New", monospace;
+  --rdl-font-display: "Oswald", "Noto Sans Devanagari", "Noto Sans Telugu", "Arial Narrow", sans-serif;
+  --rdl-font-mono: "Courier Prime", "Courier New", "Noto Sans Devanagari", "Noto Sans Telugu", monospace;
   --rdl-font-body: system-ui, -apple-system, "Segoe UI", roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
 }
 
@@ -290,3 +295,5 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
   #rdl-top #rdl-home, #rdl-top #rdl-back, #rdl-top #rdl-sound, #rdl-top #rdl-search button, #rdl-top .rdl-tune > summary { padding-inline: 9px; font-size: 14px; letter-spacing: .04em; white-space: nowrap; }
   #rdl-top #rdl-home::before, #rdl-top #rdl-back::before, #rdl-top #rdl-sound::before, #rdl-top #rdl-search button::before, #rdl-top .rdl-tune > summary::before { left: 4px; top: 4px; margin-top: 0; width: 5px; height: 5px; }
 }
+
+.rdl-rest-en { font-size: 0.9375rem; color: var(--rdl-muted); border-left: 2px solid var(--rdl-line); padding-left: 0.75rem; }

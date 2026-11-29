@@ -77,6 +77,14 @@ export const STRINGS = {
     title_operators: 'The operators',
     title_about: 'About this receiver',
     title_search: 'Search the band',
+    lede_home: 'Radio Dead Letter was a night service for lost addresses. It broadcast on 404 kHz, medium wave, from eleven at night until four minutes past four.',
+    lede_schedule: 'The station kept the same hours every night for six years. If you tuned in late, you could still tell the time by what was playing.',
+    lede_archive: 'These are notes from the station log. Each night the engineer wrote down one thing that went out on air. Most of the log is lost. These pages survived.',
+    'lede_last-night': 'The transmitter was failing. The engineer said it had one hour left. Nila said that was enough.',
+    lede_operators: 'Radio Dead Letter never had more than two people in the building. A third person was never there at all, and wrote every week.',
+    lede_about: 'This site is an entry for the 404 Hackathon on haX.baby, theme Haunted / The Last Transmission. The 404 page is a receiver. When you reach an address that does not exist, it tunes to the nearest real page and helps you find what you meant.',
+    lede_search: 'Type a word and we will look through every page on the station.',
+    rest_en: '',
     'h1.again.n': "Dead air again · night {n}",
     'h1.again.signed': "Signed off here · lamp still lit",
     'foot.source': "Transmitter schematics (source on GitHub)",
@@ -177,13 +185,21 @@ export const STRINGS = {
     note_seed: '(स्टेशन की ओर से)',
     footer: 'ट्रांसमीटर लॉग: 404 Hackathon haX.baby के लिए टीम Dead Letter Office (Dr. Tharun Reddy Kandukuri) ने 24 घंटे में बनाया',
     nav_label: 'साइट',
-    title_home: 'Radio Dead Letter, 404 kHz',
+    title_home: 'रेडियो डेड लेटर, 404 kHz',
     title_schedule: 'रात का कार्यक्रम',
     title_archive: 'प्रसारण संग्रह',
     'title_last-night': 'आख़िरी रात',
     title_operators: 'ऑपरेटर',
     title_about: 'इस रिसीवर के बारे में',
     title_search: 'बैंड में खोजें',
+    lede_home: 'रेडियो डेड लेटर खोए हुए पतों के लिए रात की एक सेवा थी। यह 404 kHz मीडियम वेव पर रात ग्यारह बजे से सुबह चार बजकर चार मिनट तक प्रसारण करता था।',
+    lede_schedule: 'यह स्टेशन छह साल तक हर रात एक ही समय पर चला। अगर आप देर से ट्यून करते, तब भी जो बज रहा होता उससे समय का पता चल जाता।',
+    lede_archive: 'ये स्टेशन की लॉग-बुक के नोट हैं। हर रात जो एक बात प्रसारण में गई, उसे इंजीनियर लॉग में लिख लेते थे। ज़्यादातर लॉग खो गया है। बस ये पन्ने बचे हैं।',
+    'lede_last-night': 'ट्रांसमीटर जवाब दे रहा था। इंजीनियर ने कहा कि उसमें बस एक घंटा बचा है। नीला ने कहा, इतना काफ़ी है।',
+    lede_operators: 'रेडियो डेड लेटर की इमारत में कभी दो से ज़्यादा लोग नहीं रहे। एक तीसरा व्यक्ति वहाँ कभी आया ही नहीं, फिर भी हर हफ़्ते चिट्ठी लिखता था।',
+    lede_about: 'यह साइट haX.baby के 404 हैकाथॉन की एक प्रविष्टि है, थीम Haunted / The Last Transmission। इसका 404 पेज एक रिसीवर है। जब आप किसी ऐसे पते पर पहुँचते हैं जो मौजूद नहीं है, तो यह सबसे पास के असली पेज पर ट्यून होता है और वह ढूँढने में मदद करता है जो आप खोज रहे थे।',
+    lede_search: 'कोई शब्द लिखिए, हम स्टेशन के हर पेज में उसे ढूँढेंगे।',
+    rest_en: 'इस पेज का बाकी हिस्सा अंग्रेज़ी में है।',
     'h1.again.n': "फिर सन्नाटा · रात {n}",
     'h1.again.signed': "स्टेशन साइन ऑफ़ · लैंप अब भी जला",
     'foot.source': "ट्रांसमीटर का नक्शा (GitHub पर सोर्स कोड)",
@@ -284,13 +300,21 @@ export const STRINGS = {
     note_seed: '(స్టేషన్ వదిలినది)',
     footer: 'ట్రాన్స్‌మిటర్ లాగ్: 404 Hackathon haX.baby కోసం టీమ్ Dead Letter Office (Dr. Tharun Reddy Kandukuri) 24 గంటల్లో నిర్మించింది',
     nav_label: 'సైట్',
-    title_home: 'Radio Dead Letter, 404 kHz',
+    title_home: 'రేడియో డెడ్ లెటర్, 404 kHz',
     title_schedule: 'రాత్రి ప్రసార పట్టిక',
     title_archive: 'ప్రసారాల ఆర్కైవ్',
     'title_last-night': 'చివరి రాత్రి',
     title_operators: 'ఆపరేటర్లు',
     title_about: 'ఈ రిసీవర్ గురించి',
     title_search: 'బ్యాండ్‌లో వెతకండి',
+    lede_home: 'రేడియో డెడ్ లెటర్ తప్పిపోయిన చిరునామాల కోసం నడిచిన ఒక రాత్రి సేవ. ఇది 404 kHz మీడియం వేవ్‌లో రాత్రి పదకొండు గంటల నుంచి తెల్లవారుజామున నాలుగు గంటల నాలుగు నిమిషాల వరకు ప్రసారం చేసేది.',
+    lede_schedule: 'ఈ స్టేషన్ ఆరు సంవత్సరాల పాటు ప్రతి రాత్రి ఒకే వేళల్లో నడిచింది. మీరు ఆలస్యంగా ట్యూన్ చేసినా, అప్పుడు ఏం వస్తోందో విని సమయం చెప్పగలిగేవారు.',
+    lede_archive: 'ఇవి స్టేషన్ లాగ్‌లోని నోట్స్. ప్రతి రాత్రి ప్రసారమైన ఒక విషయాన్ని ఇంజనీర్ రాసిపెట్టేవారు. లాగ్‌లో చాలా భాగం పోయింది. ఈ పేజీలు మాత్రం మిగిలాయి.',
+    'lede_last-night': 'ట్రాన్స్‌మిటర్ పాడైపోతోంది. దానికి ఇంకా ఒక్క గంటే మిగిలుందని ఇంజనీర్ చెప్పారు. అది చాలని నీలా అంది.',
+    lede_operators: 'రేడియో డెడ్ లెటర్ భవనంలో ఎప్పుడూ ఇద్దరి కంటే ఎక్కువ మంది లేరు. మూడో వ్యక్తి ఎప్పుడూ అక్కడికి రాలేదు, అయినా ప్రతి వారం ఉత్తరం రాసేవారు.',
+    lede_about: 'ఈ సైట్ haX.baby లోని 404 హ్యాకథాన్‌కు పంపిన ఎంట్రీ, థీమ్ Haunted / The Last Transmission. దీని 404 పేజీ ఒక రిసీవర్. లేని చిరునామాకు మీరు చేరుకున్నప్పుడు, ఇది దగ్గరలోని అసలు పేజీకి ట్యూన్ అయి, మీరు వెతుకుతున్నది కనుక్కోవడానికి సహాయం చేస్తుంది.',
+    lede_search: 'ఒక పదం టైప్ చేయండి, స్టేషన్‌లోని ప్రతి పేజీలో మేము దాన్ని వెతుకుతాం.',
+    rest_en: 'ఈ పేజీలో మిగతా భాగం ఇంగ్లీష్‌లో ఉంది.',
     'h1.again.n': "మళ్ళీ నిశ్శబ్దం · రాత్రి {n}",
     'h1.again.signed': "స్టేషన్ సైన్ ఆఫ్ · దీపం ఇంకా వెలుగుతోంది",
     'foot.source': "ట్రాన్స్‌మిటర్ నక్షా (GitHub లో సోర్స్ కోడ్)",
@@ -377,6 +401,16 @@ export const SECRET_FRAGMENT = {
 };
 
 function detectInitialLang() {
+  try {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q && VALID_LANGS.has(q)) {
+      window.localStorage.setItem(STORAGE_KEY, q);
+      return q;
+    }
+  } catch {
+    // Ignore URL or storage errors
+  }
+
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored && VALID_LANGS.has(stored)) {

@@ -21,6 +21,10 @@ One dark "valve radio at night" palette. Every colour on the site comes from the
 | Oswald | 500 | headings, station call sign |
 | Courier Prime | 400 | frequency readouts, paths, postmark, fragments |
 | system-ui | 400 | body text and controls |
+| Noto Sans Devanagari | 400 | Hindi text (downloaded only when the page shows Hindi, via `unicode-range`) |
+| Noto Sans Telugu | 400 | Telugu text (downloaded only when the page shows Telugu, via `unicode-range`) |
+
+The Noto fonts are type only: they add no colour, and the colour lock in `BRAND.lock` is unchanged. Licences: `public/fonts/OFL-NotoSansDevanagari.txt`, `public/fonts/OFL-NotoSansTelugu.txt`. Both load with `font-display: optional`, so the layout never shifts when they arrive.
 
 Contrast: ink, muted and brass on bg pass WCAG AA for body text (axe-core reports 0 contrast violations, see `docs/reports/axe-404.txt`).
 

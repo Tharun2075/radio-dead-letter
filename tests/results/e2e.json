@@ -1,6 +1,6 @@
 {
-  "base": "https://c12-preview.radio-dead-letter.pages.dev",
-  "at": "2026-11-29T18:28:02.559Z",
+  "base": "https://c13-preview.radio-dead-letter.pages.dev",
+  "at": "2026-11-29T18:50:40.727Z",
   "results": [
     {
       "name": "404 status",
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 83253,
+      "value": 85626,
       "target": "<307200"
     },
     {
@@ -98,6 +98,133 @@
     },
     {
       "name": "0 failed requests (404)",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "dial keys: End=100, Page Down=90, Page Up=100",
+      "pass": true,
+      "value": {
+        "end": "100",
+        "down": "90",
+        "up": "100"
+      },
+      "target": "100/90/100"
+    },
+    {
+      "name": "dial aria-valuetext names a station or the band",
+      "pass": true,
+      "value": {
+        "end": "408.2 kHz, static",
+        "down": "407.2 kHz, Search the band, match 10"
+      },
+      "target": "non-empty text"
+    },
+    {
+      "name": "announcements polite, never assertive",
+      "pass": true,
+      "value": true,
+      "target": "polite only"
+    },
+    {
+      "name": "Home = lowest and opens the secret",
+      "pass": true,
+      "value": {
+        "v": "0",
+        "open": true
+      },
+      "target": "0 + secret open"
+    },
+    {
+      "name": "0 console errors (dial keys)",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "/about/ in hi: lang attrs, title, lede, rest-in-English line",
+      "pass": true,
+      "value": {
+        "html": "hi",
+        "h1": "hi",
+        "title": "इस रिसीवर के बारे में · Radio Dead Letter",
+        "lede": "यह साइट haX.baby के 404 हैकाथॉन की एक प्रविष्टि है, थीम Haunted / The Last Transmission। इसका 404 पेज एक रिसीवर है। जब आप किसी ऐसे पते पर पहुँचते हैं जो मौजूद नहीं है, तो यह सबसे पास के असली पेज पर ट्यून होता है और वह ढूँढने में मदद करता है जो आप खोज रहे थे।",
+        "rest": true,
+        "store": "hi"
+      },
+      "target": "all swapped"
+    },
+    {
+      "name": "/about/ back to en",
+      "pass": true,
+      "value": {
+        "html": "en",
+        "rest": true,
+        "lede": "This site is an entry for the 404 Hackathon on haX.baby, theme Haunted / The Last Transmission. The 404 page is a receiver. When you reach an address that does not exist, it tunes to the nearest real page and helps you find what you meant."
+      },
+      "target": "en restored"
+    },
+    {
+      "name": "0 console errors (/about/ hi)",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "/schedule/ in te: lang attrs, title, lede, rest-in-English line",
+      "pass": true,
+      "value": {
+        "html": "te",
+        "h1": "te",
+        "title": "రాత్రి ప్రసార పట్టిక · Radio Dead Letter",
+        "lede": "ఈ స్టేషన్ ఆరు సంవత్సరాల పాటు ప్రతి రాత్రి ఒకే వేళల్లో నడిచింది. మీరు ఆలస్యంగా ట్యూన్ చేసినా, అప్పుడు ఏం వస్తోందో విని సమయం చెప్పగలిగేవారు.",
+        "rest": true,
+        "store": "te"
+      },
+      "target": "all swapped"
+    },
+    {
+      "name": "/schedule/ back to en",
+      "pass": true,
+      "value": {
+        "html": "en",
+        "rest": true,
+        "lede": "The station kept the same hours every night for six years. If you tuned in late, you could still tell the time by what was playing."
+      },
+      "target": "en restored"
+    },
+    {
+      "name": "0 console errors (/schedule/ te)",
+      "pass": true,
+      "value": [],
+      "target": 0
+    },
+    {
+      "name": "/ in hi: lang attrs, title, lede, rest-in-English line",
+      "pass": true,
+      "value": {
+        "html": "hi",
+        "h1": "hi",
+        "title": "रेडियो डेड लेटर, 404 kHz · Radio Dead Letter",
+        "lede": "रेडियो डेड लेटर खोए हुए पतों के लिए रात की एक सेवा थी। यह 404 kHz मीडियम वेव पर रात ग्यारह बजे से सुबह चार बजकर चार मिनट तक प्रसारण करता था।",
+        "rest": true,
+        "store": "hi"
+      },
+      "target": "all swapped"
+    },
+    {
+      "name": "/ back to en",
+      "pass": true,
+      "value": {
+        "html": "en",
+        "rest": true,
+        "lede": "Radio Dead Letter was a night service for lost addresses. It broadcast on 404 kHz, medium wave, from eleven at night until four minutes past four."
+      },
+      "target": "en restored"
+    },
+    {
+      "name": "0 console errors (/ hi)",
       "pass": true,
       "value": [],
       "target": 0
@@ -463,7 +590,7 @@
       "name": "Page Down reaches the secret below 400.0",
       "pass": true,
       "value": {
-        "presses": 3,
+        "presses": 4,
         "khz": "399.2 kHz"
       },
       "target": "<12 presses"

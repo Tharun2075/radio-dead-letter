@@ -19,9 +19,10 @@
   <form id="rdl-search" action="/search/" method="get" role="search"><label for="rdl-q" data-i18n="search_label">Search this site</label><input id="rdl-q" name="q" type="search"><button type="submit" data-i18n="search_button">Search</button></form></header>
 <nav class="rdl-sitenav" aria-label="Site" data-i18n-attr="aria-label:nav_label"><ul><li><a href="/" data-i18n="title_home">Radio Dead Letter, 404 kHz</a></li><li><a href="/schedule/" data-i18n="title_schedule">Night schedule</a></li><li><a href="/archive/" data-i18n="title_archive">Broadcast archive</a></li><li><a href="/archive/last-night/" data-i18n="title_last-night">The last night</a></li><li><a href="/operators/" data-i18n="title_operators">The operators</a></li><li><a href="/about/" data-i18n="title_about" aria-current="page">About this receiver</a></li><li><a href="/search/" data-i18n="title_search">Search the band</a></li></ul></nav>
 <main id="rdl-main">
-<h1 data-i18n="title_about">About this receiver</h1>
+<h1 data-i18n="title_about" data-rdl-swap>About this receiver</h1>
 <h2>What this is</h2>
-<p>This site is an entry for the 404 Hackathon on haX.baby, theme Haunted / The Last Transmission. The 404 page is a receiver. When you reach an address that does not exist, it tunes to the nearest real page and helps you find what you meant.</p>
+<p data-i18n="lede_about" data-rdl-swap>This site is an entry for the 404 Hackathon on haX.baby, theme Haunted / The Last Transmission. The 404 page is a receiver. When you reach an address that does not exist, it tunes to the nearest real page and helps you find what you meant.</p>
+<p class="rdl-rest-en" data-i18n="rest_en" data-rdl-swap hidden></p>
 <h2>Demo video (56 s, captions burned in; sound on is optional, muted by default)</h2>
 <video src="/demo/radio-dead-letter-60s.mp4" controls preload="none" width="640" style="max-width:100%;height:auto" aria-describedby="rdl-demo-times"></video>
 <ul id="rdl-demo-times">
@@ -33,7 +34,7 @@
 <h2>Credits and licences</h2>
 <ul>
 <li>Code: MIT licence.</li>
-<li>Fonts: Oswald and Courier Prime, under the SIL Open Font License 1.1.</li>
+<li>Fonts: Oswald, Courier Prime, Noto Sans Devanagari and Noto Sans Telugu, under the SIL Open Font License 1.1.</li>
 <li>Sound: all synthesised in your browser with Web Audio. No recordings.</li>
 <li>Images: all drawn in SVG and CSS.</li>
 <li>Story and characters are fictional.</li>

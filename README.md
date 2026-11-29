@@ -1,6 +1,6 @@
 # Radio Dead Letter, 404 kHz
 
-Radio Dead Letter is a night station that went silent mid-sentence. Every missing page on this site is its dead frequency, 404 kHz: tune the dial, hear the static, and Nila, the last operator, reads out the address you typed and points you to the three pages you most likely meant.
+On Radio Dead Letter, every missing page is a dead frequency, 404 kHz, where lost visitors leave letters that the station forwards to the next lost visitor. The tuning dial is the "did you mean": the station nearest your dead frequency is the page you most likely meant, so a small turn finds it. Behind it is a night station that went silent mid-sentence: tune the dial, hear the static, and Nila, the last operator, reads out the address you typed and names the three pages you most likely meant.
 
 - Live: https://radio-dead-letter.pages.dev
 - Broken URL to try: https://radio-dead-letter.pages.dev/weather/mooon
@@ -110,6 +110,7 @@ browser only. Written with India's Digital Personal Data Protection Act 2023 in 
 
 - Code: MIT (see LICENSE).
 - Fonts: Oswald and Courier Prime, SIL Open Font License 1.1 (see `public/fonts/OFL.txt`).
+- Fonts: Noto Sans Devanagari and Noto Sans Telugu (from google/fonts, subset to their scripts), SIL Open Font License 1.1 (see `public/fonts/OFL-NotoSansDevanagari.txt` and `public/fonts/OFL-NotoSansTelugu.txt`). Only Hindi and Telugu readers download them.
 - Sounds: synthesised live with the Web Audio API. Drawings: our own SVG and CSS.
 - Test tools, used in development only: Playwright (Apache-2.0), axe-core (MPL-2.0), Lighthouse (Apache-2.0).
 - The station, its operator and its broadcasts are fictional.

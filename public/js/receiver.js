@@ -659,7 +659,13 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
     }
   }
 
+  let introGlideTimer = null;
   function stopIntroAnimations() {
+    // A listener who has touched the dial keeps it: the intro glide never overrides them.
+    if (introGlideTimer) {
+      window.clearTimeout(introGlideTimer);
+      introGlideTimer = null;
+    }
     if (typingTimer) {
       window.clearInterval(typingTimer);
       typingTimer = null;
@@ -719,19 +725,16 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
       tuneToSecret();
       return;
     }
-    // ARIA slider convention: Page Down lowers the value (toward 0 and the secret), Page Up raises it.
-    if (ev.key === 'PageDown') {
+    // ARIA slider convention: Page Up/Down move ten steps, Home/End jump to the ends.
+    // Home lands on 0, which is the secret band.
+    if (ev.key === 'PageDown' || ev.key === 'PageUp') {
       ev.preventDefault();
       stopIntroAnimations();
-      seekStation(-1);
-    } else if (ev.key === 'PageUp') {
-      ev.preventDefault();
-      stopIntroAnimations();
-      seekStation(1);
+      const step = ev.key === 'PageUp' ? 10 : -10;
+      setDialPosition(Math.max(0, Math.min(100, currentPos + step)));
     } else if (ev.key === 'Home') {
       ev.preventDefault();
-      stopIntroAnimations();
-      setDialPosition(0);
+      tuneToSecret();
     } else if (ev.key === 'End') {
       ev.preventDefault();
       stopIntroAnimations();
@@ -833,7 +836,8 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
       }
     }, stepMs);
 
-    window.setTimeout(() => {
+    introGlideTimer = window.setTimeout(() => {
+      introGlideTimer = null;
       if (typingTimer) {
         window.clearInterval(typingTimer);
         typingTimer = null;

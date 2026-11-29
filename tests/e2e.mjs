@@ -70,6 +70,41 @@ async function axe(page) {
   await ctx.close();
 }
 
+// 1a. Dial keys: End = highest, Page Up/Down = 10 steps, Home = lowest (secret band); valuetext names the station; polite live region.
+{
+  const { ctx, page, errors } = await fresh({ viewport: { width: 1280, height: 844 } });
+  await page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
+  await page.focus("#rdl-dial");
+  const st = () => page.evaluate(() => { const d = document.getElementById("rdl-dial"); return { v: d.value, vt: d.getAttribute("aria-valuetext") || "" }; });
+  await page.keyboard.press("End"); await page.waitForTimeout(300); const end = await st();
+  await page.keyboard.press("PageDown"); await page.waitForTimeout(300); const down = await st();
+  await page.keyboard.press("PageUp"); await page.waitForTimeout(300); const up = await st();
+  const polite = await page.evaluate(() => [...document.querySelectorAll("[aria-live]")].some((n) => n.getAttribute("aria-live") === "polite") && ![...document.querySelectorAll("[aria-live]")].some((n) => n.getAttribute("aria-live") === "assertive"));
+  ok("dial keys: End=100, Page Down=90, Page Up=100", end.v === "100" && down.v === "90" && up.v === "100", { end: end.v, down: down.v, up: up.v }, "100/90/100");
+  ok("dial aria-valuetext names a station or the band", end.vt.length > 3 && down.vt.length > 3, { end: end.vt, down: down.vt }, "non-empty text");
+  ok("announcements polite, never assertive", polite, polite, "polite only");
+  await page.keyboard.press("Home"); await page.waitForTimeout(2200);
+  const home = await page.evaluate(() => ({ v: document.getElementById("rdl-dial").value, open: !document.getElementById("rdl-secret").hidden }));
+  ok("Home = lowest and opens the secret", home.v === "0" && home.open, home, "0 + secret open");
+  ok("0 console errors (dial keys)", errors.length === 0, errors.slice(0, 3), 0);
+  await ctx.close();
+}
+
+// 1a2. Real pages honour the chosen language: ?lang= and rdl.lang swap title, h1 and first paragraph; the rest says it stays in English.
+for (const [lg, path] of [["hi", "/about/"], ["te", "/schedule/"], ["hi", "/"]]) {
+  const { ctx, page, errors } = await fresh({ viewport: { width: 390, height: 844 } });
+  await page.goto(BASE + path + "?lang=" + lg, { waitUntil: "networkidle" });
+  const r = await page.evaluate(() => ({ html: document.documentElement.lang, h1: document.querySelector("main h1").lang, title: document.title, lede: (document.querySelector("[data-i18n^=lede_]") || {}).textContent || "", rest: !document.querySelector(".rdl-rest-en").hidden, store: localStorage.getItem("rdl.lang") }));
+  const script = lg === "hi" ? /[\u0900-\u097F]/ : /[\u0C00-\u0C7F]/;
+  ok(`${path} in ${lg}: lang attrs, title, lede, rest-in-English line`, r.html === lg && r.h1 === lg && script.test(r.title) && script.test(r.lede) && r.rest && r.store === lg, r, "all swapped");
+  await openTune(page);
+  await page.click("#rdl-lang button[data-lang=en]");
+  const en = await page.evaluate(() => ({ html: document.documentElement.lang, rest: document.querySelector(".rdl-rest-en").hidden, lede: document.querySelector("[data-i18n^=lede_]").textContent }));
+  ok(`${path} back to en`, en.html === "en" && en.rest && /[A-Za-z]/.test(en.lede), en, "en restored");
+  ok(`0 console errors (${path} ${lg})`, errors.length === 0, errors.slice(0, 3), 0);
+  await ctx.close();
+}
+
 // 1b. Cycle 5: hint target size/overlap per width, plain h1, Nila quotes the typed word, no-JS server guesses.
 for (const w of [375, 390, 1280]) {
   const { ctx, page } = await fresh({ viewport: { width: w, height: 844 } });

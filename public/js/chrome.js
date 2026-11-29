@@ -29,6 +29,22 @@ export async function initChrome() {
   };
   relabelFoot();
   document.addEventListener("rdl:lang", relabelFoot);
+  // Real pages: the title, h1 and first paragraph follow the chosen language; the rest stays English and says so.
+  const swapped = document.querySelectorAll("[data-rdl-swap]");
+  if (swapped.length) {
+    const main = document.getElementById("rdl-main");
+    const page = document.body.dataset.page;
+    const relang = () => {
+      const lg = i18n.getLang();
+      for (const el of swapped) el.lang = lg;
+      if (main) { if (lg === "en") main.removeAttribute("lang"); else main.lang = "en"; }
+      for (const el of document.querySelectorAll(".rdl-rest-en")) el.hidden = lg === "en";
+      if (page) document.title = `${i18n.t("title_" + page)} · Radio Dead Letter`;
+    };
+    document.addEventListener("rdl:lang", relang);
+    i18n.applyI18n(document);
+    relang();
+  }
   i18n.applyI18n(document);
   const btn = document.getElementById("rdl-sound");
   if (btn) {
