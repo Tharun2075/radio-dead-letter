@@ -1,13 +1,13 @@
 # The Last Transmission
 
 Radio Dead Letter was a small night station that read out letters nobody could deliver. Every night at
-404 kHz, the operator, Nila, read the lost letters aloud, hoping someone would recognise their own.
+404 kHz, the operator, Nila, read them aloud.
 One night the station went silent, mid-sentence.
 
 On this site, a missing page is that dead frequency. When you type an address that does not exist,
 you land on the station's old receiver. It still does the one job it always did: it forwards lost
 things. It tells you plainly that the page is not here, and the dial puts the pages you most likely
-meant closest to your dead frequency, so a small turn takes you home.
+meant closest to your dead frequency, so a small turn finds your page.
 
 Each wrong address brings in a different fragment of the final broadcast, so a third visit still
 surprises. Twelve fragments are easy to find. The thirteenth is hidden: a red-ink note says something
@@ -18,7 +18,7 @@ like the signal did.
 
 We built it with plain HTML, CSS and JavaScript, no framework. Cloudflare Pages serves a real 404 page,
 a small function keeps the guestbook, Web Audio makes the static, and a service worker keeps the receiver
-working offline. It speaks English, Hindi and Telugu.
+working offline.
 
 Claude Code wrote code, copy and tests with us; Gemini drafted the first Hindi and Telugu lines and
 receiver parts. Next we would add more fragments and voice for the operator.
