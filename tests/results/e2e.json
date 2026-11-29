@@ -1,6 +1,6 @@
 {
-  "base": "https://radio-dead-letter.pages.dev",
-  "at": "2026-11-29T20:18:53.629Z",
+  "base": "http://127.0.0.1:57974",
+  "at": "2026-11-29T20:16:33.405Z",
   "results": [
     {
       "name": "404 status",
@@ -35,7 +35,7 @@
     {
       "name": "guestbook notes shown",
       "pass": true,
-      "value": 5,
+      "value": 3,
       "target": ">=3"
     },
     {
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 86717,
+      "value": 196768,
       "target": "<307200"
     },
     {
