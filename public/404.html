@@ -22,8 +22,9 @@
   </nav>
   <form id="rdl-search" action="/search/" method="get" role="search">
     <label for="rdl-q" class="rdl-skip" data-i18n="search_label">Search the site</label>
-    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
+    <input id="rdl-q" name="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" aria-controls="rdl-q-live">
     <button class="rdl-btn" type="submit" data-i18n="search_button">Search</button>
+    <ul id="rdl-q-live" class="rdl-q-live" aria-live="polite" hidden></ul>
   </form>
   <button id="rdl-sound" type="button" aria-pressed="false" hidden>Sound: off</button>
   <nav id="rdl-lang" aria-label="Language" hidden>
@@ -34,6 +35,14 @@
 </header>
 <main id="rdl-main">
   <h1 data-i18n="h1">Nothing is broadcasting at this address.</h1>
+  <div id="rdl-strip" class="rdl-strip" aria-hidden="true">
+    <div class="rdl-strip-dial">
+      <span class="rdl-strip-mark">404.0</span>
+      <span class="rdl-strip-needle"></span>
+    </div>
+    <p class="rdl-strip-readout"><span id="rdl-strip-khz">404.0 kHz</span> <span class="rdl-strip-air">dead air</span> <span class="rdl-meter"><i></i><i></i><i></i><i></i><i></i></span></p>
+    <p class="rdl-postmark"><span>Returned to sender</span> <span id="rdl-postmark-line">No such address</span></p>
+  </div>
   <p id="rdl-explain">The page <code id="rdl-path">you asked for</code> does not exist on this site (error 404). It may have moved, or the link has a typo. The pages closest to what you typed are listed below.</p>
   <p id="rdl-offline" hidden>You are offline. These suggestions come from the copy saved on your device.</p>
 
@@ -62,6 +71,7 @@
 </main>
 <footer id="rdl-footer">
   <p data-i18n="footer">prototype built in 24 h for 404 Hackathon haX.baby by team Dead Letter Office (Dr. Tharun Reddy Kandukuri)</p>
+  <p><a href="https://github.com/Tharun2075/radio-dead-letter">Source code on GitHub</a> · <a href="/about/">About, tests and reports</a></p>
 </footer>
 </body>
 </html>
