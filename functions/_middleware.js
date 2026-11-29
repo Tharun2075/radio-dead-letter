@@ -52,6 +52,7 @@ export async function onRequest(context) {
     headers.set("cache-control", "no-cache");
     const out = new HTMLRewriter()
       .on("#rdl-guesses-h", { element(el) { if (weak) { el.setInnerContent(NONE); el.setAttribute("data-i18n", "guesses_none"); } } })
+      .on("title", { element(el) { el.setInnerContent(`Dead frequency ${khz} kHz · Radio Dead Letter`); } })
       .on("#rdl-path", { element(el) { el.setInnerContent(typed); } })
       .on("#rdl-h1-text", { element(el) { el.setInnerContent(`Dead air on ${khz} kHz: the page at this address was not found.`); } })
       .on("#rdl-strip-mark", { element(el) { el.setInnerContent(khz); } })

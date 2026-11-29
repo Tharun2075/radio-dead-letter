@@ -162,8 +162,9 @@ export function deadFrequency(norm) {
   return (400 + (fnv1a(norm) % 100) / 10).toFixed(1);
 }
 
+// The fragment follows the dial: each tenth of a kHz carries its own slot, so the frequency you see and the words you hear belong together.
 export function fragmentIndex(norm) {
-  return fnv1a(norm + "#frag") % 12;
+  return Math.round(Number(deadFrequency(norm)) * 10) % 12;
 }
 
 const clampPos = (p) => Math.max(6, Math.min(94, p));

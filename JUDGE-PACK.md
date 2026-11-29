@@ -70,7 +70,7 @@ cache-control: no-store
 | Test | Result | Target | Saved output |
 |---|---|---|---|
 | Status script | 39/39 status checks (25 nonsense paths 404, 14 real 200) | all pass | [tests/results/status.txt](tests/results/status.txt) |
-| Browser checks (Playwright, 375/390/1280 + no-JS) | 78/78 browser checks | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
+| Browser checks (Playwright, 375/390/1280 + no-JS) | 85/85 browser checks | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
 | axe-core 4.14.1 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
 | Lighthouse 13.5 on the live 404 (`/weather/mooon`, status 404) | Load: Perf 100, A11y 100, Best Practices 96. Page after load: A11y 100, Best Practices 100, SEO 100 | Perf >= 95, A11y >= 95 | [lh-live-404-summary.json](docs/evidence/lighthouse/lh-live-404-summary.json), [.html](docs/evidence/lighthouse/lh-live-404.html) / [.json](docs/evidence/lighthouse/lh-live-404.json); the network table in the report lists `/weather/mooon` with `"statusCode":404` |
 | Lighthouse, home and 404, mobile and desktop | Perf 99-100, A11y 100 on all four | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt) |

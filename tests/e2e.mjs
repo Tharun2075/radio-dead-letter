@@ -216,7 +216,7 @@ for (const w of [375, 390]) for (const lang of ["en", "hi", "te"]) for (const pa
   const { ctx, page } = await fresh({ viewport: { width: 375, height: 667 }, javaScriptEnabled: false });
   await page.goto(BASE + "/weather/mooon", { waitUntil: "load" });
   const r = await page.evaluate(() => { const q = document.getElementById("rdl-q").getBoundingClientRect(); return { header: Math.round(document.getElementById("rdl-top").getBoundingClientRect().height), qVisible: q.width > 0 && q.bottom <= innerHeight, h1: document.getElementById("rdl-h1").textContent.trim() }; });
-  ok("no-JS 375px: search visible, header <=150, station name in h1", r.qVisible && r.header <= 150 && /^Radio Dead Letter · 404 kHz/.test(r.h1) && /not found/.test(r.h1), r, "visible, <=150, eyebrow + plain h1");
+  ok("no-JS 375px: search visible, header <=150, station name in h1", r.qVisible && r.header <= 150 && /^Radio Dead Letter · lost letters, forwarded/.test(r.h1) && /not found/.test(r.h1), r, "visible, <=150, eyebrow + plain h1");
   await ctx.close();
 }
 
@@ -291,6 +291,34 @@ for (const w of [375, 390]) for (const lang of ["en", "hi", "te"]) for (const pa
     ok(`${w}px: no sideways scroll`, r.scrollW <= r.innerW, r, "scrollWidth <= innerWidth");
     await v.ctx.close();
   }
+}
+
+// 2d. Every night keeps the plain "not found" clause (en/hi/te, visits 1-3, <=3 lines at 375); title and eyebrow lead with the station;
+// one listener on three wrong addresses in a row never hears the same fragment twice.
+{
+  const plain = { en: /not found/, hi: /नहीं मिला/, te: /దొరకలేదు/ };
+  for (const lg of ["en", "hi", "te"]) {
+    const v = await fresh({ viewport: { width: 375, height: 667 } });
+    const seen = [];
+    for (let n = 1; n <= 3; n++) {
+      await v.page.goto(BASE + "/weather/mooon?lang=" + lg, { waitUntil: "networkidle" });
+      await v.page.waitForSelector("#rdl-fragment", { timeout: 5000 });
+      const r = await v.page.evaluate(() => { const h = document.getElementById("rdl-h1-text"), cs = getComputedStyle(h); return { h1: h.textContent, lines: Math.round(h.getBoundingClientRect().height / parseFloat(cs.lineHeight)), title: document.title, kicker: document.querySelector(".rdl-kicker").textContent }; });
+      seen.push(r);
+    }
+    ok(`${lg}: h1 keeps the plain not-found clause on visits 1-3, <=3 lines at 375`, seen.every((r) => plain[lg].test(r.h1) && r.lines <= 3), seen.map((r) => [r.h1, r.lines]), "clause on every visit");
+    ok(`${lg}: title starts with the dead frequency, eyebrow names the station`, seen.every((r) => /kHz/.test(r.title) && !/^404|Nothing/.test(r.title) && r.kicker.length > 0 && !/404 kHz/.test(r.kicker)), seen[2], "title + eyebrow twist");
+    await v.ctx.close();
+  }
+  const v = await fresh();
+  const frags = [];
+  for (const path of ["/weather/mooon", "/cats/are/liquid", "/abuot", "/zzq/qq", "/old/news/x"]) {
+    await v.page.goto(BASE + path, { waitUntil: "networkidle" });
+    await v.page.waitForSelector("#rdl-fragment", { timeout: 5000 });
+    frags.push(await v.page.evaluate(() => document.querySelector("#rdl-fragment .rdl-fragment-head").textContent));
+  }
+  ok("five wrong addresses in a row: five different fragments", new Set(frags).size === frags.length, frags, "no repeat");
+  await v.ctx.close();
 }
 
 writeFileSync(OUT + "e2e.json", JSON.stringify({ base: BASE, at: new Date().toISOString(), results }, null, 2));

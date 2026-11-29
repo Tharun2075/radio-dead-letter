@@ -1,4 +1,4 @@
-# The Last Transmission
+# Radio Dead Letter: lost letters, forwarded
 
 Every wrong address has its own dead frequency, and the pages you most likely meant sit nearest it on the dial; lost visitors leave letters there for the next one. The dial itself is the "did you mean". Radio Dead Letter was a small night station that read out letters nobody could deliver. Every night at 404 kHz, the operator, Nila, read them aloud. One night the station went silent, mid-sentence.
 
@@ -11,3 +11,5 @@ Each wrong address brings in a different fragment of the final broadcast. Twelve
 You can leave a letter for the next lost visitor. Letters fade after ninety days, like the signal did.
 
 We built it with plain HTML, CSS and JavaScript on Cloudflare Pages: a real HTTP 404, a small function for the guestbook, Web Audio for the static (muted until you switch it on), and a service worker that keeps the receiver working offline. Next we would add more fragments and a voice for the operator.
+
+The world we picked from the contest list: Haunted / The Last Transmission.
