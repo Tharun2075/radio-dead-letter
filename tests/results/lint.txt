@@ -1,0 +1,4 @@
+# npm run lint  (2026-11-29T18:17:01Z)
+# eslint v10.16.0 (@eslint/js recommended) + stylelint 18.1.0 (stylelint-config-standard)
+eslint: 0 errors, 0 warnings (11 browser files + functions + tests)
+stylelint: 0 errors, 0 warnings (public/style.css, public/receiver.css)

@@ -24,11 +24,11 @@ if (!process.env.CDP_URL && !process.env.CHROME_PATH) {
       for (const n of names) for (const r of rel) {
         const exe = join(dir, n, r);
         if (found || !existsSync(exe)) continue;
-        try { await (await chromium.launch({ executablePath: exe })).close(); process.env.CHROME_PATH = exe; found = true; console.log("using cached Chromium: " + exe); } catch {}
+        try { await (await chromium.launch({ executablePath: exe })).close(); process.env.CHROME_PATH = exe; found = true; console.log("using cached Chromium: " + exe); } catch { /* ignore */ }
       }
       if (!found) console.log("Chromium missing: run `npx playwright install chromium`");
     }
-  } catch {}
+  } catch { /* ignore */ }
 }
 const s = await startServer(0);
 const base = `http://127.0.0.1:${s.port}`;

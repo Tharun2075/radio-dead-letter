@@ -53,7 +53,7 @@ function decodeSafe(s) {
 function upgradeBack() {
   const back = $("rdl-back");
   let sameOrigin = false;
-  try { sameOrigin = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  try { sameOrigin = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) { /* ignore */ }
   if (sameOrigin && history.length > 1) {
     back.addEventListener("click", (e) => { e.preventDefault(); history.back(); });
   } else {

@@ -54,7 +54,7 @@ test("guess cases: >= 31/34 top-1, 34/34 top-3, labels as expected, rank 0 neare
     lines.push(`${hit ? "OK  " : ids.includes(want) ? "TOP3" : "MISS"} ${path} -> ${ranked.weak ? "no-match " : ""}${ranked.map((r) => `${r.id}:${r.score}:${r.reason}${r.word ? "=" + r.word : ""}`).join(" ")} (want ${want ?? "no-match"}${label ? ", label " + label : ""})`);
   }
   lines.push(`top-1 ${top1}/${cases.length}  top-3 ${top3}/${cases.length}`);
-  try { mkdirSync(join(here, "results"), { recursive: true }); writeFileSync(join(here, "results/guess-cases.txt"), lines.join("\n") + "\n"); } catch (e) {}
+  try { mkdirSync(join(here, "results"), { recursive: true }); writeFileSync(join(here, "results/guess-cases.txt"), lines.join("\n") + "\n"); } catch (e) { /* ignore */ }
   assert.ok(top1 >= 31, `top-1 ${top1}/${cases.length}\n${lines.join("\n")}`);
   assert.equal(top3, cases.length, lines.join("\n"));
 });
@@ -67,7 +67,7 @@ test("case and trailing-slash typos: 4/4 top-1", () => {
     const ranked = guess(path, sitemap);
     lines.push(`${ranked[0].id === want ? "OK  " : "MISS"} ${path} -> ${ranked.map((r) => `${r.id}:${r.score}:${r.reason}`).join(" ")} (want ${want})`);
   }
-  try { mkdirSync(join(here, "results"), { recursive: true }); writeFileSync(join(here, "results/guess-case-slash.txt"), lines.join("\n") + "\n"); } catch (e) {}
+  try { mkdirSync(join(here, "results"), { recursive: true }); writeFileSync(join(here, "results/guess-case-slash.txt"), lines.join("\n") + "\n"); } catch (e) { /* ignore */ }
   for (const [path, want] of caseSlashCases) assert.equal(guess(path, sitemap)[0].id, want, lines.join("\n"));
 });
 

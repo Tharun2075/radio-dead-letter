@@ -4,7 +4,7 @@
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 const require = createRequire(import.meta.url);
-const pw = (() => { for (const p of ["playwright", process.env.HOME + "/node_modules/playwright"]) { try { return require(p); } catch (e) {} } throw new Error("playwright not found"); })();
+const pw = (() => { for (const p of ["playwright", process.env.HOME + "/node_modules/playwright"]) { try { return require(p); } catch (e) { /* ignore */ } } throw new Error("playwright not found"); })();
 const AXE = process.env.AXE_JS || [new URL("../node_modules/axe-core/axe.min.js", import.meta.url).pathname].find((p) => existsSync(p)) || "/opt/homebrew/lib/node_modules/@axe-core/cli/node_modules/axe-core/axe.min.js";
 const BASE = (process.argv[2] || "https://radio-dead-letter.pages.dev").replace(/\/$/, "");
 const OUT = new URL("./results/", import.meta.url).pathname;
@@ -159,7 +159,7 @@ for (const w of [375, 390, 1280]) {
 // 1280 px: the 404 top bar is one row in every language (all controls share one line, none spill off screen).
 for (const lang of ["en", "hi", "te"]) {
   const { ctx, page } = await fresh({ viewport: { width: 1280, height: 800 } });
-  await page.addInitScript((l) => { try { localStorage.setItem("rdl.lang", l); } catch (e) {} }, lang);
+  await page.addInitScript((l) => { try { localStorage.setItem("rdl.lang", l); } catch (e) { /* ignore */ } }, lang);
   await page.goto(BASE + "/weather/mooon", { waitUntil: "networkidle" });
   const r = await page.evaluate(() => { const h = document.getElementById("rdl-top"), hb = h.getBoundingClientRect(); const c = [...h.querySelectorAll("a, button, input, .rdl-station-line")].filter((e) => e.offsetParent && e.getBoundingClientRect().width > 0).map((e) => e.getBoundingClientRect()); const mids = c.map((b) => (b.top + b.bottom) / 2); return { header: Math.round(hb.height), spread: Math.round(Math.max(...mids) - Math.min(...mids)), right: Math.round(Math.max(...c.map((b) => b.right))), innerW: innerWidth }; });
   ok(`1280px ${lang}: 404 top bar is one row`, r.header <= 90 && r.spread <= 12 && r.right <= r.innerW, r, "header <=90, centres within 12 px, nothing off screen");
@@ -169,7 +169,7 @@ for (const lang of ["en", "hi", "te"]) {
 // Phones: Home, Back, Search box + key and Sound on the first screen, fold closed, header <=150 px, en/hi/te, 404 and real pages.
 for (const w of [375, 390]) for (const lang of ["en", "hi", "te"]) for (const path of ["/weather/mooon", "/about/"]) {
   const { ctx, page } = await fresh({ viewport: { width: w, height: 667 } });
-  await page.addInitScript((l) => { try { localStorage.setItem("rdl.lang", l); } catch (e) {} }, lang);
+  await page.addInitScript((l) => { try { localStorage.setItem("rdl.lang", l); } catch (e) { /* ignore */ } }, lang);
   await page.goto(BASE + path, { waitUntil: "networkidle" });
   const r = await page.evaluate(() => { const vis = (sel) => { const e = document.querySelector(sel); if (!e) return false; const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return b.width > 0 && b.height > 0 && b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth && cs.visibility !== "hidden"; }; return { header: Math.round(document.getElementById("rdl-top").getBoundingClientRect().height), fold: document.getElementById("rdl-tune").open, home: vis("#rdl-home"), back: vis("#rdl-back"), q: vis("#rdl-q"), go: vis("#rdl-search button"), sound: vis("#rdl-sound") }; });
   ok(`${w}px ${lang} ${path}: Home/Back/Search/Sound on first screen, header <=150`, r.header <= 150 && !r.fold && r.home && r.back && r.q && r.go && r.sound, r, "all visible, fold closed, header <=150");

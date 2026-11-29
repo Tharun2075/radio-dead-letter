@@ -40,7 +40,7 @@ and `npx playwright install chromium` once (the browser the e2e checks use).
     npx playwright install chromium
     npm test                           # local: starts tests/serve.mjs, runs status + guess + browser checks, stops it
     npm run test:live                  # same status + browser checks against https://radio-dead-letter.pages.dev
-    npm run test:guess                 # guess unit tests only (34 cases: 30 typo and old-route cases 30/30 top-1, 30/30 top-3, gate >= 27/30; plus 4 case and trailing-slash typos /Archive/, /About/, /SCHEDULE, /operators// 4/4 top-1)
+    npm run test:guess                 # guess unit tests only (38 cases: 34 typo, old-route and wrong-word cases 34/34 top-1, 34/34 top-3, gate >= 31/34, each with its expected label (close spelling, same word, old address or no close match); plus 4 case and trailing-slash typos /Archive/, /About/, /SCHEDULE, /operators// 4/4 top-1)
     npm run test:status                # 25 bad paths answer 404, 14 real paths answer 200 (live site by default)
     npm run test:e2e                   # browser checks at 375, 390 and 1280 px, plus axe (live by default)
 
@@ -72,7 +72,8 @@ Saved output from the live site, 29 Nov 2026:
   Slow 4G weight, a real guestbook post and an offline reload.
 - [docs/evidence/console-script-errors.png](docs/evidence/console-script-errors.png) ([.json](docs/evidence/console-script-errors.json)): the only red line in the console on a 404 load is the browser's own network log of the 404 status we send on purpose; filtered to script errors, the count is 0 (made with Playwright by `tests/console-proof.mjs`).
 - Home page header and site menu at 1280 and 390 px, English and Hindi: [1280 en](docs/evidence/home-1280-en.png), [1280 hi](docs/evidence/home-1280-hi.png), [390 en](docs/evidence/home-390-en.png), [390 hi](docs/evidence/home-390-hi.png).
-- `npm test`: runs everything above locally (status, guess, browser checks) with no network.
+- [tests/results/lint.txt](tests/results/lint.txt): `npm run lint`, eslint (@eslint/js recommended) and stylelint (stylelint-config-standard) over the scripts, server functions, tests and CSS: 0 errors, 0 warnings.
+- `npm test`: runs everything above locally (lint, status, guess, browser checks) with no network.
 
 ## AI tools used and what for
 

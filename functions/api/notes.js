@@ -20,6 +20,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.NOTES) return json({ error: "storage unavailable" }, 503);
   let body;
   try { body = await request.json(); } catch (e) { return json({ error: "bad request" }, 400); }
+  // eslint-disable-next-line no-control-regex -- stripping control characters is the point
   const text = String((body && body.t) || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
   if (text.length < 3 || text.length > 140) return json({ error: "3 to 140 characters" }, 400);
   if (BAD.some((r) => r.test(text))) return json({ error: "no links, phone numbers or emails" }, 400);

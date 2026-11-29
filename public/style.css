@@ -1,9 +1,11 @@
 /* Radio Dead Letter: shared styles. Colours are the PLAN.md section 6 tokens, verbatim. */
-@font-face { font-family: "Oswald"; src: url("/fonts/oswald-500-latin.woff2") format("woff2"); font-weight: 500; font-display: optional; }
+@font-face { font-family: Oswald; src: url("/fonts/oswald-500-latin.woff2") format("woff2"); font-weight: 500; font-display: optional; }
+
 @font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-400-latin.woff2") format("woff2"); font-weight: 400; font-display: optional; }
 
 :root {
   color-scheme: dark;
+
   --rdl-bg: #0F0E0C;
   --rdl-surface: #1B1916;
   --rdl-ink: #EDE6D3;
@@ -17,11 +19,12 @@
   --rdl-error: #F46454;
   --rdl-font-display: "Oswald", "Arial Narrow", sans-serif;
   --rdl-font-mono: "Courier Prime", "Courier New", monospace;
-  --rdl-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
+  --rdl-font-body: system-ui, -apple-system, "Segoe UI", roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0; background: var(--rdl-bg); color: var(--rdl-ink);
   font: 17px/1.55 var(--rdl-font-body);
@@ -30,7 +33,8 @@ body {
 a { color: var(--rdl-brass); text-underline-offset: 3px; }
 a:hover { color: var(--rdl-ink); }
 :focus-visible { outline: 3px solid var(--rdl-brass); outline-offset: 2px; }
-[hidden]:not(#rdl-lang):not(#rdl-sound) { display: none !important; }
+[hidden]:not(#rdl-lang, #rdl-sound) { display: none !important; }
+
 /* C7: language and sound buttons keep their space before JS reveals them, so the header never grows (no layout shift). */
 #rdl-lang[hidden], #rdl-sound[hidden] { visibility: hidden; }
 .rdl-skip { position: absolute; left: -999px; top: 0; }
@@ -43,6 +47,7 @@ a:hover { color: var(--rdl-ink); }
 .rdl-station-line { font: 500 15px/1.2 var(--rdl-font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--rdl-muted); margin-right: auto; }
 .rdl-station-line b { color: var(--rdl-accent); font-weight: 500; }
 .rdl-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
 /* One button look on every page: every <button> starts from lock tokens and the lock body font. */
 button {
   min-height: 44px; min-width: 44px; padding: 0 14px;
@@ -51,6 +56,7 @@ button {
 }
 button:hover { border-color: var(--rdl-brass); }
 button:focus-visible { outline: 2px solid var(--rdl-accent); outline-offset: 2px; }
+
 .rdl-btn, .rdl-nav a, #rdl-lang button, #rdl-sound, #rdl-search button, #rdl-top > #rdl-home, #rdl-top > #rdl-back {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; min-width: 44px; padding: 0 14px;
@@ -61,13 +67,14 @@ button:focus-visible { outline: 2px solid var(--rdl-accent); outline-offset: 2px
 #rdl-lang { display: flex; gap: 4px; }
 #rdl-lang button[aria-pressed="true"], #rdl-sound[aria-pressed="true"] { border-color: var(--rdl-brass); color: var(--rdl-brass); }
 
-#rdl-search { display: flex; gap: 6px; }
+#rdl-search { display: flex; flex-wrap: wrap; gap: 6px; }
+
 #rdl-search input {
   min-height: 44px; width: 12em; max-width: 50vw; padding: 0 10px;
   background: var(--rdl-bg); color: var(--rdl-ink); border: 1px solid var(--rdl-line); border-radius: 4px; font: inherit;
 }
 
-#rdl-main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 32px 20px 48px; }
+#rdl-main { flex: 1; width: 100%; max-width: 68ch; margin: 0 auto; padding: 1.5rem 1rem 3rem; overflow-wrap: anywhere; }
 h1, h2 { font-family: var(--rdl-font-display); font-weight: 500; line-height: 1.15; letter-spacing: .01em; }
 h1 { font-size: clamp(30px, 6vw, 48px); margin: 0 0 16px; }
 h2 { font-size: 24px; margin: 32px 0 10px; }
@@ -89,8 +96,8 @@ code, #rdl-path { font-family: var(--rdl-font-mono); background: var(--rdl-tint)
 }
 
 /* pages */
+
 /* pages: real-site page styles (P3). Uses only --rdl- tokens. No animations. */
-#rdl-main { max-width: 68ch; margin: 0 auto; padding: 1.5rem 1rem 3rem; overflow-wrap: anywhere; }
 #rdl-main h1 { font-family: var(--rdl-font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rdl-ink); font-size: clamp(1.75rem, 6vw, 2.75rem); line-height: 1.1; margin: 0 0 1rem; }
 #rdl-main h2 { font-family: var(--rdl-font-display); color: var(--rdl-ink); letter-spacing: 0.04em; font-size: 1.25rem; margin: 2rem 0 0.5rem; }
 #rdl-main p, #rdl-main li { font-family: var(--rdl-font-body); color: var(--rdl-ink); line-height: 1.6; }
@@ -121,6 +128,7 @@ code, #rdl-path { font-family: var(--rdl-font-mono); background: var(--rdl-tint)
 .rdl-page-search button { padding: 0 1rem; background: var(--rdl-surface); border-color: var(--rdl-brass); }
 .rdl-page-search input:focus-visible, .rdl-page-search button:focus-visible { outline: 2px solid var(--rdl-accent); outline-offset: 2px; }
 #rdl-search-results { padding-left: 1.2rem; }
+
 @media (prefers-reduced-motion: reduce) { #rdl-main * { animation: none !important; transition: none !important; } }
 
 /* 404: keep the footer below the fold while the receiver and guestbook load, so nothing shifts in view */
@@ -130,6 +138,7 @@ body[data-rdl="404"] #rdl-main { min-height: 100vh; min-height: 100svh; }
 
 /* Compact dial strip + returned-envelope postmark (404 page). Static HTML, so it shows with JS off. */
 .rdl-strip { --rdl-lean: 0deg; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--rdl-line); background: var(--rdl-surface); font-family: var(--rdl-font-mono); }
+
 .rdl-strip-dial { grid-column: 1 / -1; position: relative; height: 34px; border-bottom: 1px solid var(--rdl-line);
   background: repeating-linear-gradient(90deg, var(--rdl-line) 0 1px, transparent 1px 10%) bottom / 100% 10px no-repeat; }
 .rdl-strip-mark { position: absolute; left: 50%; top: 0; transform: translateX(-50%); color: var(--rdl-muted); font-size: 12px; }
@@ -144,14 +153,15 @@ body[data-rdl="404"] #rdl-main { min-height: 100vh; min-height: 100svh; }
 .rdl-meter i.is-on:nth-child(5) { background: var(--rdl-accent); }
 .rdl-postmark { margin: 0; justify-self: end; transform: rotate(-4deg); border: 2px solid var(--rdl-accent); border-radius: 6px; padding: 2px 8px; color: var(--rdl-accent); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; max-width: 46vw; text-align: center; line-height: 1.3; }
 .rdl-postmark span { display: block; overflow-wrap: anywhere; }
+
 @media (max-width: 520px) { .rdl-strip { grid-template-columns: 1fr; } .rdl-postmark { justify-self: start; max-width: 100%; } }
+
 @media (prefers-reduced-motion: reduce) { .rdl-strip-needle { transition: none; transform: none; } }
 
 /* Live results under the header search box */
 .rdl-q-live { flex-basis: 100%; list-style: none; margin: 6px 0 0; padding: 4px 10px; background: var(--rdl-surface); border: 1px solid var(--rdl-line); }
 .rdl-q-live li { margin: 0; }
 .rdl-q-live a { display: inline-block; min-height: 44px; padding: 10px 0; }
-#rdl-search { flex-wrap: wrap; }
 
 /* C7: station kicker inside the h1 and station-voice subtitles after plain button words. */
 .rdl-kicker {
@@ -173,11 +183,13 @@ body[data-rdl="page"] #rdl-search { align-items: center; flex-wrap: wrap; }
 body[data-rdl="page"] #rdl-search label { color: var(--rdl-muted); font-size: 15px; line-height: 1.2; margin-inline-end: 4px; }
 body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
 .rdl-sitenav { border-bottom: 1px solid var(--rdl-line); background: var(--rdl-bg); }
+
 .rdl-sitenav ul {
   list-style: none; margin: 0; padding: 6px 20px;
   display: flex; flex-wrap: wrap; gap: 2px 20px; align-items: center;
 }
 .rdl-sitenav li { margin: 0; }
+
 .rdl-sitenav a {
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--rdl-ink); font-size: 15px; text-decoration: none;
@@ -185,6 +197,7 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
 }
 .rdl-sitenav a:hover { color: var(--rdl-brass); border-bottom-color: var(--rdl-line); }
 .rdl-sitenav a[aria-current="page"] { color: var(--rdl-ink); border-bottom-color: var(--rdl-accent); }
+
 @media (max-width: 520px) {
   .rdl-sitenav ul { padding: 4px 12px; gap: 0 16px; }
 }
@@ -198,11 +211,13 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
 }
 .rdl-tune > summary::-webkit-details-marker { display: none; }
 .rdl-tune > summary:hover, .rdl-tune[open] > summary { border-color: var(--rdl-brass); }
+
 @media (min-width: 521px) {
   .rdl-tune { display: contents; }
   .rdl-tune > summary { display: none; }
   .rdl-tune::details-content { display: contents; content-visibility: visible; }
 }
+
 @media (max-width: 520px) {
   /* Phones: two rows on every page. Row 1: Home, Back, Sound, Band. Row 2: the search box and its key, always visible.
      The station name rides in the h1 eyebrow just below, so the header station line rests here. */
@@ -217,10 +232,12 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
   #rdl-search input { flex: 1 1 0; width: auto; max-width: none; min-width: 6em; }
   body[data-rdl="page"] #rdl-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #rdl-q-live { flex: 1 1 100%; }
+
   /* open: the summary stays in row 1, the language keys get their own row above the search */
   .rdl-tune[open], .rdl-tune[open]::details-content { display: contents; }
   .rdl-tune[open] #rdl-lang { flex: 1 1 100%; justify-content: flex-end; }
 }
+
 /* Wide screens: the 404 top bar stays one row. Hint lines sit under their button word, and the search box is narrower. */
 @media (min-width: 1240px) {
   body[data-rdl="404"] #rdl-top { flex-wrap: nowrap; gap: 8px 10px; }
@@ -245,11 +262,13 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
   font: 500 15px/1 var(--rdl-font-display); letter-spacing: .08em; text-transform: uppercase;
   transition: border-color .15s, transform .08s;
 }
+
 #rdl-top #rdl-home::before, #rdl-top #rdl-back::before, #rdl-top #rdl-sound::before, #rdl-top #rdl-search button::before, #rdl-top .rdl-tune > summary::before {
   content: ""; position: absolute; left: 9px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
   border-radius: 50%; background: var(--rdl-line); box-shadow: inset 0 0 0 1px var(--rdl-muted);
   transition: background-color .2s, box-shadow .2s;
 }
+
 #rdl-top #rdl-sound[aria-pressed="true"]::before, #rdl-top #rdl-home[aria-current="page"]::before,
 #rdl-top #rdl-search:focus-within button::before, #rdl-top .rdl-tune[open] > summary::before {
   background: var(--rdl-brass); box-shadow: 0 0 6px var(--rdl-brass);
@@ -259,11 +278,13 @@ body[data-rdl="page"] #rdl-sound { margin-inline-start: auto; }
 #rdl-top #rdl-home:active, #rdl-top #rdl-back:active, #rdl-top #rdl-sound:active, #rdl-top #rdl-search button:active, #rdl-top .rdl-tune > summary:active { transform: translateY(2px); border-bottom-width: 1px; }
 #rdl-top #rdl-home:focus-visible, #rdl-top #rdl-back:focus-visible, #rdl-top #rdl-sound:focus-visible, #rdl-top #rdl-search button:focus-visible, #rdl-top .rdl-tune > summary:focus-visible { outline: 2px solid var(--rdl-accent); outline-offset: 2px; }
 #rdl-top .rdl-sub { font-family: var(--rdl-font-body); text-transform: none; letter-spacing: normal; }
+
 @media (prefers-reduced-motion: reduce) {
   #rdl-top #rdl-home, #rdl-top #rdl-back, #rdl-top #rdl-sound, #rdl-top #rdl-search button, #rdl-top .rdl-tune > summary,
   #rdl-top #rdl-home::before, #rdl-top #rdl-back::before, #rdl-top #rdl-sound::before, #rdl-top #rdl-search button::before, #rdl-top .rdl-tune > summary::before { transition: none; }
   #rdl-top #rdl-home:active, #rdl-top #rdl-back:active, #rdl-top #rdl-sound:active, #rdl-top #rdl-search button:active, #rdl-top .rdl-tune > summary:active { transform: none; }
 }
+
 @media (max-width: 520px) {
   /* phone keys: the indicator light moves to the top-left corner so the label keeps the full key width */
   #rdl-top #rdl-home, #rdl-top #rdl-back, #rdl-top #rdl-sound, #rdl-top #rdl-search button, #rdl-top .rdl-tune > summary { padding-inline: 9px; font-size: 14px; letter-spacing: .04em; white-space: nowrap; }

@@ -59,7 +59,7 @@ function el(tag, attrs = {}, text = null) {
   return node;
 }
 
-export function initReceiver({ path, norm, ranked, layout, sitemap, deadKhz, fragment }) {
+export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment }) {
   const section = document.getElementById('rdl-receiver');
   if (!section) return;
 

@@ -7,7 +7,7 @@ const browser = await puppeteer.connect({ browserURL: process.argv[2] });
 const page = await browser.newPage();
 const flow = await startFlow(page, { name: "Live 404: /weather/mooon (timespan load + snapshot)" });
 await flow.startTimespan({ name: "Load of the unknown address /weather/mooon" });
-const resp = await page.goto("https://radio-dead-letter.pages.dev/weather/mooon", { waitUntil: "networkidle0" });
+const resp = await page.goto((process.env.BASE || "https://radio-dead-letter.pages.dev") + "/weather/mooon", { waitUntil: "networkidle0" });
 await flow.endTimespan();
 await flow.snapshot({ name: "Real 404 page, after load" });
 const out = process.argv[3] || "docs/evidence/lh-live-404";

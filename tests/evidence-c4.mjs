@@ -4,7 +4,7 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
-const pw = (() => { for (const p of ['playwright', process.env.HOME + '/node_modules/playwright']) { try { return require(p); } catch (e) {} } throw new Error('playwright not found'); })();
+const pw = (() => { for (const p of ['playwright', process.env.HOME + '/node_modules/playwright']) { try { return require(p); } catch (e) { /* ignore */ } } throw new Error('playwright not found'); })();
 
 const BASE = (process.argv[2] || 'https://radio-dead-letter.pages.dev').replace(/\/$/, '');
 const OUT = new URL('../docs/evidence/', import.meta.url).pathname;
@@ -41,7 +41,7 @@ md.push('## 2. Three broken paths', '', '| Path | Document status | Requests | P
 for (const path of PATHS) {
   const ctx = await fresh(); const p = await ctx.newPage();
   const net = [];
-  p.on('response', async (r) => { let b = 0; try { b = (await r.body()).length; } catch (e) {} net.push(`${r.status()} ${r.request().resourceType()} ${(b / 1024).toFixed(1)} KB ${r.url()}`); });
+  p.on('response', async (r) => { let b = 0; try { b = (await r.body()).length; } catch (e) { /* ignore */ } net.push(`${r.status()} ${r.request().resourceType()} ${(b / 1024).toFixed(1)} KB ${r.url()}`); });
   const res = await p.goto(BASE + path, { waitUntil: 'networkidle' });
   await p.waitForTimeout(500);
   const sentence = (await p.textContent('#rdl-explain')).trim().replace(/\s+/g, ' ');

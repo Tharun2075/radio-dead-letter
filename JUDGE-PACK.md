@@ -74,7 +74,8 @@ cache-control: no-store
 | axe-core 4.14.1 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
 | Lighthouse 13.5 on the live 404 (`/weather/mooon`, status 404) | Load: Perf 100. Page after load: A11y 100, Best Practices 100, SEO 100 | Perf >= 90, A11y >= 95 | [lh-live-404.html](docs/evidence/lh-live-404.html) / [.json](docs/evidence/lh-live-404.json); the network table in the report lists `/weather/mooon` with `"statusCode":404` |
 | Lighthouse, home and 404, mobile and desktop | Perf 99-100, A11y 100 on all four | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt) |
-| Guess unit tests | 34 cases: 30 typo and old-route cases 30/30 top-1, 30/30 top-3; 4 case and trailing-slash typos (/Archive/, /About/, /SCHEDULE, /operators//) 4/4 top-1, table in [docs/evidence/README.md](docs/evidence/README.md) | gate >= 27/30 top-1, new cases all top-1 | `npm test` (local server, no network); `npm run test:live` for the live site |
+| Guess unit tests | 38 cases: 34 typo, old-route and wrong-word cases 34/34 top-1, 34/34 top-3, each label checked ("close spelling" only within 2 edits or 25% of the length, "same word: ..." for a shared word, "distant guess" otherwise); 4 case and trailing-slash typos (/Archive/, /About/, /SCHEDULE, /operators//) 4/4 top-1, table in [docs/evidence/README.md](docs/evidence/README.md) | gate >= 31/34 top-1, every label as expected, new cases all top-1 | `npm test` (local server, no network); `npm run test:live` for the live site |
+| Lint | eslint 10 (@eslint/js recommended, browser and worker globals) and stylelint 18 (stylelint-config-standard) over public/js, functions, tests and public/*.css: 0 errors, 0 warnings | 0 errors | `npm run lint` (also the first step of `npm test`), output in [tests/results/lint.txt](tests/results/lint.txt) |
 
 The one red line in the console is Chrome's own report that the page answered with status 404, which is the real 404 this page is meant to give. It is not a script error: there are 0 script errors ([console-script-errors.json](docs/evidence/console-script-errors.json)), and Lighthouse lists that single line with source "network" ([lh-live-404.json](docs/evidence/lh-live-404.json), audit errors-in-console). The same line is why the load step shows Best Practices 95.
 Live 404 on mobile, 3 Lighthouse runs at 2026-11-29T17:55Z: Perf 100, A11y 100, LCP 1.0 s, CLS 0 to 0.043, TBT 0 to 10 ms.
@@ -104,7 +105,7 @@ Made by [tests/tools/c7-evidence.mjs](https://github.com/Tharun2075/radio-dead-l
 | [public/js/guess.js](https://github.com/Tharun2075/radio-dead-letter/blob/main/public/js/guess.js) | Typo and old-route matching for "closest pages" |
 | [functions/_middleware.js](https://github.com/Tharun2075/radio-dead-letter/blob/main/functions/_middleware.js) | Forces status 404 and writes the no-JS guesses server-side |
 | [tests/status.sh](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/status.sh) | Every broken path 404 with marker, real pages 200 |
-| [tests/guess.test.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/guess.test.mjs) | 30 guess cases |
+| [tests/guess.test.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/guess.test.mjs) | 38 guess cases and the honest-label rule |
 | [tests/e2e.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/e2e.mjs) | Browser checks at 375/390/1280 and with JavaScript off |
 | [tests/run-local.mjs](https://github.com/Tharun2075/radio-dead-letter/blob/main/tests/run-local.mjs) | `npm test`: all of the above on a local server |
 
@@ -132,6 +133,7 @@ Everything below was collected from real browser data. Scripts: [tests/evidence.
 
 | What | Result | File |
 |---|---|---|
+| Lint | eslint 10 (@eslint/js recommended) and stylelint 18 (stylelint-config-standard) over scripts, server functions, tests and CSS: 0 errors, 0 warnings | [tests/results/lint.txt](tests/results/lint.txt) |
 | Lighthouse on the live 404 | `/weather/mooon` answers status 404; Perf 100 on load; A11y, Best Practices and SEO 100 on the page after load | [lh-live-404.html](docs/evidence/lh-live-404.html), [.json](docs/evidence/lh-live-404.json) |
 | Console | 0 script errors; the one red line is Chrome's own report of the real 404 status | [console-script-errors.png](docs/evidence/console-script-errors.png), [.json](docs/evidence/console-script-errors.json) |
 | Three broken URLs, one browser | all HTTP 404; the heading moves to night 2 and night 3 | [visits-1-3.png](docs/evidence/visits-1-3.png), [table](docs/evidence/README.md#three-broken-urls) |

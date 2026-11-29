@@ -47,8 +47,6 @@ let labelOff = 'Sound: off';
 let ctx = null;
 let masterGain = null;
 
-let staticSource = null;
-let staticFilter = null;
 let staticGain = null;
 let pendingStaticLevel = 0;
 
@@ -271,12 +269,8 @@ function ensureStaticGraph() {
     gain.connect(masterGain);
     source.start();
 
-    staticSource = source;
-    staticFilter = filter;
     staticGain = gain;
   } catch {
-    staticSource = null;
-    staticFilter = null;
     staticGain = null;
   }
 }

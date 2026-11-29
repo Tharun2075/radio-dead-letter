@@ -3,6 +3,7 @@
 #rdl-receiver {
   --rdl-needle: 50;
   --rdl-static: 1;
+
   background-color: var(--rdl-surface);
   color: var(--rdl-ink);
   border: 1px solid var(--rdl-muted);
@@ -63,6 +64,7 @@
   0%, 100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.15;
   }
@@ -279,6 +281,7 @@
 
 .rdl-station-mark.is-locked .rdl-station-name {
   color: var(--rdl-brass);
+
   /* tuned in: a hidden label shows its full name over the others while the dial sits on it */
   visibility: visible;
   position: relative;
@@ -435,6 +438,7 @@
 
 /* Fragment quote */
 .rdl-fragment {
+  position: relative;
   margin: 0.75rem 0;
   padding: 0.85rem 1rem;
   background-color: var(--rdl-surface);
@@ -471,7 +475,7 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -535,7 +539,6 @@
 
 
 /* Signature effect: red-ink stamp on the operator log at the dead frequency */
-.rdl-fragment { position: relative; }
 
 .rdl-stamp {
   position: absolute;
@@ -574,7 +577,7 @@
 .rdl-hint.is-heard { color: var(--rdl-accent); outline: 1px solid var(--rdl-accent); outline-offset: 1px; }
 
 /* SIGNED OFF uses the OFF AIR stamp style, placed top-right of the secret card. */
-.rdl-stamp--signed { top: 0.6rem; right: 0.8rem; left: auto; bottom: auto; }
+.rdl-stamp--signed { inset: 0.6rem 0.8rem auto auto; }
 
 /* Desk lamp: quiet companion to the OFF AIR stamp. */
 .rdl-frag-count { font-family: var(--rdl-font-mono); font-size: 0.875rem; letter-spacing: 0.08em; color: var(--rdl-muted); margin-left: auto; }
@@ -586,7 +589,9 @@
 .rdl-lamp.is-near .rdl-lamp-bulb { fill: var(--rdl-brass); opacity: 0.55; animation: rdl-lamp-flicker 0.6s steps(3, end) 2; }
 .rdl-lamp.is-lit .rdl-lamp-shade, .rdl-lamp.is-lit .rdl-lamp-bulb { fill: var(--rdl-brass); opacity: 1; }
 .rdl-lamp.is-dark .rdl-lamp-bulb { fill: var(--rdl-line); opacity: 0.4; }
+
 @keyframes rdl-lamp-flicker { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.25; } }
+
 @media (prefers-reduced-motion: reduce) { .rdl-lamp-bulb { transition: none; animation: none !important; } }
 .rdl-frag-mark { position: absolute; bottom: 2px; width: 2px; height: 0.4rem; background-color: var(--rdl-brass); opacity: 0.6; transform: rotate(12deg); pointer-events: none; }
 
@@ -601,16 +606,19 @@
   line-height: 1.3;
 }
 .rdl-scale-tease { color: var(--rdl-muted); }
+
 .rdl-tune-cue {
   color: var(--rdl-brass);
   animation: rdl-cue-nudge 1.6s ease-in-out 3;
   transition: opacity 0.4s ease, visibility 0.4s;
 }
 .rdl-tune-cue.rdl-cue-done { opacity: 0; visibility: hidden; }
+
 @keyframes rdl-cue-nudge {
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(-6px); }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .rdl-tune-cue { animation: none; transition: none; }
 }

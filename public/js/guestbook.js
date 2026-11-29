@@ -75,7 +75,7 @@ export async function initGuestbook(section) {
       local = true;
     }
     const mine = [note, ...readLocal()].slice(0, 12);
-    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(mine)); } catch (err) {}
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(mine)); } catch (err) { /* ignore */ }
     notes = mine; input.value = ""; render(); status.textContent = t("note_local");
   });
 }

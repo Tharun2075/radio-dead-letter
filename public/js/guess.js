@@ -15,12 +15,12 @@ export function normalise(raw) {
   s = s.replace(/(^|\/)index$/, "");
   s = s.replace(/[_+.\s]|%20/g, "-");
   s = s.replace(/-{2,}/g, "-");
-  s = s.replace(/^[\/-]+|[\/-]+$/g, "");
+  s = s.replace(/^[/-]+|[/-]+$/g, "");
   return s.slice(0, 200);
 }
 
 export function tokens(norm) {
-  return String(norm).split(/[\/-]/)
+  return String(norm).split(/[/-]/)
     .filter((w) => w && !STOP.has(w))
     .map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w));
 }
@@ -72,7 +72,6 @@ function scorePage(norm, page) {
   if (norm === slug || aliases.includes(norm)) return { score: 1, reason: "exact" };
 
   let best = sim(norm, slug);
-  let reason = "spelling";
   for (const a of aliases) best = Math.max(best, sim(norm, a));
   if (slug) best = Math.max(best, sim(lastSeg(norm), lastSeg(slug)));
 
@@ -101,7 +100,7 @@ function scorePage(norm, page) {
     // overlap measured against the visitor's own words, so a page with many keywords is not punished
     const jaccard = inter / uniq.size;
     const w = 0.6 * tokenSim + 0.4 * jaccard;
-    if (w > best) { best = w; reason = "words"; }
+    if (w > best) best = w;
   }
   const score = Math.max(0, Math.min(1, best));
   if (score < CLOSE || tokAvg < TOKEN_CLOSE) return { score, reason: "far" };
@@ -121,7 +120,7 @@ function labelFor(norm, slug, aliases, page) {
   if (slug && (nearSpelling(norm, slug) || nearSpelling(lastSeg(norm), lastSeg(slug)))) return { reason: "spelling" };
   const theirs = new Set([...tokens(slug), ...aliases.flatMap(tokens), ...(page.keywords || []).flatMap((k) => tokens(normalise(k)))]);
   // name the longest shared word: it says the most about why this page came up
-  const word = norm.split(/[\/-]/).filter((w) => !/^\d+$/.test(w) && tokens(w).some((t) => theirs.has(t)))
+  const word = norm.split(/[/-]/).filter((w) => !/^\d+$/.test(w) && tokens(w).some((t) => theirs.has(t)))
     .sort((a, b) => b.length - a.length)[0];
   if (word) return { reason: "words", word };
   if (aliases.some((a) => nearSpelling(norm, a))) return { reason: "spelling" };
@@ -206,7 +205,7 @@ export function dialLayout(ranked, all) {
 const FILLER = new Set([...STOP, "is", "are", "was", "were", "be", "in", "on", "at", "for", "with", "my", "your", "it", "this", "that", "or", "by"]);
 
 export function searchWords(raw) {
-  return normalise(raw).split(/[\/-]/)
+  return normalise(raw).split(/[/-]/)
     .filter((w) => w && !FILLER.has(w) && !/^\d+$/.test(w) && w.length <= 30)
     .filter((w, i, all) => all.indexOf(w) === i)
     .slice(0, 5)

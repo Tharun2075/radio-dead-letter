@@ -4,7 +4,7 @@
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { join, extname, normalize, sep } from "node:path";
+import { join, extname, normalize } from "node:path";
 
 const ROOT = fileURLToPath(new URL("../public/", import.meta.url));
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".mp4": "video/mp4", ".mp3": "audio/mpeg", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".vtt": "text/vtt" };
@@ -44,7 +44,7 @@ async function findFile(pathname) {
     const s = await stat(full);
     if (s.isFile()) return full;
     if (s.isDirectory()) { const i = join(full, "index.html"); if ((await stat(i)).isFile()) return i; }
-  } catch {}
+  } catch { /* ignore */ }
   return null;
 }
 
