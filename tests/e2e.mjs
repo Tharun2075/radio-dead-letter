@@ -296,5 +296,7 @@ for (const w of [375, 390]) for (const lang of ["en", "hi", "te"]) for (const pa
 writeFileSync(OUT + "e2e.json", JSON.stringify({ base: BASE, at: new Date().toISOString(), results }, null, 2));
 const fails = results.filter((r) => !r.pass).length;
 console.log(`${fails ? "FAIL" : "PASS"} ${results.length - fails}/${results.length}`);
+// Plain-text twin of e2e.json, so the count quoted in the docs always has a fresh log beside it.
+writeFileSync(OUT + "e2e.txt", [`# ${BASE} ${new Date().toISOString()}`, ...results.map((r) => `${r.pass ? "PASS" : "FAIL"} ${r.name}`), `${fails ? "FAIL" : "PASS"} ${results.length - fails}/${results.length}`].join("\n") + "\n");
 await browser.close();
 process.exit(fails ? 1 : 0);

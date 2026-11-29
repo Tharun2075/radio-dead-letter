@@ -1,7 +1,10 @@
 // _middleware.js: no-JS guesses. For a 404 HTML response only, write the typed path and the
 // top 3 guessed pages into the page on the server, so visitors without JavaScript still get the
 // typo match. Status stays 404. Real pages (200), the API and any error fall through untouched.
-import { guess, noMatchHelp } from "../public/js/guess.js";
+import { guess, noMatchHelp, normalise, deadFrequency } from "../public/js/guess.js";
+
+// Same value the browser shows (strip.js rdlFreq): every wrong address has its own dead frequency.
+export const serverFreq = (pathname) => deadFrequency(normalise(pathname));
 
 const WHY = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "same word: {word}", far: "distant guess" };
 
@@ -42,6 +45,7 @@ export async function onRequest(context) {
         }).join("");
     if (!items) return res;
     const typed = decodeSafe(url.pathname).slice(0, 200);
+    const khz = serverFreq(url.pathname);
     const headers = new Headers(res.headers);
     headers.delete("content-length");
     headers.delete("etag");
@@ -49,6 +53,9 @@ export async function onRequest(context) {
     const out = new HTMLRewriter()
       .on("#rdl-guesses-h", { element(el) { if (weak) { el.setInnerContent(NONE); el.setAttribute("data-i18n", "guesses_none"); } } })
       .on("#rdl-path", { element(el) { el.setInnerContent(typed); } })
+      .on("#rdl-h1-text", { element(el) { el.setInnerContent(`Dead air on ${khz} kHz: the page at this address was not found.`); } })
+      .on("#rdl-strip-mark", { element(el) { el.setInnerContent(khz); } })
+      .on("#rdl-strip-khz", { element(el) { el.setInnerContent(`${khz} kHz`); } })
       .on("#rdl-guesses", { element(el) { el.setInnerContent(items, { html: true }); el.setAttribute("data-ssr", "1"); } })
       .transform(new Response(res.body, { status: 404, statusText: "Not Found", headers }));
     return out;

@@ -13,7 +13,7 @@ What changed between visits: visit 1 is a first-time visit (no "You again" line,
 ## Typo and short search
 
 - `/abuot` top suggestions: About this receiver -> /about/; The last night -> /archive/last-night/; Night schedule -> /schedule/
-### Case and trailing-slash typos (C8, `tests/guess.test.mjs`, 4/4 top-1)
+### Case and trailing-slash typos (C8, `tests/guess.test.mjs`, 4/4 case-and-slash cases)
 
 | Typed address | Top suggestion | Link | Reason |
 |---|---|---|---|

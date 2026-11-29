@@ -1,6 +1,6 @@
 # Radio Dead Letter, 404 kHz
 
-On Radio Dead Letter, every missing page is a dead frequency, 404 kHz, where lost visitors leave letters that the station forwards to the next lost visitor. The tuning dial is the "did you mean": the station nearest your dead frequency is the page you most likely meant, so a small turn finds it. Behind it is a night station that went silent mid-sentence: tune the dial, hear the static, and Nila, the last operator, reads out the address you typed and names the three pages you most likely meant.
+Every wrong address has its own dead frequency, and the pages you most likely meant sit nearest it on the dial; lost visitors leave letters there for the next one. On Radio Dead Letter the tuning dial is the "did you mean": a small turn finds your page. Behind it is a night station that went silent mid-sentence: tune the dial, hear the static, and Nila, the last operator, reads out the address you typed and names the three pages you most likely meant.
 
 - Live: https://radio-dead-letter.pages.dev
 - Broken URL to try: https://radio-dead-letter.pages.dev/weather/mooon
@@ -40,11 +40,11 @@ and `npx playwright install chromium` once (the browser the e2e checks use).
     npx playwright install chromium
     npm test                           # local: starts tests/serve.mjs, runs status + guess + browser checks, stops it
     npm run test:live                  # same status + browser checks against https://radio-dead-letter.pages.dev
-    npm run test:guess                 # guess unit tests only (38 cases: 34 typo, old-route and wrong-word cases 34/34 top-1, 34/34 top-3, gate >= 31/34, each with its expected label (close spelling, same word, old address or no close match); plus 4 case and trailing-slash typos /Archive/, /About/, /SCHEDULE, /operators// 4/4 top-1)
+    npm run test:guess                 # guess unit tests only (38 cases: 34 typo, old-route and wrong-word cases 34/34 top-1, 34/34 top-3, gate: at least 31 of 34 top-1, each with its expected label (close spelling, same word, old address or no close match); plus 4 case and trailing-slash typos /Archive/, /About/, /SCHEDULE, /operators// 4/4 case-and-slash cases)
     npm run test:status                # 25 bad paths answer 404, 14 real paths answer 200 (live site by default)
     npm run test:e2e                   # browser checks at 375, 390 and 1280 px, plus axe (live by default)
 
-`npm test` ends with `PASS 39/39` (status), the guess tests passing, `PASS 64/64` (browser checks) and this summary:
+`npm test` ends with 39/39 status checks, the guess tests passing, 78/78 browser checks, check-counts passing and this summary:
 
     == summary ==
     PASS status
@@ -65,8 +65,8 @@ If the browser tests say Chromium is missing, run `npx playwright install chromi
 
 Saved output from the live site, 29 Nov 2026:
 
-- [tests/results/status.txt](tests/results/status.txt): 25 nonsense paths answer 404, 14 real paths answer 200 (39/39).
-- [tests/results/e2e.txt](tests/results/e2e.txt): 46/46 browser checks at 375, 390 and 1280 px, including JavaScript off (sound, languages, secret by Home and by Page Down,
+- [tests/results/status.txt](tests/results/status.txt): 25 nonsense paths answer 404, 14 real paths answer 200 (39/39 status checks).
+- [tests/results/e2e.txt](tests/results/e2e.txt): 78/78 browser checks at 375, 390 and 1280 px, including JavaScript off (sound, languages, secret by Home and by Page Down,
   Tab path, phone dial strip above the fold, live filter, "No close match" list, reduced motion, JavaScript off, offline, 0 console errors).
 - [docs/reports/axe-404.txt](docs/reports/axe-404.txt): axe-core 4.14.1 on a 404 path, 0 violations at 390 px and 1280 px.
 - [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt): Lighthouse category scores for home and a 404 path,

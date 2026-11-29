@@ -8,12 +8,24 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
 });
 
+// The newest 12 notes also live under one key, so a read costs one get, not a list (lists have a small free daily quota).
+const LATEST = "latest";
+const fresh = (arr) => (Array.isArray(arr) ? arr : []).filter((n) => n && n.t && Date.parse(n.at) > Date.now() - TTL * 1000).slice(0, 12);
+
 export async function onRequestGet({ env }) {
   if (!env.NOTES) return json({ error: "storage unavailable" }, 503);
-  const { keys } = await env.NOTES.list({ prefix: "n:" });
-  const latest = keys.map((k) => k.name).sort().reverse().slice(0, 12);
-  const notes = (await Promise.all(latest.map((k) => env.NOTES.get(k, "json")))).filter(Boolean);
-  return json({ notes });
+  try {
+    const cached = await env.NOTES.get(LATEST, "json");
+    if (cached) return json({ notes: fresh(cached) });
+    const { keys } = await env.NOTES.list({ prefix: "n:" });
+    const latest = keys.map((k) => k.name).sort().reverse().slice(0, 12);
+    const notes = fresh((await Promise.all(latest.map((k) => env.NOTES.get(k, "json")))).filter(Boolean));
+    await env.NOTES.put(LATEST, JSON.stringify(notes), { expirationTtl: TTL });
+    return json({ notes });
+  } catch (e) {
+    // Storage quota or outage: the page works without forwarded letters.
+    return json({ notes: [] });
+  }
 }
 
 export async function onRequestPost({ request, env }) {
@@ -35,5 +47,9 @@ export async function onRequestPost({ request, env }) {
   const at = new Date(now).toISOString();
   const key = `n:${at}:${crypto.randomUUID().slice(0, 8)}`;
   await env.NOTES.put(key, JSON.stringify({ t: text, at }), { expirationTtl: TTL });
+  try {
+    const prev = (await env.NOTES.get(LATEST, "json")) || [];
+    await env.NOTES.put(LATEST, JSON.stringify(fresh([{ t: text, at }, ...prev])), { expirationTtl: TTL });
+  } catch (e) { /* the note itself is stored; the index catches up on the next read */ }
   return json({ ok: true, note: { t: text, at } }, 201);
 }

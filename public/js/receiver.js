@@ -461,7 +461,7 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
     const key = signedOff ? 'h1.again.signed' : visitCount >= 2 ? 'h1.again.n' : 'h1';
     const target = document.getElementById('rdl-h1-text') || h1; // the station kicker stays
     target.removeAttribute('data-i18n'); // re-rendered on rdl:lang with the visit number
-    target.textContent = t(key, { n: visitCount });
+    target.textContent = t(key, { n: visitCount, khz: deadKhz });
   }
 
   function renderLamp(pos, lockedSt) {

@@ -1,6 +1,6 @@
 # The Last Transmission
 
-Lost visitors on this site leave letters on a dead frequency, 404 kHz, and the station forwards each one to the next lost visitor. The dial itself is the "did you mean": the station nearest your dead frequency is the page you most likely meant. Radio Dead Letter was a small night station that read out letters nobody could deliver. Every night at 404 kHz, the operator, Nila, read them aloud. One night the station went silent, mid-sentence.
+Every wrong address has its own dead frequency, and the pages you most likely meant sit nearest it on the dial; lost visitors leave letters there for the next one. The dial itself is the "did you mean". Radio Dead Letter was a small night station that read out letters nobody could deliver. Every night at 404 kHz, the operator, Nila, read them aloud. One night the station went silent, mid-sentence.
 
 On this site, a missing page is that dead frequency. A wrong address lands you on the station's old receiver, which still forwards lost things. It says plainly that the page is not here, and the dial puts the pages you most likely meant closest to your dead frequency, so a small turn finds your page.
 

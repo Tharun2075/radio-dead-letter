@@ -7,6 +7,8 @@ const path = location.pathname + location.search;
 const norm = normalise(location.pathname);
 
 $("rdl-path").textContent = decodeSafe(location.pathname);
+// Every wrong address has its own dead frequency; the heading names it (the server does the same without JS).
+$("rdl-h1-text").textContent = `Dead air on ${deadFrequency(norm)} kHz: the page at this address was not found.`;
 const noHistory = upgradeBack();
 let weak = false;
 if (!navigator.onLine) $("rdl-offline").hidden = false;
@@ -42,6 +44,7 @@ if (sitemap) {
 function translateDynamic() {
   const [before, after = ""] = i18n.t(weak ? "explain_weak" : "explain", { path: "\u0000" }).split("\u0000");
   $("rdl-explain").replaceChildren(before, $("rdl-path"), after);
+  $("rdl-h1-text").textContent = i18n.t("h1", { khz: deadFrequency(norm) });
   $("rdl-offline").textContent = i18n.t("offline");
   if (noHistory) $("rdl-back-text").textContent = i18n.t("back_nohistory");
 }

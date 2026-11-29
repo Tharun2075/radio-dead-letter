@@ -5,10 +5,17 @@ import { startServer } from "./serve.mjs";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const run = (cmd, args) => new Promise((res) => { const p = spawn(cmd, args, { cwd: root, stdio: "inherit" }); p.on("error", () => res(1)); p.on("close", (c) => res(c ?? 1)); });
+// Each step prints live; the status step's output is also saved to tests/results/status.txt.
+const run = (cmd, args, save) => new Promise((res) => {
+  const p = spawn(cmd, args, { cwd: root, stdio: ["ignore", "pipe", "inherit"] });
+  let out = "";
+  p.stdout.on("data", (d) => { out += d; process.stdout.write(d); });
+  p.on("error", () => res(1));
+  p.on("close", (c) => { if (save) writeFileSync(join(root, "tests/results", save), out); res(c ?? 1); });
+});
 
 // If Playwright's default headless browser is not installed, fall back to a Chromium already on disk (no download).
 if (!process.env.CDP_URL && !process.env.CHROME_PATH) {
@@ -33,9 +40,9 @@ if (!process.env.CDP_URL && !process.env.CHROME_PATH) {
 const s = await startServer(0);
 const base = `http://127.0.0.1:${s.port}`;
 console.log(`local server: ${base}`);
-const steps = [["status", "bash", ["tests/status.sh", base]], ["guess", process.execPath, ["--test", "tests/guess.test.mjs"]], ["e2e", process.execPath, ["tests/e2e.mjs", base]]];
+const steps = [["status", "bash", ["tests/status.sh", base], "status.txt"], ["guess", process.execPath, ["--test", "tests/guess.test.mjs", "tests/unit/freq.test.mjs"]], ["e2e", process.execPath, ["tests/e2e.mjs", base]], ["counts", process.execPath, ["tests/tools/check-counts.mjs"]]];
 const results = [];
-try { for (const [n, c, a] of steps) { console.log(`\n== ${n} ==`); results.push([n, await run(c, a)]); } }
+try { for (const [n, c, a, save] of steps) { console.log(`\n== ${n} ==`); results.push([n, await run(c, a, save)]); } }
 finally { await s.close(); }
 console.log("\n== summary ==");
 for (const [n, c] of results) console.log(`${c === 0 ? "PASS" : "FAIL"} ${n}`);

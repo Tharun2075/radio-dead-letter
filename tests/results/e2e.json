@@ -1,6 +1,6 @@
 {
-  "base": "https://c13-preview.radio-dead-letter.pages.dev",
-  "at": "2026-11-29T18:50:40.727Z",
+  "base": "https://c14-preview.radio-dead-letter.pages.dev",
+  "at": "2026-11-29T19:29:24.313Z",
   "results": [
     {
       "name": "404 status",
@@ -35,7 +35,7 @@
     {
       "name": "guestbook notes shown",
       "pass": true,
-      "value": 4,
+      "value": 3,
       "target": ">=3"
     },
     {
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 85626,
+      "value": 71270,
       "target": "<307200"
     },
     {
@@ -71,11 +71,11 @@
       "value": {
         "hi": [
           "hi",
-          "Radio Dead Letter · 404 kHz 404 kHz पर सन्नाटा: इस पते वाला पेज नहीं मिला।"
+          "Radio Dead Letter · 404 kHz 403.2 kHz पर सन्नाटा: इस पते वाला पेज नहीं मिला।"
         ],
         "te": [
           "te",
-          "Radio Dead Letter · 404 kHz 404 kHz పై నిశ్శబ్దం: ఈ చిరునామాలోని పేజీ దొరకలేదు."
+          "Radio Dead Letter · 404 kHz 403.2 kHz పై నిశ్శబ్దం: ఈ చిరునామాలోని పేజీ దొరకలేదు."
         ]
       },
       "target": "lang attr + h1 change"
@@ -252,7 +252,7 @@
     {
       "name": "h1 says page not found",
       "pass": true,
-      "value": "Radio Dead Letter · 404 kHz Dead air on 404 kHz: the page at this address was not found.",
+      "value": "Radio Dead Letter · 404 kHz Dead air on 403.2 kHz: the page at this address was not found.",
       "target": "contains 'not found'"
     },
     {
@@ -563,7 +563,7 @@
       "value": {
         "header": 111,
         "qVisible": true,
-        "h1": "Radio Dead Letter · 404 kHz Dead air on 404 kHz: the page at this address was not found."
+        "h1": "Radio Dead Letter · 404 kHz Dead air on 403.2 kHz: the page at this address was not found."
       },
       "target": "visible, <=150, eyebrow + plain h1"
     },

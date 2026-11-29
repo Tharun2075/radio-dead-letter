@@ -4,7 +4,7 @@ const STORAGE_KEY = 'rdl.lang';
 export const STRINGS = {
   en: {
     station: 'RADIO DEAD LETTER · 404 kHz · OFF AIR',
-    h1: 'Dead air on 404 kHz: the page at this address was not found.',
+    h1: 'Dead air on {khz} kHz: the page at this address was not found.',
     h1_return: 'Dead air here again: the page was still not found, night {n} of the silence.',
     h1_signed: 'The station has signed off at this address: the page was not found, but the dial lamp is still on for you.',
     word_fallback: 'nowhere',
@@ -119,7 +119,7 @@ export const STRINGS = {
   },
   hi: {
     station: 'RADIO DEAD LETTER · 404 kHz · प्रसारण बंद',
-    h1: '404 kHz पर सन्नाटा: इस पते वाला पेज नहीं मिला।',
+    h1: '{khz} kHz पर सन्नाटा: इस पते वाला पेज नहीं मिला।',
     h1_return: 'यहाँ फिर सन्नाटा है: पेज अब भी नहीं मिला, ख़ामोशी की {n}वीं रात।',
     h1_signed: 'इस पते पर स्टेशन साइन ऑफ़ कर चुका है: पेज नहीं मिला, पर डायल का लैंप आपके लिए अब भी जल रहा है।',
     word_fallback: 'कहीं नहीं',
@@ -234,7 +234,7 @@ export const STRINGS = {
   },
   te: {
     station: 'RADIO DEAD LETTER · 404 kHz · ప్రసారం ఆగింది',
-    h1: '404 kHz పై నిశ్శబ్దం: ఈ చిరునామాలోని పేజీ దొరకలేదు.',
+    h1: '{khz} kHz పై నిశ్శబ్దం: ఈ చిరునామాలోని పేజీ దొరకలేదు.',
     h1_return: 'ఇక్కడ మళ్ళీ నిశ్శబ్దం: పేజీ ఇంకా దొరకలేదు, నిశ్శబ్దంలో {n}వ రాత్రి.',
     h1_signed: 'ఈ చిరునామాలో స్టేషన్ సైన్ ఆఫ్ అయింది: పేజీ దొరకలేదు, కానీ డయల్ దీపం మీ కోసం ఇంకా వెలుగుతోంది.',
     word_fallback: 'ఎక్కడా లేని చోటు',

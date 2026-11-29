@@ -1,47 +1,80 @@
-PASS 404 status: 404 (target 404)
-PASS receiver dial visible: true (target true)
-PASS audio silent before click: "no AudioContext" (target none until click)
-PASS mute button visible: "Sound: off" (target visible)
-PASS hint visible: "Below 400.0, where the numbers run out, something still breathes." (target visible)
-PASS guestbook notes shown: 4 (target >=3)
-PASS BACK with no history goes home: ["/","Back (no earlier page: home) · rewind signal"] (target / + no-history label)
-PASS 404 transfer bytes: 78398 (target <307200)
-PASS axe 404 serious/critical: [] (target 0)
-PASS audio starts on click: "true" (target AudioContext after click)
-PASS language EN/HI/TE: {"hi":["hi","Radio Dead Letter · 404 kHz इस पते पर सन्नाटा है: पेज नहीं मिला।"],"te":["te","Radio Dead Letter · 404 kHz ఈ చిరునామాలో నిశ్శబ్దం: పేజీ దొరకలేదు."]} (target lang attr + h1 change)
-PASS 13th fragment below 400.0: {"open":true,"focus":"H2","key":"1"} (target open + rdl.secret=1)
-PASS 0 console errors (404): [] (target 0)
-PASS 0 failed requests (404): [] (target 0)
-PASS hint >=44x44 and clear of dial @375: {"w":309,"h":52,"overlap":false} (target >=44x44, no overlap)
-PASS hint >=44x44 and clear of dial @390: {"w":324,"h":52,"overlap":false} (target >=44x44, no overlap)
-PASS h1 says page not found: "Radio Dead Letter · 404 kHz Dead air at this address: the page was not found." (target contains 'not found')
-PASS Nila quotes the typed segment: "mooon" (target typed word in story)
-PASS hint >=44x44 and clear of dial @1280: {"w":558,"h":44,"overlap":false} (target >=44x44, no overlap)
-PASS no-JS: 404 + server guesses: {"ssr":"1","first":"/about/","path":"/abuot"} (target 404, data-ssr=1, /about/ first, typed path)
-PASS no-JS: no close match says main pages, not guesses: {"h2":"No close match. These are the main pages of the station, not guesses:","n":7,"labels":false} (target 404, honest h2, all pages, no labels)
-PASS Tab reaches HOME/BACK/SEARCH/dial/mute/language: ["rdl-home","rdl-back","rdl-q","rdl-dial","rdl-sound","lang-en","lang-hi","lang-te"] (target all reached)
-PASS reduced motion final state at once: {"running":0,"chars":90} (target 0 running, full text)
-PASS JS off: explain + 3 guesses + HOME/BACK/SEARCH: {"h1":true,"guesses":3,"home":true,"back":true,"search":true} (target all present)
-PASS axe home serious/critical: [] (target 0)
-PASS 0 console errors (home): [] (target 0)
-PASS 0 failed requests (home): [] (target 0)
-PASS offline: cached 404 page: {"body":"404","offlineShown":true,"dial":true} (target 404 shell + offline note)
-PASS 375px: dial strip between h1 and list, above the fold: {"top":480,"bottom":623,"afterH1":true,"beforeList":true,"khz":"403.2 kHz","post":"/weather/mooon · no such address"} (target visible without scrolling)
-PASS Tab after seek-prev never drops to body: "INPUT" (target not BODY)
-PASS Page Down reaches the secret below 400.0: {"presses":3,"khz":"399.2 kHz"} (target <12 presses)
-PASS live filter while typing (404 header box): ["Night schedule"] (target >=1 match)
-PASS no close match: honest heading + every page: {"h2":"No close match. These are the main pages of the station, not guesses:","n":7,"labels":""} (target heading + all pages, no labels)
-PASS 0 console errors (cycle 2 checks): [] (target 0)
-PASS hint click opens the secret: "398.2 kHz" (target secret open)
-PASS Enter on the hint opens the secret: "Enter" (target secret open)
-PASS ArrowLeft past the lowest station reaches the secret: {"presses":48} (target <120 presses)
-PASS OFF AIR stamp at the dead frequency (reduced motion: no slap): {"shown":true,"text":"OFF AIR · 404","anim":"none"} (target visible, animation none)
-PASS stamp hidden off the dead frequency: "pos 70" (target hidden)
-PASS 0 console errors (cycle 3 checks): [] (target 0)
-PASS 375px: station labels never overlap: {"labels":1,"overlaps":0,"scrollW":375,"innerW":375} (target 0 overlaps)
-PASS 375px: no sideways scroll: {"labels":1,"overlaps":0,"scrollW":375,"innerW":375} (target scrollWidth <= innerWidth)
-PASS 390px: station labels never overlap: {"labels":1,"overlaps":0,"scrollW":390,"innerW":390} (target 0 overlaps)
-PASS 390px: no sideways scroll: {"labels":1,"overlaps":0,"scrollW":390,"innerW":390} (target scrollWidth <= innerWidth)
-PASS 1280px: station labels never overlap: {"labels":7,"overlaps":0,"scrollW":1280,"innerW":1280} (target 0 overlaps)
-PASS 1280px: no sideways scroll: {"labels":7,"overlaps":0,"scrollW":1280,"innerW":1280} (target scrollWidth <= innerWidth)
-PASS 46/46
+# https://c14-preview.radio-dead-letter.pages.dev 2026-11-29T19:29:24.314Z
+PASS 404 status
+PASS receiver dial visible
+PASS audio silent before click
+PASS mute button visible
+PASS hint visible
+PASS guestbook notes shown
+PASS BACK with no history goes home
+PASS 404 transfer bytes
+PASS axe 404 serious/critical
+PASS audio starts on click
+PASS language EN/HI/TE
+PASS 13th fragment below 400.0
+PASS 0 console errors (404)
+PASS 0 failed requests (404)
+PASS dial keys: End=100, Page Down=90, Page Up=100
+PASS dial aria-valuetext names a station or the band
+PASS announcements polite, never assertive
+PASS Home = lowest and opens the secret
+PASS 0 console errors (dial keys)
+PASS /about/ in hi: lang attrs, title, lede, rest-in-English line
+PASS /about/ back to en
+PASS 0 console errors (/about/ hi)
+PASS /schedule/ in te: lang attrs, title, lede, rest-in-English line
+PASS /schedule/ back to en
+PASS 0 console errors (/schedule/ te)
+PASS / in hi: lang attrs, title, lede, rest-in-English line
+PASS / back to en
+PASS 0 console errors (/ hi)
+PASS hint >=44x44 and clear of dial @375
+PASS hint >=44x44 and clear of dial @390
+PASS h1 says page not found
+PASS Nila quotes the typed segment
+PASS hint >=44x44 and clear of dial @1280
+PASS no-JS: 404 + server guesses
+PASS no-JS: no close match: honest h2, pre-filled search first, Home last
+PASS Tab reaches HOME/BACK/SEARCH/dial/mute/language
+PASS reduced motion final state at once
+PASS JS off: explain + 3 guesses + HOME/BACK/SEARCH
+PASS axe home serious/critical
+PASS 0 console errors (home)
+PASS 0 failed requests (home)
+PASS offline: cached 404 page
+PASS 1280px en: 404 top bar is one row
+PASS 1280px hi: 404 top bar is one row
+PASS 1280px te: 404 top bar is one row
+PASS 375px en /weather/mooon: Home/Back/Search/Sound on first screen, header <=150
+PASS 375px en /about/: Home/Back/Search/Sound on first screen, header <=150
+PASS 375px hi /weather/mooon: Home/Back/Search/Sound on first screen, header <=150
+PASS 375px hi /about/: Home/Back/Search/Sound on first screen, header <=150
+PASS 375px te /weather/mooon: Home/Back/Search/Sound on first screen, header <=150
+PASS 375px te /about/: Home/Back/Search/Sound on first screen, header <=150
+PASS 390px en /weather/mooon: Home/Back/Search/Sound on first screen, header <=150
+PASS 390px en /about/: Home/Back/Search/Sound on first screen, header <=150
+PASS 390px hi /weather/mooon: Home/Back/Search/Sound on first screen, header <=150
+PASS 390px hi /about/: Home/Back/Search/Sound on first screen, header <=150
+PASS 390px te /weather/mooon: Home/Back/Search/Sound on first screen, header <=150
+PASS 390px te /about/: Home/Back/Search/Sound on first screen, header <=150
+PASS no-JS 375px: search visible, header <=150, station name in h1
+PASS 375px: dial strip between h1 and list, above the fold
+PASS Tab after seek-prev never drops to body
+PASS Page Down reaches the secret below 400.0
+PASS 375px: h1 text <=3 lines (eyebrow line not counted)
+PASS 375px: strip kHz == receiver kHz
+PASS live filter while typing (404 header box)
+PASS no close match: honest heading, search first, Home last, no guess reasons
+PASS 0 console errors (cycle 2 checks)
+PASS hint click opens the secret
+PASS Enter on the hint opens the secret
+PASS ArrowLeft past the lowest station reaches the secret
+PASS OFF AIR stamp at the dead frequency (reduced motion: no slap)
+PASS stamp hidden off the dead frequency
+PASS 0 console errors (cycle 3 checks)
+PASS 375px: station + ghost labels never overlap
+PASS 375px: no sideways scroll
+PASS 390px: station + ghost labels never overlap
+PASS 390px: no sideways scroll
+PASS 1280px: station + ghost labels never overlap
+PASS 1280px: no sideways scroll
+PASS 78/78
