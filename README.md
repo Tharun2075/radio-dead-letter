@@ -65,7 +65,9 @@ Saved output from the live site, 29 Nov 2026:
 - [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt): Lighthouse category scores for home and a 404 path,
   mobile and desktop ([404 mobile detail](docs/reports/lighthouse-404-mobile.txt); SEO points are lost on purpose: the 404 page is noindex and answers 404).
   Live 404 run (Lighthouse 13.5, `/weather/mooon`, status 404): performance 100 on load; accessibility, best practices
-  and SEO 100 on the page after load ([report](docs/evidence/lh-live-404.html), [json](docs/evidence/lh-live-404.json)).
+  and SEO 100 on the page after load ([report](docs/evidence/lighthouse/lh-live-404.html), [json](docs/evidence/lighthouse/lh-live-404.json)).
+- [docs/evidence/brand-check.txt](docs/evidence/brand-check.txt): the colour lock [BRAND.lock](BRAND.lock) (9 colours, see [docs/brand.md](docs/brand.md))
+  is in the repo and `brand-check` passes: 0 off-lock colours in 43 files (404 page, real pages, CSS, favicon, image scripts).
 - [docs/evidence/C4.md](docs/evidence/C4.md): tables: every button's computed style, network dumps for three broken
   paths, the visit 1-3 story chain, the signed-off 13th fragment, reduced motion and the 375 px fold.
 - [JUDGE-PACK.md](JUDGE-PACK.md#evidence): one evidence table from the live site: three visits, console and network,

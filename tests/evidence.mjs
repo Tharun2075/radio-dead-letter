@@ -120,10 +120,10 @@ md.push('', 'Expected line: Chrome always logs "Failed to load resource: the ser
   // 1280 px dial labels and the favicon at 32 and 16 px.
   await p.locator('#rdl-receiver').screenshot({ path: `${OUT}dial-1280.png` });
   await p.setViewportSize({ width: 200, height: 80 });
-  await p.setContent(`<body style="margin:8px;background:#fff"><img src="${BASE}/favicon.svg" width="32" height="32"> <img src="${BASE}/favicon.svg" width="16" height="16"> <span style="display:inline-block;background:#3A352E;padding:4px"><img src="${BASE}/favicon.svg" width="32" height="32"></span></body>`);
+  await p.setContent(`<body style="margin:8px;background:#EDE6D3"><img src="${BASE}/favicon.svg" width="32" height="32"> <img src="${BASE}/favicon.svg" width="16" height="16"> <span style="display:inline-block;background:#3A352E;padding:4px"><img src="${BASE}/favicon.svg" width="32" height="32"></span></body>`);
   await p.waitForTimeout(300);
   await p.screenshot({ path: `${OUT}favicon-32.png` });
-  md.push('## Dial labels and favicon', '', '- 1280 px dial: [dial-1280.png](dial-1280.png)', '- Favicon at 32 px and 16 px on white and dark: [favicon-32.png](favicon-32.png)', '');
+  md.push('## Dial labels and favicon', '', '- 1280 px dial: [dial-1280.png](dial-1280.png)', '- Favicon at 32 px and 16 px on light and dark: [favicon-32.png](favicon-32.png)', '');
   await ctx.close();
 }
 await browser.close();

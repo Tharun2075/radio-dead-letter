@@ -72,12 +72,12 @@ cache-control: no-store
 | Status script | 39/39 (25 nonsense paths 404, 14 real 200) | all pass | [tests/results/status.txt](tests/results/status.txt) |
 | Browser checks (Playwright, 375/390/1280 + no-JS) | 46/46 | all pass | [tests/results/e2e.txt](tests/results/e2e.txt) |
 | axe-core 4.14.1 on a 404 path | 0 violations (390 px and 1280 px) | 0 serious/critical | [docs/reports/axe-404.txt](docs/reports/axe-404.txt) |
-| Lighthouse 13.5 on the live 404 (`/weather/mooon`, status 404) | Load: Perf 100. Page after load: A11y 100, Best Practices 100, SEO 100 | Perf >= 90, A11y >= 95 | [lh-live-404.html](docs/evidence/lh-live-404.html) / [.json](docs/evidence/lh-live-404.json); the network table in the report lists `/weather/mooon` with `"statusCode":404` |
+| Lighthouse 13.5 on the live 404 (`/weather/mooon`, status 404) | Load: Perf 100. Page after load: A11y 100, Best Practices 100, SEO 100 | Perf >= 90, A11y >= 95 | [lh-live-404.html](docs/evidence/lighthouse/lh-live-404.html) / [.json](docs/evidence/lighthouse/lh-live-404.json); the network table in the report lists `/weather/mooon` with `"statusCode":404` |
 | Lighthouse, home and 404, mobile and desktop | Perf 99-100, A11y 100 on all four | Perf >= 90, A11y >= 95 | [docs/reports/lighthouse-summary.txt](docs/reports/lighthouse-summary.txt) |
 | Guess unit tests | 38 cases: 34 typo, old-route and wrong-word cases 34/34 top-1, 34/34 top-3, each label checked ("close spelling" only within 2 edits or 25% of the length, "same word: ..." for a shared word, "distant guess" otherwise); 4 case and trailing-slash typos (/Archive/, /About/, /SCHEDULE, /operators//) 4/4 top-1, table in [docs/evidence/README.md](docs/evidence/README.md) | gate >= 31/34 top-1, every label as expected, new cases all top-1 | `npm test` (local server, no network); `npm run test:live` for the live site |
 | Lint | eslint 10 (@eslint/js recommended, browser and worker globals) and stylelint 18 (stylelint-config-standard) over public/js, functions, tests and public/*.css: 0 errors, 0 warnings | 0 errors | `npm run lint` (also the first step of `npm test`), output in [tests/results/lint.txt](tests/results/lint.txt) |
 
-The one red line in the console is Chrome's own report that the page answered with status 404, which is the real 404 this page is meant to give. It is not a script error: there are 0 script errors ([console-script-errors.json](docs/evidence/console-script-errors.json)), and Lighthouse lists that single line with source "network" ([lh-live-404.json](docs/evidence/lh-live-404.json), audit errors-in-console). The same line is why the load step shows Best Practices 95.
+The one red line in the console is Chrome's own report that the page answered with status 404, which is the real 404 this page is meant to give. It is not a script error: there are 0 script errors ([console-script-errors.json](docs/evidence/console-script-errors.json)), and Lighthouse lists that single line with source "network" ([lh-live-404.json](docs/evidence/lighthouse/lh-live-404.json), audit errors-in-console). The same line is why the load step shows Best Practices 95.
 Live 404 on mobile, 3 Lighthouse runs at 2026-11-29T17:55Z: Perf 100, A11y 100, LCP 1.0 s, CLS 0 to 0.043, TBT 0 to 10 ms.
 
 ## Screenshots
@@ -134,7 +134,7 @@ Everything below was collected from real browser data. Scripts: [tests/evidence.
 | What | Result | File |
 |---|---|---|
 | Lint | eslint 10 (@eslint/js recommended) and stylelint 18 (stylelint-config-standard) over scripts, server functions, tests and CSS: 0 errors, 0 warnings | [tests/results/lint.txt](tests/results/lint.txt) |
-| Lighthouse on the live 404 | `/weather/mooon` answers status 404; Perf 100 on load; A11y, Best Practices and SEO 100 on the page after load | [lh-live-404.html](docs/evidence/lh-live-404.html), [.json](docs/evidence/lh-live-404.json) |
+| Lighthouse on the live 404 | `/weather/mooon` answers status 404; Perf 100 on load; A11y, Best Practices and SEO 100 on the page after load | [lh-live-404.html](docs/evidence/lighthouse/lh-live-404.html), [.json](docs/evidence/lighthouse/lh-live-404.json) |
 | Console | 0 script errors; the one red line is Chrome's own report of the real 404 status | [console-script-errors.png](docs/evidence/console-script-errors.png), [.json](docs/evidence/console-script-errors.json) |
 | Three broken URLs, one browser | all HTTP 404; the heading moves to night 2 and night 3 | [visits-1-3.png](docs/evidence/visits-1-3.png), [table](docs/evidence/README.md#three-broken-urls) |
 | Network, cold cache, 1280 px | 17 requests, 78.8 KB, first paint about 340 ms | [console-network-1280.png](docs/evidence/console-network-1280.png), [.json](docs/evidence/console-network-1280.json) |
@@ -152,6 +152,7 @@ Everything below was collected from real browser data. Scripts: [tests/evidence.
 | Buttons | 65 buttons on 8 pages share one computed style | [buttons-computed.tsv](docs/evidence/buttons-computed.tsv) |
 | The 13th fragment | opened by click and by Enter; "SIGNED OFF" stamp and the operator's last words | [C4.md](docs/evidence/C4.md) |
 | Colours | every image linked here and in README checked against the brand tokens | [video-colours.md](docs/evidence/video-colours.md#readme-and-judge-pack-images), [four-panel.png](docs/evidence/four-panel.png), [docs/brand.md](docs/brand.md) |
+| Brand lock | `BRAND.lock` v1 (approved) is in the repo; `brand-check` passes, 0 off-lock colours in 43 files (404 page, real pages, CSS, favicon, image scripts) | [brand-check.txt](docs/evidence/brand-check.txt), [BRAND.lock](BRAND.lock), [docs/brand.md](docs/brand.md#brand-lock-status) |
 | Computed styles, favicon | body, h1 and button on the 404 page and home; favicon at 32/16 px | [section](docs/evidence/README.md#computed-styles), [favicon-32.png](docs/evidence/favicon-32.png) |
 
 Total transfer: 78.8 KB on a cold cache. On Slow 4G the page loads in 2.06 s.

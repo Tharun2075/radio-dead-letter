@@ -102,7 +102,7 @@ Expected line: Chrome always logs "Failed to load resource: the server responded
 ## Dial labels and favicon
 
 - 1280 px dial: [dial-1280.png](dial-1280.png)
-- Favicon at 32 px and 16 px on white and dark: [favicon-32.png](favicon-32.png)
+- Favicon at 32 px and 16 px on light and dark: [favicon-32.png](favicon-32.png)
 
 ## Contrast (WCAG 2.1, AA body text needs 4.5:1)
 

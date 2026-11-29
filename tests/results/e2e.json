@@ -1,6 +1,6 @@
 {
-  "base": "https://radio-dead-letter.pages.dev",
-  "at": "2026-11-29T17:53:18.296Z",
+  "base": "https://c12-preview.radio-dead-letter.pages.dev",
+  "at": "2026-11-29T18:28:02.559Z",
   "results": [
     {
       "name": "404 status",
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 83150,
+      "value": 83253,
       "target": "<307200"
     },
     {

@@ -10,7 +10,7 @@ await flow.startTimespan({ name: "Load of the unknown address /weather/mooon" })
 const resp = await page.goto((process.env.BASE || "https://radio-dead-letter.pages.dev") + "/weather/mooon", { waitUntil: "networkidle0" });
 await flow.endTimespan();
 await flow.snapshot({ name: "Real 404 page, after load" });
-const out = process.argv[3] || "docs/evidence/lh-live-404";
+const out = process.argv[3] || "docs/evidence/lighthouse/lh-live-404";
 const json = await flow.createFlowResult();
 fs.writeFileSync(out + ".json", JSON.stringify({ httpStatus: resp.status(), url: resp.url(), fetchedAt: new Date().toISOString(), flow: json }, null, 1));
 fs.writeFileSync(out + ".html", await flow.generateReport());

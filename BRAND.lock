@@ -1,0 +1,53 @@
+{
+  "app": "radio-dead-letter",
+  "kind": "SELL",
+  "status": "approved",
+  "version": 1,
+  "approved_by": "owner:T13158",
+  "approved_at": "2026-11-29T13:30Z",
+  "method_run": "/Users/thar/.workflow/scratch/contests/404-hackathon-hax-baby/PLAN.md#6",
+  "lane": {
+    "accent": "#F46454",
+    "highlight": "#D4AE62"
+  },
+  "light": {
+    "bg": "#0F0E0C",
+    "surface": "#1B1916",
+    "ink": "#EDE6D3",
+    "muted": "#A8A090",
+    "line": "#3A352E",
+    "accent": "#F46454",
+    "tint": "#2A1513",
+    "highlight": "#D4AE62",
+    "success": "#8CC79A",
+    "warn": "#D4AE62",
+    "error": "#F46454"
+  },
+  "dark": {
+    "bg": "#0F0E0C",
+    "surface": "#1B1916",
+    "ink": "#EDE6D3",
+    "muted": "#A8A090",
+    "line": "#3A352E",
+    "accent": "#F46454",
+    "tint": "#2A1513",
+    "highlight": "#D4AE62",
+    "success": "#8CC79A",
+    "warn": "#D4AE62",
+    "error": "#F46454"
+  },
+  "chart": [],
+  "type": {
+    "display": "Oswald (OFL-1.1)",
+    "body": "system-ui",
+    "mono": "Courier Prime (OFL-1.1)"
+  },
+  "motion": {
+    "needle_ms": 400,
+    "type_ms_per_char": 28,
+    "reduced_motion": "no animation, final state at once"
+  },
+  "print": {},
+  "allow_external": [],
+  "tolerance_de00": 1.0
+}
