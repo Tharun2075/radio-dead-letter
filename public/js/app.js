@@ -70,7 +70,7 @@ function renderGuesses(ranked, sm) {
     h2.textContent = i18n ? i18n.t("guesses_none") : "No close match. Every page on this station:";
     ranked = sm.pages.map((p) => ({ id: p.id, reason: "" }));
   }
-  const why = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "matching words" };
+  const why = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "matching words", far: "distant guess" };
   list.replaceChildren(...ranked.map((r) => {
     const page = sm.pages.find((p) => p.id === r.id);
     const li = document.createElement("li");

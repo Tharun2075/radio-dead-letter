@@ -74,3 +74,14 @@ test("deadFrequency and fragmentIndex are deterministic and in range", () => {
   assert.equal(fnv1a(""), 0x811c9dc5);
   assert.equal(fnv1a("a"), 0xe40c292c);
 });
+
+test("honest labels: far matches never say close spelling (cycle 3)", () => {
+  const moon = guess("/weather/mooon", sitemap);
+  assert.equal(moon[0].id, "schedule");
+  assert.notEqual(moon[0].reason, "far");
+  assert.ok(moon.slice(1).every((r) => r.reason === "far"), JSON.stringify(moon));
+  for (const [path] of cases) for (const r of guess(path, sitemap))
+    if (r.score < 0.4 && r.reason !== "exact" && r.reason !== "old-route") assert.equal(r.reason, "far", path);
+  assert.equal(guess("/abc", sitemap).weak, true);
+  assert.equal(guess("/archive/1999", sitemap)[0].reason !== "far", true);
+});

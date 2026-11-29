@@ -61,6 +61,11 @@ function prefixHit(norm, prefix) {
   return norm.startsWith(p);
 }
 
+// A guess is only "close" when its score clears CLOSE and every word the visitor typed
+// is, on average, near some word of that page (scored per token), so far matches never wear a "close spelling" label.
+export const CLOSE = 0.4;
+const TOKEN_CLOSE = 0.6;
+
 function scorePage(norm, page) {
   const slug = normalise(page.path);
   const aliases = (page.aliases || []).map(normalise);
@@ -72,6 +77,7 @@ function scorePage(norm, page) {
   if (slug) best = Math.max(best, sim(lastSeg(norm), lastSeg(slug)));
 
   const mine = tokens(norm);
+  let tokAvg = best;
   if (mine.length) {
     const theirs = new Set([
       ...tokens(slug),
@@ -79,13 +85,16 @@ function scorePage(norm, page) {
       ...(page.keywords || []).flatMap((k) => tokens(normalise(k))),
     ]);
     const list = [...theirs];
-    let total = 0;
+    let total = 0, wordTotal = 0, wordN = 0;
     for (const t of mine) {
       let b = 0;
       for (const k of list) { const v = sim(t, k); if (v > b) b = v; }
       total += b;
+      // numbers (years, ids) say nothing about which page was meant, so only words count towards "close"
+      if (!/^\d+$/.test(t)) { wordTotal += b; wordN++; }
     }
     const tokenSim = total / mine.length;
+    tokAvg = wordN ? wordTotal / wordN : tokenSim;
     const uniq = new Set(mine);
     let inter = 0;
     for (const t of uniq) if (theirs.has(t)) inter++;
@@ -94,7 +103,9 @@ function scorePage(norm, page) {
     const w = 0.6 * tokenSim + 0.4 * jaccard;
     if (w > best) { best = w; reason = "words"; }
   }
-  return { score: Math.max(0, Math.min(1, best)), reason };
+  const score = Math.max(0, Math.min(1, best));
+  if (score < CLOSE || tokAvg < TOKEN_CLOSE) reason = "far";
+  return { score, reason };
 }
 
 export function guess(raw, sitemap, limit = 3) {
@@ -111,7 +122,8 @@ export function guess(raw, sitemap, limit = 3) {
   });
   scored.sort((a, b) => b.score - a.score || a.order - b.order);
   const ranked = scored.slice(0, Math.min(limit, scored.length)).map(({ order, ...rest }) => rest);
-  ranked.weak = !ranked.length || ranked[0].score < 0.4;
+  for (const r of ranked) if (r.score < CLOSE && r.reason !== "exact" && r.reason !== "old-route") r.reason = "far";
+  ranked.weak = !ranked.length || ranked[0].reason === "far";
   return ranked;
 }
 
