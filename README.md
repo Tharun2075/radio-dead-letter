@@ -7,6 +7,13 @@ Every wrong address has its own dead frequency, and the pages you most likely me
 - Judge pack (links, curl checks, test numbers): [JUDGE-PACK.md](JUDGE-PACK.md)
 - Source: https://github.com/Tharun2075/radio-dead-letter
 
+## Story
+
+Radio Dead Letter was a small night station that read out letters nobody could deliver. Every night at 404 kHz, the operator, Nila, read them aloud. One night the station went silent, mid-sentence.
+On this site, a missing page is that dead frequency: a wrong address lands you on the station's old receiver, which still forwards lost things.
+Each wrong address brings in a different fragment of the final broadcast; the thirteenth sits below 400.0 kHz.
+The full story: [STORY.md](STORY.md).
+
 ## Demo video
 
 [Watch the 56 s demo](https://radio-dead-letter.pages.dev/demo/radio-dead-letter-60s.mp4) (captions burned in; the page's own sound starts after the toggle at 0:08, muted by default; also on the About page).
