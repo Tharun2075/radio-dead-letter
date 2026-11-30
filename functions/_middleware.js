@@ -1,14 +1,14 @@
 // _middleware.js: no-JS guesses. For a 404 HTML response only, write the typed path and the
 // top 3 guessed pages into the page on the server, so visitors without JavaScript still get the
 // typo match. Status stays 404. Real pages (200), the API and any error fall through untouched.
-import { guess, noMatchHelp, normalise, deadFrequency } from "../public/js/guess.js";
+import { guess, noMatchHelp, normalise, deadFrequency, shown } from "../public/js/guess.js";
 
 // Same value the browser shows (strip.js rdlFreq): every wrong address has its own dead frequency.
 export const serverFreq = (pathname) => deadFrequency(normalise(pathname));
 
-const WHY = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "same word: {word}", far: "distant guess" };
+const WHY = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", moved: "moved here from {from}", words: "same word: {word}", far: "distant guess" };
 
-const NONE = "No close match. These are the main pages of the station, not guesses:";
+const NONE = "No close match on this dial. These are the main pages of the station, not guesses:";
 const NOMATCH = { scan: "(search, already filled in)", newest: "(newest on air)", page: "(main page)", home: "(back to the start)" };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -37,10 +37,10 @@ export async function onRequest(context) {
           const label = h.kind === "scan" ? `Scan the band for “${esc(h.words)}”` : esc(title(h.id));
           return `<li class="nomatch-${h.kind}"><a href="${esc(h.href)}">${label}</a><span class="rdl-why"> ${esc(NOMATCH[h.kind])}</span></li>`;
         }).join("")
-      : ranked.map((r) => {
+      : shown(ranked).map((r) => {
           const page = sitemap.pages.find((p) => p.id === r.id);
           if (!page) return "";
-          const why = (WHY[r.reason] || r.reason || "").replace("{word}", r.word || "");
+          const why = (WHY[r.reason] || r.reason || "").replace("{word}", r.word || "").replace("{from}", r.from || "");
           return `<li><a href="${esc(page.path)}">${esc(page.title)}</a><span class="rdl-why">${why ? ` (${esc(why)})` : ""}</span></li>`;
         }).join("");
     if (!items) return res;

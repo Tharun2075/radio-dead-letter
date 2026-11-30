@@ -118,12 +118,14 @@ export function nearSpelling(a, b) {
 // typed that the page really uses, then an old address spelled nearly right. Anything else is distant.
 function labelFor(norm, slug, aliases, page) {
   if (slug && (nearSpelling(norm, slug) || nearSpelling(lastSeg(norm), lastSeg(slug)))) return { reason: "spelling" };
+  // an old address of this page spelled nearly right: the page moved, so say where from
+  const moved = (page.aliases || []).find((a) => nearSpelling(norm, normalise(a)));
+  if (moved) return { reason: "moved", from: moved };
   const theirs = new Set([...tokens(slug), ...aliases.flatMap(tokens), ...(page.keywords || []).flatMap((k) => tokens(normalise(k)))]);
   // name the longest shared word: it says the most about why this page came up
   const word = norm.split(/[/-]/).filter((w) => !/^\d+$/.test(w) && tokens(w).some((t) => theirs.has(t)))
     .sort((a, b) => b.length - a.length)[0];
   if (word) return { reason: "words", word };
-  if (aliases.some((a) => nearSpelling(norm, a))) return { reason: "spelling" };
   return { reason: "far" };
 }
 
@@ -139,13 +141,20 @@ export function guess(raw, sitemap, limit = 3) {
     if (r.score < 1 && norm !== "" && old.some((o) => o.to === page.id && prefixHit(norm, o.prefix))) r = { score: 0.95, reason: "old-route" };
     const out = { id: page.id, path: page.path, score: Math.round(r.score * 1000) / 1000, reason: r.reason, order: page.order || 0 };
     if (r.word) out.word = r.word;
+    if (r.from) out.from = r.from;
     return out;
   });
   scored.sort((a, b) => b.score - a.score || a.order - b.order);
   const ranked = scored.slice(0, Math.min(limit, scored.length)).map(({ order, ...rest }) => rest);
-  for (const r of ranked) if (r.score < CLOSE && r.reason !== "exact" && r.reason !== "old-route") { r.reason = "far"; delete r.word; }
+  for (const r of ranked) if (r.score < CLOSE && r.reason !== "exact" && r.reason !== "old-route") { r.reason = "far"; delete r.word; delete r.from; }
   ranked.weak = !ranked.length || ranked[0].reason === "far";
   return ranked;
+}
+
+// What the visitor sees: every real match, and at most one distant guess, so far pages never pad the list.
+export function shown(ranked) {
+  const firstFar = ranked.findIndex((r) => r.reason === "far");
+  return ranked.filter((r, i) => r.reason !== "far" || i === firstFar);
 }
 
 export function fnv1a(str) {

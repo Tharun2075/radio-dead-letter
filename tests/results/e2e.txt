@@ -1,4 +1,4 @@
-# http://127.0.0.1:59357 2026-11-30T02:29:25.142Z
+# https://c19-preview.radio-dead-letter.pages.dev 2026-11-30T03:07:00.045Z
 PASS 404 status
 PASS receiver dial visible
 PASS audio silent before click
@@ -36,7 +36,7 @@ PASS no-JS: 404 + server guesses
 PASS no-JS: no close match: honest h2, pre-filled search first, Home last
 PASS Tab reaches HOME/BACK/SEARCH/dial/mute/language
 PASS reduced motion final state at once
-PASS JS off: explain + 3 guesses + HOME/BACK/SEARCH
+PASS JS off: explain + guesses (at most 1 distant) + HOME/BACK/SEARCH
 PASS axe home serious/critical
 PASS 0 console errors (home)
 PASS 0 failed requests (home)

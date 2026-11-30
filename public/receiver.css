@@ -632,4 +632,6 @@
 }
 .rdl-intercept-head { margin: 0 0 0.35rem; color: var(--rdl-muted); font-size: 0.9375rem; }
 .rdl-intercept { display: block; color: var(--rdl-ink); font-style: italic; overflow-wrap: anywhere; }
-.rdl-intercept + .rdl-intercept { margin-top: 0.35rem; }
+.rdl-intercept-item { margin: 0; }
+.rdl-intercept-item + .rdl-intercept-item { margin-top: 0.5rem; }
+.rdl-intercept-src { color: var(--rdl-muted); font-size: 0.8125rem; }

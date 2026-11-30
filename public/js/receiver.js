@@ -375,26 +375,37 @@ export function initReceiver({ path, ranked, layout, sitemap, deadKhz, fragment 
       srLive.textContent = msg;
     }, 800);
   }
-  // Intercepted letters: from the second visit on, Nila forwards one or two notes from the guestbook. Text only.
+  // Intercepted letters: from the second visit on, Nila forwards one or two letters. Text only.
+  // Real guestbook notes carry "Left by a listener"; while fewer than 2 exist, the station's own
+  // dead-letter box fills in, labelled as such, so no letter is passed off as a visitor's.
   const interceptBox = el('div', { id: 'rdl-intercepts', className: 'rdl-intercepts', hidden: true });
   let intercepted = [];
   function renderIntercepts() {
     if (!intercepted.length) { interceptBox.hidden = true; return; }
     const head = el('p', { className: 'rdl-intercept-head' }, t('intercept_head'));
-    interceptBox.replaceChildren(head, ...intercepted.map((n) => el('q', { className: 'rdl-intercept' }, n)));
+    interceptBox.replaceChildren(head, ...intercepted.map((n) => {
+      const fig = el('figure', { className: 'rdl-intercept-item' });
+      fig.append(el('q', { className: 'rdl-intercept' }, n.key ? t(n.key) : n.t),
+        el('figcaption', { className: 'rdl-intercept-src' }, t(n.key ? 'intercept_station' : 'intercept_listener')));
+      return fig;
+    }));
     interceptBox.hidden = false;
+  }
+  function pickIntercepts(real) {
+    const pool = real.map((x) => ({ t: x }));
+    if (pool.length < 2) pool.push({ key: 'letter_1' }, { key: 'letter_2' }, { key: 'letter_3' });
+    const start = (visitCount - 2) % pool.length;
+    intercepted = [pool[start], pool[(start + 1) % pool.length]].slice(0, visitCount >= 3 ? 2 : 1);
+    renderIntercepts();
   }
   if (visitCount >= 2) {
     fetch('/api/notes', { headers: { accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : { notes: [] }))
       .then((body) => {
         const ok = (body.notes || []).map((n) => String((n && n.t) || '').trim()).filter((x) => x && !checkNote(x));
-        if (!ok.length) return;
-        const start = visitCount % ok.length;
-        intercepted = [ok[start], ok[(start + 1) % ok.length]].filter((x, i, a) => a.indexOf(x) === i).slice(0, visitCount >= 3 ? 2 : 1);
-        renderIntercepts();
+        pickIntercepts(ok.filter((x, i, a) => a.indexOf(x) === i));
       })
-      .catch(() => { /* offline or KV empty: no letters, page unchanged */ });
+      .catch(() => pickIntercepts([]));
   }
 
   section.append(headerRow, dialLabel, dialWrap, cueRow, hintSpan, controlsRow, operatorP, storyP, fragQuote, forwardP, visitsP, interceptBox, srLive);

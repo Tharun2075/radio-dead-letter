@@ -4,7 +4,7 @@
   ["/Schedule.html", "schedule"],
   ["/programmes", "schedule"],
   ["/shows/tonight", "schedule"],
-  ["/weather/mooon", "schedule", "words"],
+  ["/weather/mooon", "schedule", "moved"],
   ["/archve", "archive"],
   ["/archives/", "archive"],
   ["/logs/1999", "archive"],
@@ -32,5 +32,5 @@
   ["/cats/are/liquid", null, "no-match"],
   ["/archive/lastnite", "last-night", "spelling"],
   ["/tonight/listings", "schedule", "words"],
-  ["/privcy", "about", "spelling"]
+  ["/privcy", "about", "moved"]
 ]

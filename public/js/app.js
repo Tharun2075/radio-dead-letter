@@ -1,5 +1,5 @@
 // app.js: 404 page boot. The plain HTML already works; this upgrades it.
-import { normalise, guess, deadFrequency, fragmentIndex, dialLayout, noMatchHelp } from "/js/guess.js";
+import { normalise, guess, deadFrequency, fragmentIndex, dialLayout, noMatchHelp, shown } from "/js/guess.js";
 import { initChrome } from "/js/chrome.js";
 
 const $ = (id) => document.getElementById(id);
@@ -77,8 +77,8 @@ function renderGuesses(ranked, sm) {
     return;
   }
   if (!list.dataset.whyLang) { list.dataset.whyLang = "1"; document.addEventListener("rdl:lang", () => renderGuesses(ranked, sm)); }
-  const why = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", words: "same word: {word}", far: "distant guess" };
-  list.replaceChildren(...ranked.map((r) => {
+  const why = { exact: "same page, new address", "old-route": "old address", spelling: "close spelling", moved: "moved here from {from}", words: "same word: {word}", far: "distant guess" };
+  list.replaceChildren(...shown(ranked).map((r) => {
     const page = sm.pages.find((p) => p.id === r.id);
     const li = document.createElement("li");
     const a = document.createElement("a");
@@ -86,7 +86,7 @@ function renderGuesses(ranked, sm) {
     a.textContent = page.title;
     const s = document.createElement("span");
     s.className = "rdl-why";
-    s.textContent = r.reason ? `(${why[r.reason] ? tr("why." + r.reason, why[r.reason], { word: r.word || "" }) : r.reason})` : "";
+    s.textContent = r.reason ? `(${why[r.reason] ? tr("why." + r.reason, why[r.reason], { word: r.word || "", from: r.from || "" }) : r.reason})` : "";
     li.append(a, s);
     return li;
   }));
@@ -101,7 +101,7 @@ function tr(key, en, vars) {
 function renderNoMatch(list, sm) {
   const h2 = $("rdl-guesses-h");
   h2.dataset.i18n = "guesses_none";
-  h2.textContent = tr("guesses_none", "No close match. These are the main pages of the station, not guesses:");
+  h2.textContent = tr("guesses_none", "No close match on this dial. These are the main pages of the station, not guesses:");
   const whyEn = { scan: "(search, already filled in)", newest: "(newest on air)", page: "(main page)", home: "(back to the start)" };
   list.replaceChildren(...noMatchHelp(location.pathname, sm).map((h) => {
     const li = document.createElement("li");

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { normalise, tokens, lev, sim, nearSpelling, guess, fnv1a, deadFrequency, fragmentIndex, dialLayout, searchWords, noMatchHelp } from "../public/js/guess.js";
+import { normalise, tokens, lev, sim, nearSpelling, guess, fnv1a, deadFrequency, fragmentIndex, dialLayout, searchWords, noMatchHelp, shown } from "../public/js/guess.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const sitemap = JSON.parse(readFileSync(join(here, "../public/sitemap.json"), "utf8"));
@@ -95,8 +95,8 @@ test("deadFrequency and fragmentIndex are deterministic and in range", () => {
 test("honest labels: close spelling only when few letters differ, words name the shared word", () => {
   const moon = guess("/weather/mooon", sitemap);
   assert.equal(moon[0].id, "schedule");
-  assert.equal(moon[0].reason, "words");
-  assert.equal(moon[0].word, "weather");
+  assert.equal(moon[0].reason, "moved");
+  assert.equal(moon[0].from, "/weather/moon");
   assert.equal(nearSpelling("abuot", "about"), true);
   assert.equal(nearSpelling("mooon", "schedule"), false);
   assert.equal(nearSpelling("xyz", "zzz"), false);
@@ -142,4 +142,24 @@ test("no-match help with no usable words (/12345) still ends with Home and keeps
   assert.notEqual(help[0].kind, "scan");
   assert.ok(help.some((h) => h.href === "/search/"));
   assert.equal(help.at(-1).kind, "home");
+});
+
+test("moved label: a near-miss of an old address names the address the page moved from", () => {
+  const moon = guess("/weather/mooon", sitemap);
+  assert.deepEqual([moon[0].id, moon[0].reason, moon[0].from], ["schedule", "moved", "/weather/moon"]);
+  for (const [path] of cases) for (const r of guess(path, sitemap)) {
+    if (r.reason !== "moved") continue;
+    const page = sitemap.pages.find((p) => p.id === r.id);
+    assert.ok((page.aliases || []).includes(r.from) && nearSpelling(normalise(path), normalise(r.from)), `${path} -> ${r.id} moved from ${r.from}`);
+  }
+});
+
+test("shown list: real matches plus at most one distant guess; nonsense gives the no-match line", () => {
+  const moon = shown(guess("/weather/mooon", sitemap));
+  assert.equal(moon[0].reason, "moved");
+  assert.ok(moon.filter((r) => r.reason === "far").length <= 1, JSON.stringify(moon));
+  for (const [path] of cases) assert.ok(shown(guess(path, sitemap)).filter((r) => r.reason === "far").length <= 1, path);
+  const junk = guess("/zzqxv/plorkt", sitemap);
+  assert.equal(junk.weak, true);
+  assert.equal(noMatchHelp("/zzqxv/plorkt", sitemap)[0].kind, "scan");
 });

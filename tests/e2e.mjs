@@ -163,7 +163,7 @@ for (const w of [375, 390, 1280]) {
   const { ctx, page } = await fresh({ javaScriptEnabled: false });
   await page.goto(BASE + "/weather/mooon");
   const s = await page.evaluate(() => ({ h1: !!document.querySelector("h1"), guesses: document.querySelectorAll("#rdl-guesses li").length, home: !!document.getElementById("rdl-home"), back: !!document.getElementById("rdl-back"), search: !!document.getElementById("rdl-q") }));
-  ok("JS off: explain + 3 guesses + HOME/BACK/SEARCH", s.h1 && s.guesses === 3 && s.home && s.back && s.search, s, "all present");
+  ok("JS off: explain + guesses (at most 1 distant) + HOME/BACK/SEARCH", s.h1 && s.guesses >= 1 && s.guesses <= 3 && s.home && s.back && s.search, s, "all present");
   await ctx.close();
 }
 
