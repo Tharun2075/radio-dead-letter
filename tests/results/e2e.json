@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:50164",
-  "at": "2026-11-29T19:47:12.808Z",
+  "base": "https://c17-preview.radio-dead-letter.pages.dev",
+  "at": "2026-11-30T01:57:44.775Z",
   "results": [
     {
       "name": "404 status",
@@ -35,7 +35,7 @@
     {
       "name": "guestbook notes shown",
       "pass": true,
-      "value": 3,
+      "value": 5,
       "target": ">=3"
     },
     {
@@ -50,7 +50,7 @@
     {
       "name": "404 transfer bytes",
       "pass": true,
-      "value": 195459,
+      "value": 72223,
       "target": "<307200"
     },
     {
@@ -312,7 +312,7 @@
       "pass": true,
       "value": {
         "running": 0,
-        "chars": 90
+        "chars": 101
       },
       "target": "0 running, full text"
     },
@@ -749,6 +749,75 @@
         "innerW": 1280
       },
       "target": "scrollWidth <= innerWidth"
+    },
+    {
+      "name": "en: h1 keeps station + path frequency + not-found clause on visits 1-3, <=3 lines at 375",
+      "pass": true,
+      "value": [
+        [
+          "Radio Dead Letter · 404 kHz Dead air on 403.2 kHz: the page at this address was not found.",
+          3
+        ],
+        [
+          "Radio Dead Letter · 404 kHz Dead air again on 403.2 kHz · night 2: this page was not found.",
+          3
+        ],
+        [
+          "Radio Dead Letter · 404 kHz Dead air again on 403.2 kHz · night 3: this page was not found.",
+          3
+        ]
+      ],
+      "target": "station, 403.2 kHz and clause on every visit"
+    },
+    {
+      "name": "hi: h1 keeps station + path frequency + not-found clause on visits 1-3, <=3 lines at 375",
+      "pass": true,
+      "value": [
+        [
+          "Radio Dead Letter · 404 kHz 403.2 kHz पर सन्नाटा: इस पते वाला पेज नहीं मिला।",
+          2
+        ],
+        [
+          "Radio Dead Letter · 404 kHz 403.2 kHz पर फिर सन्नाटा · रात 2: यह पेज नहीं मिला।",
+          2
+        ],
+        [
+          "Radio Dead Letter · 404 kHz 403.2 kHz पर फिर सन्नाटा · रात 3: यह पेज नहीं मिला।",
+          2
+        ]
+      ],
+      "target": "station, 403.2 kHz and clause on every visit"
+    },
+    {
+      "name": "te: h1 keeps station + path frequency + not-found clause on visits 1-3, <=3 lines at 375",
+      "pass": true,
+      "value": [
+        [
+          "Radio Dead Letter · 404 kHz 403.2 kHz పై నిశ్శబ్దం: ఈ చిరునామాలోని పేజీ దొరకలేదు.",
+          3
+        ],
+        [
+          "Radio Dead Letter · 404 kHz 403.2 kHz పై మళ్ళీ నిశ్శబ్దం · రాత్రి 2: ఈ పేజీ దొరకలేదు.",
+          2
+        ],
+        [
+          "Radio Dead Letter · 404 kHz 403.2 kHz పై మళ్ళీ నిశ్శబ్దం · రాత్రి 3: ఈ పేజీ దొరకలేదు.",
+          2
+        ]
+      ],
+      "target": "station, 403.2 kHz and clause on every visit"
+    },
+    {
+      "name": "five wrong addresses in a row: five different fragments",
+      "pass": true,
+      "value": [
+        "FRAGMENT 1 of 12",
+        "FRAGMENT 7 of 12",
+        "FRAGMENT 11 of 12",
+        "FRAGMENT 12 of 12",
+        "FRAGMENT 4 of 12"
+      ],
+      "target": "no repeat"
     }
   ]
 }

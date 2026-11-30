@@ -26,6 +26,6 @@
     "stylelint-config-standard": "^41.1.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   }
 }

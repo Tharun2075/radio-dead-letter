@@ -1,4 +1,4 @@
-# http://127.0.0.1:50164 2026-11-29T19:47:12.809Z
+# https://c17-preview.radio-dead-letter.pages.dev 2026-11-30T01:57:44.776Z
 PASS 404 status
 PASS receiver dial visible
 PASS audio silent before click
@@ -77,4 +77,8 @@ PASS 390px: station + ghost labels never overlap
 PASS 390px: no sideways scroll
 PASS 1280px: station + ghost labels never overlap
 PASS 1280px: no sideways scroll
-PASS 78/78
+PASS en: h1 keeps station + path frequency + not-found clause on visits 1-3, <=3 lines at 375
+PASS hi: h1 keeps station + path frequency + not-found clause on visits 1-3, <=3 lines at 375
+PASS te: h1 keeps station + path frequency + not-found clause on visits 1-3, <=3 lines at 375
+PASS five wrong addresses in a row: five different fragments
+PASS 82/82

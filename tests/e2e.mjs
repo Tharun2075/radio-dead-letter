@@ -293,6 +293,33 @@ for (const w of [375, 390]) for (const lang of ["en", "hi", "te"]) for (const pa
   }
 }
 
+// 2d. Every night's h1 keeps the station name, the path's own frequency and the plain "not found" clause (en/hi/te, visits 1-3, <=3 lines at 375);
+// one listener on five wrong addresses in a row never hears the same fragment twice.
+{
+  const plain = { en: /not found/, hi: /नहीं मिला/, te: /దొరకలేదు/ };
+  for (const lg of ["en", "hi", "te"]) {
+    const v = await fresh({ viewport: { width: 375, height: 667 } });
+    const seen = [];
+    for (let n = 1; n <= 3; n++) {
+      await v.page.goto(BASE + "/weather/mooon?lang=" + lg, { waitUntil: "networkidle" });
+      await v.page.waitForSelector("#rdl-fragment", { timeout: 5000 });
+      seen.push(await v.page.evaluate(() => { const h = document.getElementById("rdl-h1-text"), cs = getComputedStyle(h); return { h1: document.getElementById("rdl-h1").textContent.replace(/\s+/g, " ").trim(), lines: Math.round(h.getBoundingClientRect().height / parseFloat(cs.lineHeight)), khz: (document.getElementById("rdl-strip-khz") || {}).textContent || "" }; }));
+    }
+    const khz = (seen[0].khz.match(/\d{3}\.\d/) || ["?"])[0];
+    ok(`${lg}: h1 keeps station + path frequency + not-found clause on visits 1-3, <=3 lines at 375`, khz !== "?" && seen.every((r) => /Radio Dead Letter/.test(r.h1) && r.h1.includes(khz + " kHz") && plain[lg].test(r.h1) && r.lines <= 3), seen.map((r) => [r.h1, r.lines]), "station, " + khz + " kHz and clause on every visit");
+    await v.ctx.close();
+  }
+  const v = await fresh();
+  const frags = [];
+  for (const path of ["/weather/mooon", "/cats/are/liquid", "/abuot", "/zzq/qq", "/old/news/x"]) {
+    await v.page.goto(BASE + path, { waitUntil: "networkidle" });
+    await v.page.waitForSelector("#rdl-fragment", { timeout: 5000 });
+    frags.push(await v.page.evaluate(() => document.querySelector("#rdl-fragment .rdl-fragment-head").textContent));
+  }
+  ok("five wrong addresses in a row: five different fragments", new Set(frags).size === frags.length, frags, "no repeat");
+  await v.ctx.close();
+}
+
 writeFileSync(OUT + "e2e.json", JSON.stringify({ base: BASE, at: new Date().toISOString(), results }, null, 2));
 const fails = results.filter((r) => !r.pass).length;
 console.log(`${fails ? "FAIL" : "PASS"} ${results.length - fails}/${results.length}`);
